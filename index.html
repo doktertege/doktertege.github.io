@@ -145,7 +145,7 @@ h2{font-size:clamp(1.9rem,4.6vw,2.9rem);font-weight:820;font-stretch:110%}
 .place:hover{border-color:color-mix(in srgb,var(--red) 45%,var(--line));transform:translateY(-2px)}
 .place .tag{align-self:flex-start;background:var(--red-soft);color:var(--red-deep);font-weight:700;font-size:.78rem;padding:4px 11px;border-radius:99px;letter-spacing:.04em}
 .place h3{font-size:1.32rem;font-weight:800}
-.place .where{color:var(--ink-soft);font-size:.95rem;display:flex;gap:7px;align-items:center}
+.place .where{color:var(--ink-soft);font-size:.95rem;display:flex;gap:7px;align-items:flex-start;line-height:1.45}.place .where svg{flex:none;margin-top:3px}
 .place p{margin:4px 0 0;color:var(--ink-soft);font-size:.98rem}
 .place .foot{margin-top:auto;padding-top:16px;font-size:.92rem;font-weight:600}
 .services{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
@@ -216,7 +216,7 @@ footer{padding:44px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bott
       <a href="#layanan">Layanan</a>
       <a href="#karya">Karya</a>
       <a href="#faq">Tanya Jawab</a>
-      <a class="btn btn-red nav-cta" href="https://wa.me/6285141091860?text=Halo%20Klinik%20Andamari%2C%20saya%20ingin%20bertanya%20tentang%20jadwal%20praktik%20dr.%20Tege." target="_blank" rel="noopener">Hubungi Klinik</a>
+      <a class="btn btn-red nav-cta" href="https://wa.me/6281249301012?text=Halo%20dr.%20Tege%2C%20saya%20ingin%20bertanya%20tentang%20jadwal%20praktik." target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
 </nav>
@@ -233,7 +233,7 @@ footer{padding:44px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bott
       </div>
       <div class="hero-stats">
         <div class="stat"><b>3 rb+</b><span>pengikut di TikTok</span></div>
-        <div class="stat"><b>2 klinik</b><span>Andamari &amp; Global Dampit</span></div>
+        <div class="stat"><b>2 klinik</b><span>KPRI Andamari &amp; Global Sarana Medika</span></div>
         <div class="stat"><b>USG</b><span>layanan pemeriksaan USG</span></div>
       </div>
     </div>
@@ -256,7 +256,7 @@ footer{padding:44px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bott
     <p class="sec-sub">Dokter di ruang praktik, pembelajar di luar jam praktik.</p>
     <div class="about-grid">
       <div>
-        <p>Saya memimpin <strong>Klinik Andamari</strong> di Purwodadi, Kabupaten Pasuruan, dan juga berjaga malam di <strong>Klinik Global Dampit</strong>, Kabupaten Malang. Di sela itu, saya melayani pemeriksaan <strong>USG</strong> dan terus memperdalamnya.</p>
+        <p>Saya memimpin <strong>KPRI Andamari</strong> di Purwodadi, Kabupaten Pasuruan, dan juga berjaga malam di <strong>KPRI Global Sarana Medika</strong>, Dampit, Kabupaten Malang. Di sela itu, saya melayani pemeriksaan <strong>USG</strong> di <strong>Praktek Bidan Avivin</strong>, Gondanglegi, dan terus memperdalamnya.</p>
         <p>Setiap hari saya bertemu pasien yang cemas bukan karena penyakitnya, tapi karena informasi yang simpang siur di media sosial. Dari situ saya mulai membuat konten edukasi — poster, video pendek, sampai ebook — supaya orang bisa mengambil keputusan kesehatan dengan tenang dan masuk akal.</p>
         <p>Di luar kedokteran, saya pembelajar seumur hidup: kecerdasan emosional, filsafat, dan cara menjaga tubuh tetap bugar di tengah jadwal jaga yang tidak menentu. Semua itu ikut membentuk cara saya merawat pasien: <strong>ilmu yang kuat, disampaikan dengan empati.</strong></p>
       </div>
@@ -283,22 +283,22 @@ footer{padding:44px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bott
     <div class="places">
       <article class="place">
         <span class="tag">Praktik utama</span>
-        <h3>Klinik Andamari</h3>
-        <span class="where"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Purwodadi, Kab. Pasuruan</span>
+        <h3>KPRI Andamari</h3>
+        <span class="where"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Jl. Raya Nongkojajar, Purwodadi, Kab. Pasuruan</span>
         <p>Tempat saya memimpin layanan dan praktik sebagai dokter umum. Konsultasi, pemeriksaan, dan rujukan terarah bila diperlukan.</p>
-        <span class="foot">Jadwal: tanyakan via WhatsApp klinik ↓</span>
+        <span class="foot">Jadwal: tanyakan via WhatsApp ↓</span>
       </article>
       <article class="place">
         <span class="tag">Jaga malam</span>
-        <h3>Klinik Global Dampit</h3>
-        <span class="where"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Dampit, Kab. Malang</span>
+        <h3>KPRI Global Sarana Medika</h3>
+        <span class="where"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Jl. Gunung Jati No. 8, Dampit, Kab. Malang</span>
         <p>Layanan malam untuk warga Dampit dan sekitarnya — keluhan yang tidak bisa menunggu sampai pagi.</p>
         <span class="foot">Jadwal jaga bergilir tiap pekan</span>
       </article>
       <article class="place">
-        <span class="tag">Pemeriksaan penunjang</span>
-        <h3>Layanan USG</h3>
-        <span class="where"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Gondanglegi, Kab. Malang</span>
+        <span class="tag">Layanan USG</span>
+        <h3>Praktek Bidan Avivin</h3>
+        <span class="where"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Jl. Letjend Panjaitan No. 104, Gondanglegi Kulon, Gondanglegi, Kab. Malang</span>
         <p>Pemeriksaan ultrasonografi untuk membantu menegakkan diagnosis dengan lebih pasti, dijelaskan hasilnya dengan bahasa sederhana.</p>
         <span class="foot">Dengan perjanjian</span>
       </article>
@@ -358,11 +358,11 @@ footer{padding:44px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bott
     <div class="faq">
       <details>
         <summary>Bagaimana cara berobat dengan dr. Tege?<span class="plus" aria-hidden="true">+</span></summary>
-        <div class="ans"><p>Datang langsung ke Klinik Andamari di Purwodadi, Pasuruan, atau tanyakan jadwal praktik terbaru lewat WhatsApp klinik di <strong>0851-4109-1860</strong>. Untuk layanan USG di Gondanglegi, buat perjanjian terlebih dahulu.</p></div>
+        <div class="ans"><p>Datang langsung ke KPRI Andamari di Purwodadi, Pasuruan, atau tanyakan jadwal praktik terbaru lewat WhatsApp saya di <strong>0812-4930-1012</strong>. Untuk layanan USG di Praktek Bidan Avivin, Gondanglegi, buat perjanjian terlebih dahulu.</p></div>
       </details>
       <details>
         <summary>Bisakah konsultasi lewat WhatsApp atau media sosial?<span class="plus" aria-hidden="true">+</span></summary>
-        <div class="ans"><p>WhatsApp klinik bisa dipakai untuk bertanya jadwal dan informasi layanan. Namun diagnosis dan terapi tetap membutuhkan pemeriksaan langsung — keluhan yang sama bisa berarti hal yang sangat berbeda pada orang yang berbeda.</p></div>
+        <div class="ans"><p>WhatsApp bisa dipakai untuk bertanya jadwal dan informasi layanan. Namun diagnosis dan terapi tetap membutuhkan pemeriksaan langsung — keluhan yang sama bisa berarti hal yang sangat berbeda pada orang yang berbeda.</p></div>
       </details>
       <details>
         <summary>Apakah konten edukasi ini bisa menggantikan konsultasi?<span class="plus" aria-hidden="true">+</span></summary>
@@ -379,15 +379,15 @@ footer{padding:44px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bott
     <div class="contact-in">
       <span class="mono" style="color:#ff7d90">05 · Kontak</span>
       <h2 style="margin-top:12px">Mari terhubung</h2>
-      <p>Untuk jadwal praktik dan informasi layanan, hubungi WhatsApp Klinik Andamari. Untuk edukasi kesehatan harian, ikuti saya di media sosial.</p>
+      <p>Untuk jadwal praktik dan informasi layanan, hubungi WhatsApp saya. Untuk edukasi kesehatan harian, ikuti saya di media sosial.</p>
       <div class="contact-cta">
-        <a class="btn btn-wa" href="https://wa.me/6285141091860?text=Halo%20Klinik%20Andamari%2C%20saya%20ingin%20bertanya%20tentang%20jadwal%20praktik%20dr.%20Tege." target="_blank" rel="noopener">WhatsApp Klinik</a>
-        <button class="copy-btn" id="copyBtn" type="button">Salin nomor: 0851-4109-1860</button>
+        <a class="btn btn-wa" href="https://wa.me/6281249301012?text=Halo%20dr.%20Tege%2C%20saya%20ingin%20bertanya%20tentang%20jadwal%20praktik." target="_blank" rel="noopener">WhatsApp dr. Tege</a>
+        <button class="copy-btn" id="copyBtn" type="button">Salin nomor: 0812-4930-1012</button>
       </div>
       <div class="socials">
         <a href="https://www.tiktok.com/@dokter.tege" target="_blank" rel="noopener">TikTok <b>@dokter.tege</b></a>
         <a href="#karya">Ebook <b>Health Myths</b></a>
-        <a href="#layanan">Praktik <b>Purwodadi · Dampit · Gondanglegi</b></a>
+        <a href="#layanan">Praktik <b>KPRI Andamari · Global Sarana Medika · Bidan Avivin</b></a>
       </div>
     </div>
   </section>
@@ -429,8 +429,8 @@ footer{padding:44px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bott
   /* Salin nomor WA */
   var btn = document.getElementById("copyBtn");
   btn.addEventListener("click",function(){
-    var num = "085141091860";
-    function done(){ btn.textContent = "✓ Nomor tersalin"; setTimeout(function(){btn.textContent="Salin nomor: 0851-4109-1860";},2200); }
+    var num = "081249301012";
+    function done(){ btn.textContent = "✓ Nomor tersalin"; setTimeout(function(){btn.textContent="Salin nomor: 0812-4930-1012";},2200); }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(num).then(done).catch(function(){ fallback(); });
     } else { fallback(); }
