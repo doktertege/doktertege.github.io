@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="dr. Tegar Widyantoro — dokter umum di Purwodadi, Pasuruan. Edukasi kesehatan dengan bahasa sederhana, layanan konsultasi umum dan USG." />
+<link rel="icon" href="data:," />
+<title>Dokter Tege — dr. Tegar Widyantoro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf8f4; --paper-2:#f1ede4; --ink:#191613; --ink-soft:#57504a;
+  --red:#c8102e; --red-deep:#9c0c24; --red-soft:#fbe9ec;
+  --line:#e2dccf; --card:#ffffff; --wa:#128c4a;
+  --shadow:0 18px 44px -18px rgba(25,22,19,.22);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#14110f; --paper-2:#1d1916; --ink:#f4efe7; --ink-soft:#b3a99c;
+    --red:#e83a52; --red-deep:#ff5c72; --red-soft:#2c161b;
+    --line:#322b25; --card:#1d1916; --wa:#2fbf71;
+    --shadow:0 18px 44px -18px rgba(0,0,0,.65);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{
+  overflow-x:clip;
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-size:16.5px;line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--red);color:#fff}
+a{color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer;min-height:44px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:"Archivo",sans-serif;line-height:1.04;margin:0;letter-spacing:-.01em}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.red{color:var(--red)}
+
+/* ---------- Nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;gap:18px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:"Archivo";font-weight:800;font-size:1.12rem;letter-spacing:-.01em}
+.brand .dot{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:.95rem;flex:none}
+.brand small{display:block;font-family:"IBM Plex Mono";font-weight:400;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.nav-links{margin-left:auto;display:flex;gap:4px;align-items:center}
+.nav-links a{text-decoration:none;font-weight:600;font-size:.94rem;padding:10px 13px;border-radius:99px;color:var(--ink-soft)}
+.nav-links a:hover{color:var(--ink);background:var(--paper-2)}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;
+  padding:13px 22px;border-radius:99px;border:1.5px solid var(--ink);
+  transition:transform .15s ease,background .15s ease,color .15s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-solid{background:var(--ink);color:var(--paper)}
+.btn-red{background:var(--red);border-color:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-deep);border-color:var(--red-deep)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.nav-links a.btn-red{color:#fff;white-space:nowrap}
+.nav-cta{padding:10px 18px;font-size:.94rem}
+@media(max-width:480px){.nav-cta{padding:9px 14px;font-size:.88rem}.brand small{display:none}}
+@media(max-width:720px){.nav-links a:not(.nav-cta){display:none}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(560px 560px at 88% -8%,color-mix(in srgb,var(--red) 13%,transparent),transparent 65%),
+    radial-gradient(420px 420px at -10% 90%,color-mix(in srgb,var(--red) 8%,transparent),transparent 65%);
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:64px 0 56px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 15px 7px 9px;font-size:.86rem;font-weight:600}
+.eyebrow .pulse{width:9px;height:9px;border-radius:50%;background:var(--wa);flex:none;box-shadow:0 0 0 0 color-mix(in srgb,var(--wa) 55%,transparent);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-size:clamp(2.7rem,7.2vw,4.9rem);font-weight:850;font-stretch:112%;margin:22px 0 18px}
+h1 .serif{font-family:"Plus Jakarta Sans";font-weight:400;font-style:italic;letter-spacing:-.02em}
+h1 .u{position:relative;white-space:nowrap}
+h1 .u::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.14em;background:var(--red);border-radius:99px;opacity:.9}
+.lede{font-size:1.16rem;color:var(--ink-soft);max-width:34rem;margin:0 0 30px}
+.lede strong{color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:38px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line)}
+.stat{padding:16px 26px 4px 0;margin-right:26px}
+.stat b{font-family:"Archivo";font-size:1.5rem;font-weight:800;display:block;line-height:1.1}
+.stat span{font-size:.86rem;color:var(--ink-soft)}
+.hero-photo{position:relative;justify-self:center;width:min(360px,86vw)}
+.hero-photo .ring{position:absolute;inset:-16px;border:1.5px dashed color-mix(in srgb,var(--red) 55%,transparent);border-radius:50% 50% 22px 22px/38% 38% 22px 22px;pointer-events:none}
+.hero-photo img{width:100%;aspect-ratio:1/1.08;object-fit:cover;object-position:top;border-radius:50% 50% 22px 22px/38% 38% 22px 22px;box-shadow:var(--shadow)}
+.photo-tag{
+  position:absolute;left:50%;transform:translateX(-50%);bottom:-18px;white-space:nowrap;
+  background:var(--ink);color:var(--paper);border-radius:99px;padding:9px 18px;
+  font-weight:700;font-size:.9rem;box-shadow:var(--shadow);
+}
+.photo-tag .red{color:#ff7d90}
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:56px;padding:42px 0 64px}
+  .hero-photo{order:-1;width:min(280px,74vw)}
+  h1{font-size:clamp(2.45rem,11vw,3.4rem)}
+}
+
+/* ---------- Marquee ---------- */
+.marquee{background:var(--ink);color:var(--paper);overflow:hidden;padding:13px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 30s linear infinite;font-family:"Archivo";font-weight:700;font-size:1rem;letter-spacing:.02em}
+.marquee-track span{padding:0 18px;white-space:nowrap}
+.marquee-track .sep{color:var(--red);padding:0}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+section{padding:76px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.sec-head .no{font-family:"IBM Plex Mono";color:var(--red);font-size:.85rem;font-weight:500}
+h2{font-size:clamp(1.9rem,4.6vw,2.9rem);font-weight:820;font-stretch:110%}
+.sec-sub{color:var(--ink-soft);max-width:42rem;margin:0 0 36px;font-size:1.05rem}
+
+/* Tentang */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
+.about-grid p{margin:0 0 18px;font-size:1.07rem}
+.about-grid p strong{color:var(--red)}
+.values{display:grid;gap:14px}
+.value{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;gap:16px}
+.value .ic{width:46px;height:46px;flex:none;border-radius:14px;background:var(--red-soft);display:grid;place-items:center}
+.value .ic svg{width:24px;height:24px;stroke:var(--red)}
+.value h3{font-size:1.08rem;font-weight:750;margin-bottom:3px}
+.value p{margin:0;color:var(--ink-soft);font-size:.97rem}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+
+/* Layanan */
+.places{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.place{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 24px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s ease,transform .15s ease}
+.place:hover{border-color:color-mix(in srgb,var(--red) 45%,var(--line));transform:translateY(-2px)}
+.place .tag{align-self:flex-start;background:var(--red-soft);color:var(--red-deep);font-weight:700;font-size:.78rem;padding:4px 11px;border-radius:99px;letter-spacing:.04em}
+.place h3{font-size:1.32rem;font-weight:800}
+.place .where{color:var(--ink-soft);font-size:.95rem;display:flex;gap:7px;align-items:center}
+.place p{margin:4px 0 0;color:var(--ink-soft);font-size:.98rem}
+.place .foot{margin-top:auto;padding-top:16px;font-size:.92rem;font-weight:600}
+.services{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.services li{list-style:none;border:1.5px solid var(--ink);border-radius:99px;padding:9px 18px;font-weight:650;font-size:.95rem;background:var(--card)}
+.services ul{display:contents}
+@media(max-width:860px){.places{grid-template-columns:1fr}}
+
+/* Karya */
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:24px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink-soft);border-radius:99px;padding:9px 18px;font-weight:650;font-size:.94rem}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.work{border-radius:20px;padding:26px 24px;min-height:230px;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--card)}
+.work.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.work.red-card{background:var(--red);color:#fff;border-color:var(--red)}
+.work .kind{font-family:"IBM Plex Mono";font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;opacity:.75}
+.work h3{font-size:1.55rem;font-weight:820;margin:12px 0 8px;line-height:1.12}
+.work p{margin:0;font-size:.97rem;opacity:.86}
+.work .foot{margin-top:auto;padding-top:20px;font-weight:700;font-size:.93rem}
+@media(max-width:860px){.works{grid-template-columns:1fr}.work{min-height:0}}
+
+/* Prinsip */
+.principle{margin-top:76px;background:var(--paper-2);border-block:1px solid var(--line);padding:70px 0}
+.principle blockquote{margin:0;font-family:"Archivo";font-size:clamp(1.7rem,4.8vw,3rem);font-weight:780;line-height:1.18;font-stretch:108%;max-width:56rem}
+.principle blockquote em{color:var(--red);font-style:normal}
+.principle cite{display:block;margin-top:22px;font-style:normal;color:var(--ink-soft);font-weight:600}
+
+/* FAQ */
+.faq{max-width:780px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 4px;font-weight:700;font-size:1.06rem;cursor:pointer;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .plus{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:400;font-size:1.2rem;transition:transform .2s ease,background .2s ease}
+details[open ] summary .plus{transform:rotate(45deg);background:var(--red);border-color:var(--red);color:#fff}
+details .ans{padding:0 4px 22px;color:var(--ink-soft);max-width:44rem}
+details .ans p{margin:0}
+
+/* Kontak */
+.contact{margin:76px 0 0;background:var(--ink);color:var(--paper);border-radius:28px;padding:56px clamp(24px,6vw,64px);position:relative;overflow:hidden}
+.contact::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--red);opacity:.9;right:-150px;top:-190px}
+.contact-in{position:relative;z-index:1;max-width:40rem}
+.contact h2{color:var(--paper)}
+.contact p{color:color-mix(in srgb,var(--paper) 78%,transparent);font-size:1.06rem;margin:14px 0 30px}
+.contact-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn-outline-light{border-color:color-mix(in srgb,var(--paper) 55%,transparent);color:var(--paper);background:transparent}
+.copy-btn{background:transparent;border:1.5px dashed color-mix(in srgb,var(--paper) 45%,transparent);color:var(--paper);border-radius:99px;padding:12px 20px;font-weight:650}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.socials a{text-decoration:none;border:1px solid color-mix(in srgb,var(--paper) 30%,transparent);border-radius:99px;padding:10px 18px;font-weight:650;font-size:.94rem;display:inline-flex;gap:8px;align-items:center;min-height:44px}
+.socials a:hover{border-color:var(--paper)}
+.socials b{color:#ff7d90}
+
+footer{padding:44px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.foot-in{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;justify-content:space-between;color:var(--ink-soft);font-size:.92rem}
+.foot-in .brand{color:var(--ink);font-size:1rem}
+.disclaimer{max-width:46rem;margin-top:18px;font-size:.86rem;color:var(--ink-soft)}
+
+.reveal{transition:opacity .55s ease,transform .55s ease}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<nav aria-label="Navigasi utama">
+  <div class="wrap nav-in">
+    <a class="brand" href="#atas"><span class="dot" aria-hidden="true">dr</span><span>Dokter Tege<small>dr. Tegar Widyantoro</small></span></a>
+    <div class="nav-links">
+      <a href="#tentang">Tentang</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#karya">Karya</a>
+      <a href="#faq">Tanya Jawab</a>
+      <a class="btn btn-red nav-cta" href="https://wa.me/6285141091860?text=Halo%20Klinik%20Andamari%2C%20saya%20ingin%20bertanya%20tentang%20jadwal%20praktik%20dr.%20Tege." target="_blank" rel="noopener">Hubungi Klinik</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="atas">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="pulse" aria-hidden="true"></span> Dokter umum · Purwodadi, Pasuruan</span>
+      <h1>Halo, saya<br><span class="serif">Dokter</span> <span class="u">Tege.</span></h1>
+      <p class="lede">Saya <strong>dr. Tegar Widyantoro</strong> — dokter umum yang percaya kesehatan tidak harus dijelaskan dengan bahasa yang menakutkan. Di klinik saya merawat pasien, di internet saya <strong>meluruskan mitos kesehatan</strong> dengan bahasa manusia.</p>
+      <div class="hero-cta">
+        <a class="btn btn-red" href="#layanan">Lihat layanan &amp; jadwal</a>
+        <a class="btn btn-ghost" href="#karya">Baca karya saya ↓</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>3 rb+</b><span>pengikut di TikTok</span></div>
+        <div class="stat"><b>2 klinik</b><span>Andamari &amp; Global Dampit</span></div>
+        <div class="stat"><b>USG</b><span>layanan pemeriksaan USG</span></div>
+      </div>
+    </div>
+    <figure class="hero-photo" style="margin:0">
+      <span class="ring" aria-hidden="true"></span>
+      <img src="data:image/jpeg;base64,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" alt="Potret dr. Tegar Widyantoro mengenakan jas dokter dengan stetoskop, berlatar lingkaran merah" width="360" height="389">
+      <figcaption class="photo-tag">@dokter<span class="red">.tege</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<main class="wrap">
+
+  <section id="tentang" class="reveal">
+    <div class="sec-head"><span class="no">01</span><h2>Kenalan dulu</h2></div>
+    <p class="sec-sub">Dokter di ruang praktik, pembelajar di luar jam praktik.</p>
+    <div class="about-grid">
+      <div>
+        <p>Saya memimpin <strong>Klinik Andamari</strong> di Purwodadi, Kabupaten Pasuruan, dan juga berjaga malam di <strong>Klinik Global Dampit</strong>, Kabupaten Malang. Di sela itu, saya melayani pemeriksaan <strong>USG</strong> dan terus memperdalamnya.</p>
+        <p>Setiap hari saya bertemu pasien yang cemas bukan karena penyakitnya, tapi karena informasi yang simpang siur di media sosial. Dari situ saya mulai membuat konten edukasi — poster, video pendek, sampai ebook — supaya orang bisa mengambil keputusan kesehatan dengan tenang dan masuk akal.</p>
+        <p>Di luar kedokteran, saya pembelajar seumur hidup: kecerdasan emosional, filsafat, dan cara menjaga tubuh tetap bugar di tengah jadwal jaga yang tidak menentu. Semua itu ikut membentuk cara saya merawat pasien: <strong>ilmu yang kuat, disampaikan dengan empati.</strong></p>
+      </div>
+      <div class="values">
+        <div class="value">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+          <div><h3>Jelas, tanpa menakut-nakuti</h3><p>Diagnosis dan terapi dijelaskan sampai pasien benar-benar paham, bukan sekadar diberi resep.</p></div>
+        </div>
+        <div class="value">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          <div><h3>Berbasis bukti</h3><p>Konten dan terapi berpijak pada pedoman dan riset terkini — bukan katanya-katanya.</p></div>
+        </div>
+        <div class="value">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+          <div><h3>Manusiawi</h3><p>Pasien adalah manusia dengan cerita, bukan sekadar daftar gejala dan angka laboratorium.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="layanan" class="reveal">
+    <div class="sec-head"><span class="no">02</span><h2>Di mana bertemu saya</h2></div>
+    <p class="sec-sub">Tiga tempat praktik, satu tujuan: Anda pulang dengan pemahaman, bukan hanya obat.</p>
+    <div class="places">
+      <article class="place">
+        <span class="tag">Praktik utama</span>
+        <h3>Klinik Andamari</h3>
+        <span class="where"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Purwodadi, Kab. Pasuruan</span>
+        <p>Tempat saya memimpin layanan dan praktik sebagai dokter umum. Konsultasi, pemeriksaan, dan rujukan terarah bila diperlukan.</p>
+        <span class="foot">Jadwal: tanyakan via WhatsApp klinik ↓</span>
+      </article>
+      <article class="place">
+        <span class="tag">Jaga malam</span>
+        <h3>Klinik Global Dampit</h3>
+        <span class="where"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Dampit, Kab. Malang</span>
+        <p>Layanan malam untuk warga Dampit dan sekitarnya — keluhan yang tidak bisa menunggu sampai pagi.</p>
+        <span class="foot">Jadwal jaga bergilir tiap pekan</span>
+      </article>
+      <article class="place">
+        <span class="tag">Pemeriksaan penunjang</span>
+        <h3>Layanan USG</h3>
+        <span class="where"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Gondanglegi, Kab. Malang</span>
+        <p>Pemeriksaan ultrasonografi untuk membantu menegakkan diagnosis dengan lebih pasti, dijelaskan hasilnya dengan bahasa sederhana.</p>
+        <span class="foot">Dengan perjanjian</span>
+      </article>
+    </div>
+    <ul class="services" aria-label="Layanan yang tersedia">
+      <li>Konsultasi dokter umum</li>
+      <li>Pemeriksaan USG</li>
+      <li>Pengelolaan penyakit kronis</li>
+      <li>Edukasi &amp; skrining kesehatan</li>
+      <li>Rujukan terarah</li>
+      <li>Konten edukasi untuk komunitas</li>
+    </ul>
+  </section>
+
+  <section id="karya" class="reveal">
+    <div class="sec-head"><span class="no">03</span><h2>Karya &amp; edukasi</h2></div>
+    <p class="sec-sub">Yang saya buat di luar ruang praktik — semuanya berangkat dari pertanyaan nyata pasien.</p>
+    <div class="filters" role="group" aria-label="Saring karya">
+      <button class="chip" data-filter="all" aria-pressed="true">Semua</button>
+      <button class="chip" data-filter="buku" aria-pressed="false">Buku &amp; aplikasi</button>
+      <button class="chip" data-filter="konten" aria-pressed="false">Konten edukasi</button>
+    </div>
+    <div class="works">
+      <article class="work dark" data-kind="buku">
+        <span class="kind">Ebook · Gumroad</span>
+        <h3>Health Myths</h3>
+        <p>Mitos kesehatan paling bandel yang beredar di masyarakat — dibedah satu per satu: mana yang benar, mana yang perlu diluruskan, dan apa kata bukti ilmiahnya.</p>
+        <span class="foot">Tersedia di Gumroad →</span>
+      </article>
+      <article class="work red-card" data-kind="buku">
+        <span class="kind">Aplikasi · Diabetes</span>
+        <h3>DiabetKu</h3>
+        <p>Pendamping harian bagi penyandang diabetes untuk memahami dan mengelola kondisinya dengan lebih percaya diri.</p>
+        <span class="foot">Untuk pasien &amp; keluarga →</span>
+      </article>
+      <article class="work" data-kind="konten">
+        <span class="kind">Poster &amp; video · TikTok</span>
+        <h3>@dokter.tege</h3>
+        <p>Edukasi kesehatan format pendek: puasa 16:8, gula darah, tekanan darah, dan topik yang paling sering ditanyakan pasien. Singkat, jujur, tanpa sensasi.</p>
+        <span class="foot">3.000+ pengikut dan terus belajar →</span>
+      </article>
+    </div>
+  </section>
+</main>
+
+<div class="principle reveal">
+  <div class="wrap">
+    <blockquote>“Tugas dokter bukan hanya menyembuhkan, tapi membuat pasien <em>mengerti</em> tubuhnya sendiri.”</blockquote>
+    <cite>— Prinsip yang saya pegang di setiap praktik</cite>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="faq" class="reveal">
+    <div class="sec-head"><span class="no">04</span><h2>Sering ditanyakan</h2></div>
+    <p class="sec-sub">Sebelum datang atau menghubungi, mungkin ini menjawab pertanyaan Anda.</p>
+    <div class="faq">
+      <details>
+        <summary>Bagaimana cara berobat dengan dr. Tege?<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>Datang langsung ke Klinik Andamari di Purwodadi, Pasuruan, atau tanyakan jadwal praktik terbaru lewat WhatsApp klinik di <strong>0851-4109-1860</strong>. Untuk layanan USG di Gondanglegi, buat perjanjian terlebih dahulu.</p></div>
+      </details>
+      <details>
+        <summary>Bisakah konsultasi lewat WhatsApp atau media sosial?<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>WhatsApp klinik bisa dipakai untuk bertanya jadwal dan informasi layanan. Namun diagnosis dan terapi tetap membutuhkan pemeriksaan langsung — keluhan yang sama bisa berarti hal yang sangat berbeda pada orang yang berbeda.</p></div>
+      </details>
+      <details>
+        <summary>Apakah konten edukasi ini bisa menggantikan konsultasi?<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>Tidak. Konten di situs dan media sosial saya bersifat edukasi umum. Bila Anda punya keluhan, riwayat penyakit, atau sedang minum obat tertentu, keputusan medis harus dibuat bersama dokter yang memeriksa Anda.</p></div>
+      </details>
+      <details>
+        <summary>Bagaimana bila keadaan darurat?<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>Jangan menunggu balasan pesan. Segera ke IGD rumah sakit terdekat atau hubungi layanan darurat <strong>119</strong>. Nyeri dada hebat, sesak berat, penurunan kesadaran, dan perdarahan hebat adalah tanda untuk bertindak sekarang juga.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="contact reveal" id="kontak" aria-label="Kontak">
+    <div class="contact-in">
+      <span class="mono" style="color:#ff7d90">05 · Kontak</span>
+      <h2 style="margin-top:12px">Mari terhubung</h2>
+      <p>Untuk jadwal praktik dan informasi layanan, hubungi WhatsApp Klinik Andamari. Untuk edukasi kesehatan harian, ikuti saya di media sosial.</p>
+      <div class="contact-cta">
+        <a class="btn btn-wa" href="https://wa.me/6285141091860?text=Halo%20Klinik%20Andamari%2C%20saya%20ingin%20bertanya%20tentang%20jadwal%20praktik%20dr.%20Tege." target="_blank" rel="noopener">WhatsApp Klinik</a>
+        <button class="copy-btn" id="copyBtn" type="button">Salin nomor: 0851-4109-1860</button>
+      </div>
+      <div class="socials">
+        <a href="https://www.tiktok.com/@dokter.tege" target="_blank" rel="noopener">TikTok <b>@dokter.tege</b></a>
+        <a href="#karya">Ebook <b>Health Myths</b></a>
+        <a href="#layanan">Praktik <b>Purwodadi · Dampit · Gondanglegi</b></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <a class="brand" href="#atas"><span class="dot" aria-hidden="true">dr</span><span>Dokter Tege</span></a>
+      <span>dr. Tegar Widyantoro · Dokter Umum</span>
+      <span class="mono" style="text-transform:none;letter-spacing:.02em">doktertege.my.id</span>
+    </div>
+    <p class="disclaimer">Seluruh konten di halaman ini bersifat edukasi kesehatan umum dan tidak menggantikan pemeriksaan, diagnosis, maupun terapi oleh dokter yang merawat Anda. Dalam keadaan darurat, segera ke IGD terdekat atau hubungi 119.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* Marquee */
+  var words = ["Edukasi kesehatan","Tanpa mitos","Bahasa sederhana","Berbasis bukti","Konsultasi umum","Layanan USG","Purwodadi · Pasuruan"];
+  var half = words.map(function(w){return "<span>"+w+"</span><span class='sep'>✦</span>";}).join("");
+  document.getElementById("marqueeTrack").innerHTML = half + half;
+
+  /* Filter karya */
+  var chips = document.querySelectorAll(".chip");
+  var works = document.querySelectorAll(".work");
+  chips.forEach(function(chip){
+    chip.addEventListener("click",function(){
+      chips.forEach(function(c){c.setAttribute("aria-pressed","false");});
+      chip.setAttribute("aria-pressed","true");
+      var f = chip.getAttribute("data-filter");
+      works.forEach(function(w){
+        w.style.display = (f==="all" || w.getAttribute("data-kind")===f) ? "" : "none";
+      });
+    });
+  });
+
+  /* Salin nomor WA */
+  var btn = document.getElementById("copyBtn");
+  btn.addEventListener("click",function(){
+    var num = "085141091860";
+    function done(){ btn.textContent = "✓ Nomor tersalin"; setTimeout(function(){btn.textContent="Salin nomor: 0851-4109-1860";},2200); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(num).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value=num;document.body.appendChild(ta);
+      ta.select();try{document.execCommand("copy");done();}catch(e){btn.textContent=num;}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* Reveal on scroll */
+  var els = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} });
+    },{threshold:.08});
+    els.forEach(function(el){io.observe(el);});
+  } else {
+    els.forEach(function(el){el.classList.add("in");});
+  }
+})();
+</script>
+</body>
+</html>
