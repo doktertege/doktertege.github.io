@@ -23,12 +23,12 @@
 <meta property="og:locale:alternate" content="en_US" />
 <meta property="og:url" content="https://doktertege.my.id/" />
 <meta property="og:title" content="Dokter Tege — dr. Tegar Widyantoro, Dokter Umum" />
-<meta property="og:description" content="Jadwal praktik live, janji temu via WhatsApp, layanan USG Sabtu, kalkulator kesehatan, dan edukasi tanpa mitos dari dr. Tegar Widyantoro (Arjowinangun, Kedungkandang, Kota Malang)." />
+<meta property="og:description" content="Jadwal praktik live, janji temu via WhatsApp, layanan USG, kalkulator kesehatan, dan edukasi tanpa mitos dari dr. Tegar Widyantoro (Arjowinangun, Kedungkandang, Kota Malang)." />
 <meta property="og:image" content="https://doktertege.my.id/og.jpg" />
 <meta property="og:image:alt" content="Potret dr. Tegar Widyantoro (Dokter Tege) dengan jas dokter dan stetoskop" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Dokter Tege — dr. Tegar Widyantoro, Dokter Umum" />
-<meta name="twitter:description" content="Jadwal praktik live, janji temu via WhatsApp, USG Sabtu, kalkulator kesehatan, dan edukasi tanpa mitos." />
+<meta name="twitter:description" content="Jadwal praktik live, janji temu via WhatsApp, USG, kalkulator kesehatan, dan edukasi tanpa mitos." />
 <meta name="twitter:image" content="https://doktertege.my.id/og.jpg" />
 <meta name="twitter:image:alt" content="Potret dr. Tegar Widyantoro (Dokter Tege) dengan jas dokter dan stetoskop" />
 <title>Dokter Tege — dr. Tegar Widyantoro</title>
@@ -81,7 +81,7 @@
         { "@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "00:00", "closes": "23:59" },
         { "@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "00:00", "closes": "07:00" }
       ],
-      "description": "dr. Tegar Widyantoro bertugas Senin 07.00 sampai Rabu 07.00 WIB."
+      "description": "dr. Tegar Widyantoro bertugas Senin 07.00 sampai Rabu 07.00 WIB. Layanan USG Senin 09.30-13.00 dan Selasa 09.30-18.00 WIB."
     },
     {
       "@type": "MedicalClinic",
@@ -100,7 +100,7 @@
         { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "00:00", "closes": "23:59" },
         { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "00:00", "closes": "07:00" }
       ],
-      "description": "dr. Tegar Widyantoro, pimpinan klinik, bertugas Kamis 07.00 sampai Sabtu 07.00 WIB."
+      "description": "dr. Tegar Widyantoro, pimpinan klinik, bertugas Kamis 07.00 sampai Sabtu 07.00 WIB. Layanan USG Kamis dan Jumat 07.00-21.00 WIB."
     },
     {
       "@type": "MedicalClinic",
@@ -289,6 +289,7 @@ h2{font-size:clamp(1.9rem,4.4vw,2.8rem)}
 .place p{margin:3px 0 0;color:var(--ink-soft);font-size:.97rem}
 .place .sched{margin-top:10px;background:var(--burgundy-soft);border-radius:13px;padding:11px 14px;font-weight:700;font-size:.94rem}
 .place .sched small{display:block;font-weight:500;color:var(--ink-soft);font-size:.85rem}
+.place .sched.usg{background:var(--gold-soft);border:1px solid var(--gold);margin-top:8px}
 .place .foot{margin-top:auto;padding-top:15px;display:flex;flex-wrap:wrap;gap:9px}
 .place .foot a{text-decoration:none;font-weight:700;font-size:.9rem;border:1.5px solid var(--burgundy);color:var(--burgundy-2);border-radius:99px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center}
 :root[data-theme="dark"] .place .foot a{color:var(--burgundy-2);border-color:var(--burgundy-2)}
@@ -748,6 +749,54 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
 .immun-item.next{border:2px solid var(--gold);background:var(--burgundy-soft)}
 .immun-item .badge-next{display:inline-block;background:var(--burgundy);color:#fbeef0;border:1px solid var(--gold);border-radius:99px;font-size:.72rem;font-weight:800;padding:2px 10px;margin-left:8px;vertical-align:2px}
 @media(max-width:520px){.immun-item{flex-direction:column;gap:3px}.immun-item .when{min-width:0}}
+
+/* Detail tiap panel menu */
+.detail{margin-top:30px}
+.detail>h3{font-size:1.45rem;margin-bottom:6px}
+.detail>.detail-sub{color:var(--ink-soft);margin:0 0 18px;max-width:46rem}
+.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.detail-grid.two{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.detail-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.detail-grid,.detail-grid.two{grid-template-columns:1fr}}
+.detail-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 21px}
+.detail-card h4{font-family:"Marcellus",serif;font-weight:400;font-size:1.16rem;margin:0 0 7px;line-height:1.25}
+.detail-card p{margin:0 0 9px;color:var(--ink-soft);font-size:.96rem}
+.detail-card p:last-child{margin-bottom:0}
+.detail-card ul,.detail-card ol{margin:0;padding-left:20px;color:var(--ink-soft);font-size:.96rem}
+.detail-card li{margin-bottom:6px}
+.detail-card li:last-child{margin-bottom:0}
+.detail-card .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--burgundy);color:var(--gold-2);border:1px solid var(--gold);font-weight:800;font-size:.88rem;margin-bottom:11px}
+.detail-acc{margin-top:14px;display:grid;gap:10px}
+.detail-acc details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px}
+.detail-acc summary{list-style:none;cursor:pointer;font-weight:750;padding:16px 0;min-height:52px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.detail-acc summary::-webkit-details-marker{display:none}
+.detail-acc summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:1.15rem;font-weight:400;transition:transform .2s ease}
+.detail-acc details[open] summary::after{transform:rotate(45deg)}
+.detail-acc .acc-body{padding:0 0 18px;color:var(--ink-soft);font-size:.97rem;max-width:52rem}
+.detail-acc .acc-body p{margin:0 0 10px}
+.detail-acc .acc-body ul{margin:0 0 10px;padding-left:20px}
+.detail-acc .acc-body li{margin-bottom:6px}
+.detail-note{margin-top:16px;background:var(--gold-soft);border:1px solid var(--gold);border-radius:16px;padding:16px 19px;font-size:.96rem}
+.detail-note p{margin:0}
+.week{display:grid;gap:9px}
+.week-row{display:grid;grid-template-columns:118px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px 18px;align-items:baseline}
+.week-row b{color:var(--gold);font-size:.92rem}
+.week-row span{color:var(--ink-soft);font-size:.96rem}
+.week-row span strong{color:var(--ink)}
+@media(max-width:520px){.week-row{grid-template-columns:1fr;gap:2px}}
+.poster details{margin-top:14px;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.poster summary{list-style:none;cursor:pointer;font-weight:800;font-size:.9rem;padding:12px 0 2px;min-height:44px}
+.poster summary::-webkit-details-marker{display:none}
+.poster .poster-more{font-size:.92rem;opacity:.94;padding:4px 0 6px}
+.poster .poster-more p{margin:0 0 8px;font-size:.92rem}
+.contact .detail>h3{color:#fbeef0}
+.contact .detail>.detail-sub{color:color-mix(in srgb,#fbeef0 84%,transparent)}
+.contact .detail-card{background:color-mix(in srgb,#fbeef0 8%,transparent);border-color:color-mix(in srgb,#fbeef0 28%,transparent)}
+.contact .detail-card p,.contact .detail-card ul,.contact .detail-card ol{color:color-mix(in srgb,#fbeef0 86%,transparent)}
+.contact .detail-acc details{background:color-mix(in srgb,#fbeef0 8%,transparent);border-color:color-mix(in srgb,#fbeef0 28%,transparent)}
+.contact .detail-acc .acc-body{color:color-mix(in srgb,#fbeef0 86%,transparent)}
+.contact .detail-note{background:color-mix(in srgb,#fbeef0 10%,transparent);color:#fbeef0}
+.tool .detail-acc details{background:var(--paper)}
 @media print{
   body *{visibility:hidden!important}
   #qrPoster,#qrPoster *{visibility:visible!important}
@@ -847,7 +896,7 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
     <p class="sec-sub">Dokter di ruang praktik, pembelajar di luar jam praktik.</p>
     <div class="about-grid">
       <div>
-        <p>Saya berdomisili di <strong>Arjowinangun, Kedungkandang, Kota Malang</strong>. Saya memimpin <strong>KPRI Andamari</strong> di Purwodadi, Kabupaten Pasuruan, dan juga praktik di <strong>KPRI Global Sarana Medika</strong>, Dampit, Kabupaten Malang. Setiap Sabtu sore saya melayani pemeriksaan <strong>USG</strong> di <strong>Praktek Bidan Avivin</strong>, Gondanglegi.</p>
+        <p>Saya berdomisili di <strong>Arjowinangun, Kedungkandang, Kota Malang</strong>. Saya memimpin <strong>KPRI Andamari</strong> di Purwodadi, Kabupaten Pasuruan, dan juga praktik di <strong>KPRI Global Sarana Medika</strong>, Dampit, Kabupaten Malang. Saya juga melayani pemeriksaan <strong>USG</strong>: Senin–Selasa di Global Sarana Medika, Kamis–Jumat di Andamari, dan Sabtu sore di <strong>Praktek Bidan Avivin</strong>, Gondanglegi.</p>
         <p>Setiap hari saya bertemu pasien yang cemas bukan karena penyakitnya, tapi karena informasi yang simpang siur di media sosial. Dari situ saya mulai membuat konten edukasi — poster, video pendek, sampai ebook — supaya orang bisa mengambil keputusan kesehatan dengan tenang dan masuk akal.</p>
         <p>Di luar kedokteran, saya pembelajar seumur hidup: kecerdasan emosional, filsafat, dan cara menjaga tubuh tetap bugar di tengah jadwal jaga yang tidak menentu. Semua itu ikut membentuk cara saya merawat pasien: <strong>ilmu yang kuat, disampaikan dengan empati.</strong></p>
       </div>
@@ -866,6 +915,28 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
         </div>
       </div>
     </div>
+    <div class="detail">
+      <h3>Fakta ringkas</h3>
+      <p class="detail-sub">Hal-hal pokok tentang saya, tanpa perlu menggulir ke mana-mana.</p>
+      <div class="detail-grid">
+        <div class="detail-card"><h4>Domisili &amp; wilayah praktik</h4><p>Tinggal di Arjowinangun, Kedungkandang, Kota Malang. Praktik di tiga tempat: Dampit dan Gondanglegi (Kab. Malang) serta Purwodadi (Kab. Pasuruan).</p></div>
+        <div class="detail-card"><h4>Pendidikan &amp; registrasi</h4><p>Lulus Profesi Dokter di Universitas Muhammadiyah Malang pada 9 April 2018, dengan Surat Tanda Registrasi (STR) seumur hidup.</p></div>
+        <div class="detail-card"><h4>Peran saat ini</h4><p>Pimpinan KPRI Andamari dan dokter umum di KPRI Global Sarana Medika. Layanan USG: Global Senin 09.30–13.00 &amp; Selasa 09.30–18.00, Andamari Kamis–Jumat 07.00–21.00, Bidan Avivin Sabtu 16.00–selesai.</p></div>
+      </div>
+      <div class="detail-acc">
+        <details><summary>Bagaimana saya menangani konsultasi?</summary><div class="acc-body">
+          <p>Saya mulai dari cerita Anda: keluhan utama, sejak kapan, apa yang memperberat atau meringankan, obat yang sudah diminum, alergi, dan riwayat penyakit. Setelah itu pemeriksaan fisik, dan bila perlu pemeriksaan penunjang seperti USG atau rujukan terarah.</p>
+          <p>Di akhir, saya jelaskan tiga hal dengan bahasa sederhana: <strong>apa yang kemungkinan terjadi, apa rencana terapinya, dan tanda apa yang membuat Anda harus kembali lebih cepat</strong>. Bila ada yang belum jelas, silakan bertanya — itu bagian dari pengobatan, bukan gangguan.</p>
+        </div></details>
+        <details><summary>Kenapa saya membuat konten edukasi?</summary><div class="acc-body">
+          <p>Karena pertanyaan yang sama berulang setiap hari di ruang praktik: soal gula darah, tensi, antibiotik, puasa, dan mitos yang beredar di media sosial. Poster, artikel, kuis, dan ebook di halaman ini adalah jawaban atas pertanyaan nyata pasien, ditulis agar bisa dibaca ulang di rumah dan dibagikan ke keluarga.</p>
+          <p>Konten edukasi bersifat umum dan tidak menggantikan pemeriksaan langsung, karena keluhan yang sama bisa berarti hal berbeda pada orang yang berbeda.</p>
+        </div></details>
+        <details><summary>Apa yang saya pelajari di luar kedokteran?</summary><div class="acc-body">
+          <p>Kecerdasan emosional, filsafat, dan cara menjaga tubuh tetap bugar di tengah jadwal jaga yang tidak menentu. Desember 2026 saya juga mengikuti Pelatihan Pencegahan dan Pengendalian Infeksi (PPI) MITA Batch 4 untuk mutu layanan klinik. Semua itu ikut membentuk cara saya merawat pasien: ilmu yang kuat, disampaikan dengan empati.</p>
+        </div></details>
+      </div>
+    </div>
   </section>
 
   <section id="layanan" class="reveal">
@@ -878,7 +949,8 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
         <h3>KPRI Global Sarana Medika</h3>
         <span class="where"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Jl. Gunung Jati No. 8, Dampit, Kab. Malang</span>
         <p>Praktik dokter umum untuk warga Dampit dan sekitarnya.</p>
-        <div class="sched">Senin 07.00 — Rabu 07.00<small>dr. Tegar bertugas dalam rentang ini</small></div>
+        <div class="sched">Praktik umum: Senin 07.00 — Rabu 07.00<small>dr. Tegar bertugas dalam rentang ini</small></div>
+        <div class="sched usg">USG: Senin 09.30–13.00 · Selasa 09.30–18.00<small>Jadwal khusus pemeriksaan USG (WIB)</small></div>
         <div class="foot">
           <a href="https://www.google.com/maps/search/?api=1&amp;query=KPRI+Global+Sarana+Medika+Jl.+Gunung+Jati+No.+8+Dampit+Kabupaten+Malang" target="_blank" rel="noopener">Buka di Google Maps ↗</a>
           <a class="wa-link" href="https://wa.me/6281249301012?text=Halo%20dr.%20Tege%2C%20saya%20ingin%20janji%20temu%20di%20KPRI%20Global%20Sarana%20Medika." target="_blank" rel="noopener">Janji via WA</a>
@@ -890,7 +962,8 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
         <h3>KPRI Andamari</h3>
         <span class="where"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Jl. Raya Nongkojajar, Purwodadi, Kab. Pasuruan</span>
         <p>Tempat saya memimpin layanan dan praktik sebagai dokter umum. Konsultasi, pemeriksaan, dan rujukan terarah bila diperlukan.</p>
-        <div class="sched">Kamis 07.00 — Sabtu 07.00<small>dr. Tegar bertugas dalam rentang ini</small></div>
+        <div class="sched">Praktik umum: Kamis 07.00 — Sabtu 07.00<small>dr. Tegar bertugas dalam rentang ini</small></div>
+        <div class="sched usg">USG: Kamis &amp; Jumat 07.00–21.00<small>Jadwal khusus pemeriksaan USG (WIB)</small></div>
         <div class="foot">
           <a href="https://www.google.com/maps/search/?api=1&amp;query=KPRI+Andamari+Jl.+Raya+Nongkojajar+Purwodadi+Kabupaten+Pasuruan" target="_blank" rel="noopener">Buka di Google Maps ↗</a>
           <a class="wa-link" href="https://wa.me/6281249301012?text=Halo%20dr.%20Tege%2C%20saya%20ingin%20janji%20temu%20di%20KPRI%20Andamari." target="_blank" rel="noopener">Janji via WA</a>
@@ -902,7 +975,7 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
         <h3>Praktek Bidan Avivin</h3>
         <span class="where"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Jl. Letjend Panjaitan No. 104, Gondanglegi Kulon, Gondanglegi, Kab. Malang</span>
         <p>Pemeriksaan ultrasonografi (USG) untuk membantu menegakkan diagnosis dengan lebih pasti, hasilnya dijelaskan dengan bahasa sederhana.</p>
-        <div class="sched">Sabtu 16.00 — selesai (USG)<small>Tempat praktik buka setiap hari 07.00–21.00</small></div>
+        <div class="sched usg">USG: Sabtu 16.00 — selesai<small>Tempat praktik buka setiap hari 07.00–21.00</small></div>
         <div class="foot">
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Praktek+Bidan+Avivin+Jl.+Letjend+Panjaitan+No.+104+Gondanglegi+Kabupaten+Malang" target="_blank" rel="noopener">Buka di Google Maps ↗</a>
           <a class="wa-link" href="https://wa.me/6281249301012?text=Halo%20dr.%20Tege%2C%20saya%20ingin%20janji%20USG%20Sabtu%20di%20Praktek%20Bidan%20Avivin." target="_blank" rel="noopener">Janji USG via WA</a>
@@ -918,6 +991,31 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
       <li>Rujukan terarah</li>
       <li>Konten edukasi untuk komunitas</li>
     </ul>
+    <div class="detail">
+      <h3>Jadwal seminggu dalam sekali lihat</h3>
+      <p class="detail-sub">Rentang di bawah adalah waktu dr. Tege bertugas di tiap tempat. Di luar rentang itu, jadwal praktik saya tidak tercantum di halaman ini — tanyakan lewat WhatsApp sebelum datang.</p>
+      <div class="week">
+        <div class="week-row"><b>Senin – Rabu</b><span><strong>KPRI Global Sarana Medika, Dampit</strong> — praktik umum Senin 07.00 sampai Rabu 07.00. <strong>USG: Senin 09.30–13.00 dan Selasa 09.30–18.00 WIB.</strong></span></div>
+        <div class="week-row"><b>Kamis – Sabtu</b><span><strong>KPRI Andamari, Purwodadi</strong> — praktik umum Kamis 07.00 sampai Sabtu 07.00, saya juga pimpinan klinik di sini. <strong>USG: Kamis dan Jumat 07.00–21.00 WIB.</strong></span></div>
+        <div class="week-row"><b>Sabtu sore</b><span><strong>Praktek Bidan Avivin, Gondanglegi</strong> — <strong>USG Sabtu 16.00 sampai selesai.</strong> Tempat praktiknya sendiri buka setiap hari 07.00–21.00.</span></div>
+      </div>
+      <div class="detail-grid" style="margin-top:14px">
+        <div class="detail-card"><h4>Sebelum datang, siapkan ini</h4><ul>
+          <li>Catatan keluhan: sejak kapan, dan apa yang sudah dicoba</li>
+          <li>Daftar obat yang sedang diminum, termasuk jamu/herbal dan suplemen</li>
+          <li>Hasil laboratorium, USG, atau surat rujukan sebelumnya bila ada</li>
+          <li>Riwayat alergi obat dan penyakit kronis (diabetes, hipertensi, asma, dll.)</li>
+        </ul></div>
+        <div class="detail-card"><h4>Khusus janji USG</h4><p>USG tersedia di tiga tempat: <strong>Global</strong> Senin 09.30–13.00 &amp; Selasa 09.30–18.00, <strong>Andamari</strong> Kamis–Jumat 07.00–21.00, <strong>Bidan Avivin</strong> Sabtu 16.00–selesai. Buat janji dulu lewat WhatsApp agar antrean tertata. Bawa hasil USG atau pemeriksaan sebelumnya bila ada. Untuk USG kehamilan, catat hari pertama haid terakhir (HPHT) bila ingat.</p><p>Persiapan khusus — misalnya perlu kandung kemih penuh atau puasa — tergantung jenis pemeriksaannya, jadi tanyakan saat membuat janji.</p></div>
+        <div class="detail-card"><h4>Layanan, maksudnya apa?</h4><ul>
+          <li><strong>Konsultasi dokter umum:</strong> keluhan akut maupun kontrol rutin</li>
+          <li><strong>Penyakit kronis:</strong> pendampingan diabetes, hipertensi, dan sejenisnya</li>
+          <li><strong>Skrining:</strong> cek risiko sebelum gejala muncul, mis. gula darah dan tensi</li>
+          <li><strong>Rujukan terarah:</strong> bila perlu dokter spesialis atau pemeriksaan lanjutan</li>
+        </ul></div>
+      </div>
+      <div class="detail-note"><p><strong>Soal biaya dan BPJS:</strong> keduanya tidak tercantum di halaman ini karena bisa berbeda per tempat dan jenis layanan. Tanyakan langsung lewat WhatsApp <strong>0812-4930-1012</strong> sebelum datang, supaya tidak ada kejutan. Keadaan darurat jangan menunggu jadwal — segera ke IGD terdekat atau hubungi <strong>119</strong>.</p></div>
+    </div>
   </section>
 
   <section id="pasien" class="reveal">
@@ -931,6 +1029,28 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
       </div>
       <a class="btn btn-cream" href="https://www.google.com/maps/search/?api=1&amp;query=Klinik+Andamari+Jl.+Raya+Nongkojajar+Purwodadi+Pasuruan" target="_blank" rel="noopener">Lihat ulasan di Google Maps ↗</a>
     </div>
+    <div class="detail">
+      <h3>Kenapa ulasannya tidak ditampilkan di sini?</h3>
+      <p class="detail-sub">Sengaja. Testimoni yang dipilih sendiri mudah terlihat bagus tapi sulit dipercaya. Ulasan di Google Maps ditulis langsung oleh pasien, lengkap dengan yang kurang menyenangkan sekalipun — dan itu justru yang membuatnya berguna untuk Anda.</p>
+      <div class="detail-grid">
+        <div class="detail-card"><h4>Cara membaca ulasan dengan bijak</h4><ul>
+          <li>Lihat pola dari banyak ulasan, bukan satu ulasan paling ekstrem</li>
+          <li>Perhatikan tanggalnya — layanan bisa berubah dari waktu ke waktu</li>
+          <li>Bedakan keluhan soal antrean/parkir dengan soal mutu pemeriksaan</li>
+          <li>Ulasan yang menyebut pengalaman konkret lebih membantu daripada sekadar bintang</li>
+        </ul></div>
+        <div class="detail-card"><h4>Pernah berobat? Tulis ulasan yang membantu</h4><ul>
+          <li>Ceritakan layanannya: konsultasi, USG, atau kontrol rutin</li>
+          <li>Sebutkan yang terasa membantu — penjelasan, keramahan, kejelasan terapi</li>
+          <li>Sampaikan juga yang perlu diperbaiki, dengan bahasa yang sopan</li>
+          <li>Jangan menulis data medis pribadi yang sensitif di ruang publik</li>
+        </ul></div>
+        <div class="detail-card"><h4>Lihat ketiga tempat praktik di peta</h4><p>Selain Andamari, Anda juga bisa membuka lokasi dua tempat praktik lainnya untuk melihat alamat, rute, dan ulasan di sana.</p><p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=KPRI+Global+Sarana+Medika+Jl.+Gunung+Jati+No.+8+Dampit+Kabupaten+Malang" target="_blank" rel="noopener"><strong>Global Sarana Medika, Dampit ↗</strong></a><br>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Praktek+Bidan+Avivin+Jl.+Letjend+Panjaitan+No.+104+Gondanglegi+Kabupaten+Malang" target="_blank" rel="noopener"><strong>Praktek Bidan Avivin, Gondanglegi ↗</strong></a></p></div>
+      </div>
+      <div class="detail-note"><p>Ulasan, baik atau kurang baik, saya baca sebagai bahan perbaikan layanan. Bila ada pengalaman yang ingin disampaikan langsung, WhatsApp <strong>0812-4930-1012</strong> selalu terbuka.</p></div>
+    </div>
   </section>
 
   <section id="perjalanan" class="reveal">
@@ -939,8 +1059,8 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
     <ol class="timeline">
       <li><span class="when">9 April 2018</span><h3>Lulus Profesi Dokter</h3><p>Menyelesaikan pendidikan profesi dokter di Universitas Muhammadiyah Malang.</p></li>
       <li><span class="when">STR Seumur Hidup</span><h3>Surat Tanda Registrasi seumur hidup</h3><p>Terdaftar resmi sebagai dokter dengan STR berlaku seumur hidup.</p></li>
-      <li><span class="when">Purwodadi, Pasuruan</span><h3>Pimpinan Klinik Andamari (KPRI Andamari)</h3><p>Memimpin layanan klinik sekaligus praktik dokter umum, Kamis–Sabtu.</p></li>
-      <li><span class="when">Dampit, Kab. Malang</span><h3>Praktik di KPRI Global Sarana Medika</h3><p>Melayani pasien Dampit dan sekitarnya, Senin–Rabu.</p></li>
+      <li><span class="when">Purwodadi, Pasuruan</span><h3>Pimpinan Klinik Andamari (KPRI Andamari)</h3><p>Memimpin layanan klinik sekaligus praktik dokter umum, Kamis–Sabtu. Layanan USG Kamis dan Jumat 07.00–21.00 WIB.</p></li>
+      <li><span class="when">Dampit, Kab. Malang</span><h3>Praktik di KPRI Global Sarana Medika</h3><p>Melayani pasien Dampit dan sekitarnya, Senin–Rabu. Layanan USG Senin 09.30–13.00 dan Selasa 09.30–18.00 WIB.</p></li>
       <li><span class="when">Gondanglegi, Kab. Malang</span><h3>Layanan USG di Praktek Bidan Avivin</h3><p>Pemeriksaan ultrasonografi setiap Sabtu mulai 16.00 sampai selesai.</p></li>
       <li><span class="when">Desember 2026</span><h3>Pelatihan PPI MITA Batch 4</h3><p>Memperdalam pencegahan dan pengendalian infeksi untuk mutu layanan klinik.</p></li>
       <li><span class="when">Edukasi publik</span><h3>Penulis ebook kesehatan</h3><p>Menulis ebook dan konten edukasi untuk meluruskan mitos kesehatan di masyarakat.</p></li>
@@ -952,8 +1072,8 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
     <p class="sec-sub">Isi singkat, lalu terkirim sebagai pesan WhatsApp siap kirim ke dr. Tege.</p>
     <div class="book-grid">
       <div class="sched-list">
-        <div class="sched-item"><b>KPRI Global Sarana Medika — Dampit</b><span class="time">Senin 07.00 — Rabu 07.00</span><br><span>Jl. Gunung Jati No. 8, Dampit, Kab. Malang</span></div>
-        <div class="sched-item"><b>KPRI Andamari — Purwodadi</b><span class="time">Kamis 07.00 — Sabtu 07.00</span><br><span>Jl. Raya Nongkojajar, Purwodadi, Kab. Pasuruan</span></div>
+        <div class="sched-item"><b>KPRI Global Sarana Medika — Dampit</b><span class="time">Praktik umum Senin 07.00 — Rabu 07.00 · USG Senin 09.30–13.00 &amp; Selasa 09.30–18.00</span><br><span>Jl. Gunung Jati No. 8, Dampit, Kab. Malang</span></div>
+        <div class="sched-item"><b>KPRI Andamari — Purwodadi</b><span class="time">Praktik umum Kamis 07.00 — Sabtu 07.00 · USG Kamis &amp; Jumat 07.00–21.00</span><br><span>Jl. Raya Nongkojajar, Purwodadi, Kab. Pasuruan</span></div>
         <div class="sched-item"><b>Praktek Bidan Avivin — Gondanglegi (USG)</b><span class="time">Sabtu 16.00 — selesai</span><br><span>Jl. Letjend Panjaitan No. 104, Gondanglegi Kulon, Gondanglegi, Kab. Malang</span></div>
         <div class="sched-item"><b>Keadaan darurat?</b><span>Jangan menunggu balasan pesan. Segera ke IGD terdekat atau hubungi <strong>119</strong>.</span></div>
       </div>
@@ -965,6 +1085,8 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
           <select id="fPlace" name="place" required>
             <option value="KPRI Global Sarana Medika, Dampit (Senin 07.00 — Rabu 07.00)">KPRI Global Sarana Medika, Dampit — Senin s.d. Rabu</option>
             <option value="KPRI Andamari, Purwodadi (Kamis 07.00 — Sabtu 07.00)">KPRI Andamari, Purwodadi — Kamis s.d. Sabtu</option>
+            <option value="USG di KPRI Global Sarana Medika, Dampit — Senin 09.30–13.00 / Selasa 09.30–18.00">USG Global, Dampit — Senin 09.30–13.00 / Selasa 09.30–18.00</option>
+            <option value="USG di KPRI Andamari, Purwodadi — Kamis &amp; Jumat 07.00–21.00">USG Andamari, Purwodadi — Kamis &amp; Jumat 07.00–21.00</option>
             <option value="Praktek Bidan Avivin, Gondanglegi — USG Sabtu 16.00">Praktek Bidan Avivin, Gondanglegi — USG Sabtu 16.00</option>
           </select>
         </div>
@@ -974,6 +1096,27 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
         <button class="btn btn-ghost form-alt" id="icsBtn" type="button">Tambah ke kalender HP (.ics)</button>
         <p class="form-note">Tombol WhatsApp membuka pesan terisi otomatis ke 0812-4930-1012; janji terkonfirmasi setelah dibalas dr. Tege. Tombol kalender mengunduh pengingat janji (.ics) sesuai tanggal &amp; tempat pilihan Anda.</p>
       </form>
+    </div>
+    <div class="detail">
+      <h3>Cara kerja janji temu ini</h3>
+      <p class="detail-sub">Form ini bukan pendaftaran yang tersimpan di website. Isinya diubah menjadi pesan WhatsApp siap kirim — Anda bisa membaca dan mengubahnya dulu sebelum menekan kirim di WhatsApp.</p>
+      <div class="detail-grid">
+        <div class="detail-card"><span class="num">1</span><h4>Isi form singkat</h4><p>Nama, tempat praktik, tanggal yang diinginkan, dan keluhan singkat. Pilih tempat yang jadwalnya cocok: praktik umum Global Senin–Rabu dan Andamari Kamis–Sabtu; USG Global Senin–Selasa, Andamari Kamis–Jumat, Avivin Sabtu 16.00.</p></div>
+        <div class="detail-card"><span class="num">2</span><h4>Kirim lewat WhatsApp</h4><p>Tombol hijau membuka WhatsApp dengan pesan terisi otomatis ke 0812-4930-1012. Periksa isinya, lalu kirim seperti pesan biasa.</p></div>
+        <div class="detail-card"><span class="num">3</span><h4>Tunggu balasan konfirmasi</h4><p>Janji dianggap terkonfirmasi setelah dibalas. Sambil menunggu, Anda bisa mengunduh pengingat kalender (.ics) dari tombol di bawah form — pengingatnya berbunyi 2 jam sebelum janji.</p></div>
+      </div>
+      <div class="detail-acc">
+        <details><summary>Keluhan singkat sebaiknya ditulis bagaimana?</summary><div class="acc-body">
+          <p>Cukup 1–2 kalimat: keluhan utama, sejak kapan, dan tujuan datang. Contoh: <em>“Demam dan batuk sejak kemarin, ingin periksa”</em> atau <em>“Kontrol gula darah dan tensi, obat hampir habis”</em> atau <em>“USG kehamilan, HPHT 12 Oktober”</em>.</p>
+          <p>Tidak perlu menulis riwayat lengkap atau mengirim foto hasil lab di pesan pertama — itu lebih baik dibahas saat pemeriksaan. Bila keluhan memburuk sebelum jadwal, jangan menunggu: periksa lebih cepat atau ke IGD.</p>
+        </div></details>
+        <details><summary>Tanggal yang saya pilih ternyata di luar jadwal tempat itu?</summary><div class="acc-body">
+          <p>Misalnya memilih Andamari pada hari Senin, padahal saya di sana Kamis–Sabtu. Tidak apa-apa — saat membalas WhatsApp, saya akan menawarkan tanggal terdekat yang sesuai jadwal tempat tersebut, atau tempat lain yang sedang saya jaga.</p>
+        </div></details>
+        <details><summary>Bisakah membuat janji untuk keluarga?</summary><div class="acc-body">
+          <p>Bisa. Tulis nama pasiennya di kolom nama, dan sebutkan hubungan Anda di keluhan singkat, misalnya <em>“untuk ibu saya, kontrol tensi”</em>. Untuk anak, sebutkan usianya agar saya bisa menyiapkan pendekatan yang sesuai.</p>
+        </div></details>
+      </div>
     </div>
   </section>
 
@@ -1000,6 +1143,20 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
         <div class="foot"><a href="https://www.tiktok.com/@dokter.tege" target="_blank" rel="noopener">Ikuti di TikTok ↗</a></div>
       </article>
     </div>
+    <div class="detail">
+      <h3>Lebih dekat dengan tiap karya</h3>
+      <p class="detail-sub">Tiga bentuk edukasi untuk tiga kebutuhan berbeda: membaca mendalam, pendampingan harian, dan pengingat singkat.</p>
+      <div class="detail-grid">
+        <div class="detail-card"><h4>Ebook “Health Myths”</h4><p>Untuk Anda yang ingin memahami <em>kenapa</em> sebuah mitos keliru, bukan sekadar dilarang mempercayainya. Tiap mitos dibedah: dari mana asalnya, apa kata bukti ilmiah, dan apa yang sebaiknya dilakukan.</p><p>Diakses lewat Gumroad — harga dan rincian isinya tercantum di halaman Gumroad tersebut, silakan periksa sebelum membeli.</p></div>
+        <div class="detail-card"><h4>Aplikasi DiabetKu</h4><p>Pendamping harian bagi penyandang diabetes agar lebih percaya diri memahami dan mengelola kondisinya di antara jadwal kontrol.</p><p>Tautan unduhnya belum dipasang di halaman ini. Untuk bertanya dan meminta akses, hubungi saya lewat WhatsApp — tombolnya ada di kartu DiabetKu di atas.</p></div>
+        <div class="detail-card"><h4>Poster &amp; video @dokter.tege</h4><p>Format pendek untuk topik yang paling sering ditanyakan pasien: puasa 16:8, gula darah, tekanan darah, antibiotik, tidur, dan sejenisnya. Singkat, jujur, tanpa sensasi.</p><p>Enam poster pilihan juga bisa dibaca langsung di menu Poster halaman ini, lengkap dengan penjelasannya.</p></div>
+      </div>
+      <div class="detail-acc">
+        <details><summary>Apakah karya-karya ini menggantikan konsultasi?</summary><div class="acc-body"><p>Tidak. Ebook, aplikasi, poster, dan video bersifat edukasi umum. Keputusan soal obat, dosis, dan terapi tetap harus dibuat bersama dokter yang memeriksa Anda dan mengetahui riwayat lengkap Anda.</p></div></details>
+        <details><summary>Boleh membagikan poster dan video ke keluarga?</summary><div class="acc-body"><p>Boleh, bahkan dianjurkan — edukasi kesehatan paling terasa manfaatnya bila menyebar ke orang terdekat. Mohon bagikan apa adanya tanpa mengubah isi, dan sertakan sumbernya (@dokter.tege / doktertege.my.id) agar yang membaca bisa memeriksa konteks lengkapnya.</p></div></details>
+        <details><summary>Punya usulan topik edukasi?</summary><div class="acc-body"><p>Silakan sampaikan lewat WhatsApp untuk usulan pribadi, atau di kolom komentar TikTok/Threads untuk diskusi terbuka. Topik yang paling sering ditanyakan pasien biasanya yang saya dahulukan.</p></div></details>
+      </div>
+    </div>
   </section>
 
   <section id="artikel" class="reveal">
@@ -1015,6 +1172,9 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
           <p>Kunci 16:8 bukan kelaparan, melainkan <strong>jadwal</strong>. Misalnya makan pukul 12.00–20.00, lalu berhenti makan sampai besok siang. Air putih, teh, dan kopi tanpa gula tetap boleh di luar jendela makan.</p>
           <p>Mulai bertahap: 12:12 selama seminggu, lalu 14:10, baru 16:8. Di dalam jendela makan, prioritaskan protein dan sayur agar tidak “balas dendam” dengan gorengan dan minuman manis.</p>
           <p><strong>Jangan mulai tanpa konsultasi</strong> bila Anda hamil/menyusui, punya riwayat gangguan makan, diabetes dengan insulin atau sulfonilurea, atau penyakit kronis lain. Pusing berat, gemetar, dan keringat dingin adalah tanda berhenti dan periksa.</p>
+          <p><strong>Contoh harinya:</strong> bangun dan beraktivitas seperti biasa, air putih/teh/kopi tanpa gula boleh. Pukul 12.00 makan siang dengan protein (telur, ayam, ikan, tempe) dan sayur. Sore boleh camilan wajar. Makan terakhir selesai sebelum 20.00, lalu berhenti sampai besok siang.</p>
+          <p><strong>Yang sering menggagalkan:</strong> jendela makan dipakai “balas dendam” — gorengan, minuman manis, dan porsi berlipat. Puasa mengatur <em>kapan</em> makan; kualitas dan jumlah tetap menentukan hasil. Bila berat badan tidak bergerak setelah beberapa minggu, yang perlu ditinjau biasanya isi piringnya, bukan jam puasanya ditambah.</p>
+          <p>Obat rutin tetap diminum sesuai jadwal dokter Anda; bila obat harus diminum bersama makanan, sesuaikan jendela makan atau diskusikan dulu — jangan menggeser obat sendiri.</p>
         </div></details>
       </article>
       <article class="article">
@@ -1032,6 +1192,9 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
             <li>Bayi di bawah 3 bulan dengan suhu ≥ 38°C</li>
           </ul>
           <p>Antibiotik tidak menyembuhkan demam karena virus. Pemeriksaan langsung membantu membedakan penyebabnya.</p>
+          <p><strong>Cara memantau di rumah:</strong> ukur suhu dengan termometer (bukan punggung tangan), catat jam dan angkanya, dan perhatikan asupan cairan serta urine. Urine yang makin sedikit dan pekat adalah tanda kurang cairan.</p>
+          <p><strong>Soal obat penurun demam:</strong> parasetamol dipakai untuk kenyamanan, bukan mengejar suhu normal. Ikuti dosis di kemasan berdasarkan berat badan untuk anak, dan jangan menggabungkan beberapa obat flu sekaligus tanpa membaca kandungannya — banyak yang sama-sama berisi parasetamol.</p>
+          <p>Demam yang turun lalu naik lagi setelah beberapa hari membaik juga alasan untuk periksa, karena bisa menandakan infeksi baru atau komplikasi.</p>
         </div></details>
       </article>
       <article class="article">
@@ -1041,7 +1204,10 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
         <details><summary>Baca artikel ↓</summary><div class="body">
           <p>Periksa gula darah bila Anda berusia ≥ 35 tahun, berat badan berlebih, ada keluarga diabetes, hipertensi, atau pernah gula darah tinggi saat hamil. Gula darah puasa normal di bawah 100 mg/dL; 100–125 adalah pradiabetes — zona yang masih bisa berbalik.</p>
           <p>Pencegahan yang terbukti: turunkan 5–7% berat badan bila berlebih, jalan cepat 150 menit per minggu, kurangi minuman manis, dan tidur cukup. Langkah kecil yang konsisten mengalahkan diet ekstrem sesaat.</p>
-          <p>Coba skrining risiko di kalkulator di bawah, lalu diskusikan hasilnya saat kontrol.</p>
+          <p>Coba skrining risiko di menu Kalkulator halaman ini, lalu diskusikan hasilnya saat kontrol.</p>
+          <p><strong>Membaca angka gula darah puasa:</strong> di bawah 100 mg/dL normal; 100–125 pradiabetes; 126 ke atas pada dua kali pemeriksaan mengarah ke diabetes. Satu angka saja belum cukup untuk diagnosis — dokter akan mengonfirmasikannya, kadang dengan HbA1c yang menggambarkan rata-rata gula darah 2–3 bulan.</p>
+          <p><strong>Langkah pencegahan yang paling terasa:</strong> kurangi minuman manis terlebih dahulu (satu gelas teh manis ≈ 4–5 sendok teh gula), jalan cepat 150 menit per minggu, jaga lingkar pinggang, dan tidur 7–9 jam. Pada pradiabetes, kombinasi ini terbukti bisa menunda atau mencegah diabetes tipe 2.</p>
+          <p>Bila sudah terdiagnosis diabetes, kuncinya adalah kontrol teratur dan obat diminum konsisten — bukan berhenti saat merasa enak, karena gula darah tinggi sering tanpa gejala.</p>
         </div></details>
       </article>
     </div>
@@ -1055,18 +1221,35 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
         <a class="btn btn-ghost" href="https://www.threads.net/@doktertege" target="_blank" rel="noopener">Diskusi di Threads ↗</a>
       </div>
     </div>
+    <div class="detail">
+      <h3>Mulai dari mana?</h3>
+      <div class="detail-grid">
+        <div class="detail-card"><h4>Sedang mengatur pola makan</h4><p>Mulai dari artikel <strong>Puasa 16:8</strong> — termasuk cara memulai bertahap dan siapa yang tidak boleh mencobanya tanpa konsultasi.</p></div>
+        <div class="detail-card"><h4>Ada keluarga yang demam</h4><p>Baca <strong>Demam: kapan cukup di rumah, kapan harus periksa</strong> — daftar tanda bahayanya bisa jadi pegangan sebelum memutuskan berangkat.</p></div>
+        <div class="detail-card"><h4>Khawatir soal gula darah</h4><p>Baca <strong>Cek gula darah &amp; mencegah diabetes</strong>, lalu lanjutkan ke skrining risiko diabetes (FINDRISC) di menu Kalkulator.</p></div>
+      </div>
+      <div class="detail-note"><p>Artikel di sini adalah edukasi umum dengan bahasa sederhana. Bila isi artikel terasa bertentangan dengan anjuran dokter yang merawat Anda, ikuti dokter Anda — beliau yang mengetahui riwayat lengkap Anda — dan tanyakan perbedaannya saat kontrol.</p></div>
+    </div>
   </section>
 
   <section id="poster" class="reveal">
     <div class="sec-head"><span class="no">08</span><h2>Galeri poster edukasi</h2></div>
     <p class="sec-sub">Poster ringkas dari topik yang paling sering ditanyakan pasien dan pengikut.</p>
     <div class="grid3">
-      <article class="poster p-burgundy"><span class="kind">Poster · Puasa</span><h3>Puasa 16:8</h3><p>Makan 12.00–20.00, puasa 20.00–12.00. Mulai bertahap 12:12 → 14:10 → 16:8. Air putih tetap jalan.</p><div class="foot">@dokter.tege</div></article>
-      <article class="poster p-gold"><span class="kind">Poster · Ibadah &amp; sehat</span><h3>Sholat rawatib qabliyah &amp; ba'diyah</h3><p>Subuh 2 sebelum · Dzuhur 4 sebelum + 2 sesudah · Maghrib 2 sesudah · Isya 2 sesudah. Gerakan ringan, hati tenang.</p><div class="foot">@dokter.tege</div></article>
-      <article class="poster p-cream"><span class="kind">Poster · Gula darah</span><h3>Minuman manis, musuh diam-diam</h3><p>Satu gelas teh manis ≈ 4–5 sendok teh gula. Ganti separuhnya dengan air putih, mulai hari ini.</p><div class="foot">@dokter.tege</div></article>
-      <article class="poster p-cream"><span class="kind">Poster · Tekanan darah</span><h3>Tensi tinggi sering tanpa gejala</h3><p>Satu-satunya cara tahu: ukur. Cek tensi minimal setahun sekali, lebih sering bila ada riwayat keluarga.</p><div class="foot">@dokter.tege</div></article>
-      <article class="poster p-burgundy"><span class="kind">Poster · Antibiotik</span><h3>Antibiotik bukan obat flu</h3><p>Flu dan batuk pilek umumnya virus. Antibiotik sembarangan membuat kuman kebal dan obat kehilangan daya.</p><div class="foot">@dokter.tege</div></article>
-      <article class="poster p-gold"><span class="kind">Poster · Tidur</span><h3>Tidur adalah obat gratis</h3><p>7–9 jam untuk dewasa. Kurang tidur menaikkan gula darah, tekanan darah, dan nafsu makan keesokan harinya.</p><div class="foot">@dokter.tege</div></article>
+      <article class="poster p-burgundy"><span class="kind">Poster · Puasa</span><h3>Puasa 16:8</h3><p>Makan 12.00–20.00, puasa 20.00–12.00. Mulai bertahap 12:12 → 14:10 → 16:8. Air putih tetap jalan.</p><details><summary>Penjelasan poster ↓</summary><div class="poster-more"><p>Kuncinya jadwal, bukan kelaparan. Di luar jendela makan, air putih serta teh/kopi tanpa gula tetap boleh.</p><p>Jangan mulai tanpa konsultasi bila hamil/menyusui, punya riwayat gangguan makan, atau diabetes dengan insulin/sulfonilurea. Baca artikel lengkapnya di menu Artikel.</p></div></details><div class="foot">@dokter.tege</div></article>
+      <article class="poster p-gold"><span class="kind">Poster · Ibadah &amp; sehat</span><h3>Sholat rawatib qabliyah &amp; ba'diyah</h3><p>Subuh 2 sebelum · Dzuhur 4 sebelum + 2 sesudah · Maghrib 2 sesudah · Isya 2 sesudah. Gerakan ringan, hati tenang.</p><details><summary>Penjelasan poster ↓</summary><div class="poster-more"><p>Itu 12 rakaat rawatib muakkad dalam sehari: 2 sebelum Subuh, 4 sebelum dan 2 sesudah Dzuhur, 2 sesudah Maghrib, 2 sesudah Isya.</p><p>Selain nilai ibadahnya, gerakan sholat yang teratur adalah aktivitas fisik ringan yang tersebar sepanjang hari — jeda bergerak yang baik di tengah duduk lama.</p></div></details><div class="foot">@dokter.tege</div></article>
+      <article class="poster p-cream"><span class="kind">Poster · Gula darah</span><h3>Minuman manis, musuh diam-diam</h3><p>Satu gelas teh manis ≈ 4–5 sendok teh gula. Ganti separuhnya dengan air putih, mulai hari ini.</p><details><summary>Penjelasan poster ↓</summary><div class="poster-more"><p>Gula dari minuman tidak membuat kenyang, jadi mudah berlebih tanpa terasa. Tiga gelas teh manis sehari bisa berarti 12–15 sendok teh gula.</p><p>Cara paling ringan memulainya: kurangi takaran gula separuh dulu, atau ganti satu gelas sehari dengan air putih. Lidah beradaptasi dalam beberapa minggu.</p></div></details><div class="foot">@dokter.tege</div></article>
+      <article class="poster p-cream"><span class="kind">Poster · Tekanan darah</span><h3>Tensi tinggi sering tanpa gejala</h3><p>Satu-satunya cara tahu: ukur. Cek tensi minimal setahun sekali, lebih sering bila ada riwayat keluarga.</p><details><summary>Penjelasan poster ↓</summary><div class="poster-more"><p>Hipertensi sering tanpa gejala sampai terjadi komplikasi seperti stroke atau serangan jantung — karena itu dijuluki <em>silent killer</em>.</p><p>Saat mengukur: duduk tenang 5 menit, lengan disangga setinggi jantung, jangan bicara. Satu angka tinggi belum tentu hipertensi; dokter akan mengonfirmasikannya dengan pengukuran ulang.</p></div></details><div class="foot">@dokter.tege</div></article>
+      <article class="poster p-burgundy"><span class="kind">Poster · Antibiotik</span><h3>Antibiotik bukan obat flu</h3><p>Flu dan batuk pilek umumnya virus. Antibiotik sembarangan membuat kuman kebal dan obat kehilangan daya.</p><details><summary>Penjelasan poster ↓</summary><div class="poster-more"><p>Antibiotik hanya melawan bakteri. Untuk flu biasa, yang membantu adalah istirahat, cairan cukup, dan obat pereda gejala bila perlu.</p><p>Bila dokter meresepkan antibiotik, habiskan sesuai aturan dan jangan menyimpan sisanya untuk dipakai sendiri lain kali. Periksa bila demam lebih dari 3 hari, sesak, atau batuk lebih dari 2 minggu.</p></div></details><div class="foot">@dokter.tege</div></article>
+      <article class="poster p-gold"><span class="kind">Poster · Tidur</span><h3>Tidur adalah obat gratis</h3><p>7–9 jam untuk dewasa. Kurang tidur menaikkan gula darah, tekanan darah, dan nafsu makan keesokan harinya.</p><details><summary>Penjelasan poster ↓</summary><div class="poster-more"><p>Tidur adalah waktu tubuh memperbaiki diri: hormon lapar-kenyang, gula darah, dan tekanan darah ikut diatur di sana.</p><p>Bantu dengan jam tidur-bangun yang teratur, kurangi layar dan kafein menjelang malam, dan jangan makan besar tepat sebelum tidur. Mendengkur keras dengan henti napas perlu diperiksakan.</p></div></details><div class="foot">@dokter.tege</div></article>
+    </div>
+    <div class="detail">
+      <h3>Cara memakai poster-poster ini</h3>
+      <div class="detail-grid">
+        <div class="detail-card"><h4>Baca penjelasannya</h4><p>Tiap poster punya tombol “Penjelasan poster” berisi uraian singkatnya — angka dan anjuran di poster tidak berdiri sendiri tanpa konteks.</p></div>
+        <div class="detail-card"><h4>Bagikan ke keluarga</h4><p>Poster memang dibuat untuk dibagikan. Kirim halaman ini lewat menu Tautan atau Kontak, atau ikuti @dokter.tege di TikTok dan Instagram untuk poster berikutnya.</p></div>
+        <div class="detail-card"><h4>Untuk ruang tunggu klinik</h4><p>Poster QR siap cetak ada di menu Kontak — satu lembar berisi QR menuju halaman ini beserta jadwal praktik, tinggal unduh PNG-nya dan cetak.</p></div>
+      </div>
     </div>
   </section>
 
@@ -1173,6 +1356,34 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
         <button class="btn btn-burgundy" type="submit">Lihat saran tindakan</button>
         <div class="result" id="symResult" aria-live="polite"></div>
       </form>
+      <div class="detail">
+        <h3>Panduan tiap alat</h3>
+        <p class="detail-sub">Supaya angka yang keluar tidak disalahartikan. Klik alat yang ingin Anda pahami.</p>
+        <div class="detail-acc">
+          <details><summary>BMI / IMT — apa artinya?</summary><div class="acc-body">
+            <p>BMI adalah berat badan (kg) dibagi kuadrat tinggi badan (m). Kategori di sini memakai batas WHO Asia-Pasifik, yang lebih ketat daripada batas umum karena risiko metabolik orang Asia naik pada BMI yang lebih rendah:</p>
+            <ul><li>Di bawah 18,5 — berat badan kurang</li><li>18,5–22,9 — normal</li><li>23–24,9 — berat badan berlebih</li><li>25–29,9 — obesitas tingkat I</li><li>30 ke atas — obesitas tingkat II</li></ul>
+            <p>BMI tidak membedakan otot dan lemak, jadi atlet berotot bisa terbaca “berlebih”. Pasangkan dengan lingkar pinggang: risiko naik bila pria ≥ 90 cm atau wanita ≥ 80 cm.</p>
+          </div></details>
+          <details><summary>Kebutuhan kalori — BMR dan aktivitas</summary><div class="acc-body">
+            <p>Angka yang keluar adalah perkiraan kebutuhan kalori harian (TDEE) dari rumus Mifflin-St Jeor: kebutuhan dasar tubuh (BMR) dikalikan faktor aktivitas yang Anda pilih.</p>
+            <p>Untuk menurunkan berat badan, kurangi sekitar 300–500 kkal/hari secara bertahap; untuk menambah, tambahkan jumlah serupa. Pilih tingkat aktivitas dengan jujur — melebih-lebihkannya adalah penyebab paling sering angka ini meleset. Ini perkiraan awal, bukan resep diet pribadi.</p>
+          </div></details>
+          <details><summary>Skrining risiko diabetes (FINDRISC)</summary><div class="acc-body">
+            <p>Delapan pertanyaan sederhana — usia, BMI, lingkar pinggang, aktivitas, sayur/buah, obat tensi, riwayat gula darah tinggi, dan riwayat keluarga — menghasilkan skor 0–26.</p>
+            <ul><li>Di bawah 7 — risiko rendah (±1 dari 100 dalam 10 tahun)</li><li>7–11 — sedikit meningkat (±1 dari 25)</li><li>12–14 — sedang (±1 dari 6)</li><li>15–20 — tinggi (±1 dari 3)</li><li>21 ke atas — sangat tinggi (±1 dari 2)</li></ul>
+            <p>Cara mengukur lingkar pinggang: berdiri tegak, pita ukur melingkari perut setinggi pusar, baca saat napas keluar biasa — jangan ditahan atau ditarik kencang. Skor sedang ke atas sebaiknya dilanjutkan cek gula darah puasa/HbA1c.</p>
+          </div></details>
+          <details><summary>Imunisasi anak — membaca hasilnya</summary><div class="acc-body">
+            <p>Masukkan tanggal lahir anak, dan alat ini menyusun jadwal program Kemenkes/IDAI umum: baru lahir (Hepatitis B, BCG, Polio), 2–4 bulan (DPT-HB-Hib, Polio, PCV, Rotavirus, IPV), 9 bulan (Campak/MR, IPV), 12 bulan (PCV booster), dan 18 bulan (booster DPT-HB-Hib dan Campak/MR). Jadwal berikutnya ditandai khusus.</p>
+            <p>Bila ada yang terlewat, <strong>jangan mengulang dari awal</strong> — datang ke puskesmas/posyandu untuk jadwal kejar. Rotavirus punya batas usia dosis pertama, daerah tertentu menambah JE pada usia 10 bulan, dan booster lanjutan diberikan saat sekolah dasar. Selalu konfirmasikan ke buku KIA.</p>
+          </div></details>
+          <details><summary>Cek gejala — batas kemampuannya</summary><div class="acc-body">
+            <p>Alat ini adalah triase ringan untuk enam keluhan umum (demam, batuk/pilek, diare, nyeri perut, sakit kepala, sesak napas). Hasilnya salah satu dari tiga: <strong>segera ke IGD/hubungi 119</strong> bila ada tanda bahaya, <strong>periksa hari ini</strong>, atau <strong>perawatan di rumah dulu</strong> beserta tanda untuk kembali periksa.</p>
+            <p>Centang tanda bahaya dengan jujur — satu tanda merah saja sudah mengubah saran menjadi darurat. Alat ini tidak menegakkan diagnosis dan tidak menggantikan pemeriksaan dokter; bila ragu atau keluhan memberat, periksa langsung.</p>
+          </div></details>
+        </div>
+      </div>
       <p class="disclaimer-small">Kalkulator ini alat edukasi dan skrining awal, <strong>bukan diagnosis</strong>. BMI memakai kategori WHO Asia-Pasifik, kalori memakai rumus Mifflin-St Jeor, risiko diabetes memakai skor FINDRISC ringkas, jadwal imunisasi mengikuti program Kemenkes/IDAI umum (konfirmasikan ke buku KIA &amp; fasilitas kesehatan Anda — jadwal kejar dan imunisasi daerah tertentu seperti JE dapat berbeda), dan cek gejala adalah triase ringan yang <strong>tidak menggantikan pemeriksaan dokter</strong>. Hasil apa pun tetap perlu dikonfirmasi dengan pemeriksaan langsung.</p>
     </div>
   </section>
@@ -1189,6 +1400,24 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
       </div>
       <div class="quiz-explain" id="quizExplain" aria-live="polite"></div>
       <button class="btn btn-burgundy quiz-next" id="quizNext" type="button">Soal berikutnya →</button>
+    </div>
+    <div class="detail">
+      <h3>Tentang kuis ini</h3>
+      <p class="detail-sub">Delapan pernyataan yang paling sering saya dengar di ruang praktik dan kolom komentar. Setiap jawaban langsung disertai penjelasannya, benar atau salah.</p>
+      <div class="detail-grid">
+        <div class="detail-card"><h4>Topik soalnya</h4><ul>
+          <li>Kerokan untuk “masuk angin”</li>
+          <li>Antibiotik untuk flu</li>
+          <li>Tekanan darah tinggi tanpa gejala</li>
+          <li>Makan malam dan berat badan</li>
+          <li>Pencegahan diabetes</li>
+          <li>Demam dan kerusakan otak</li>
+          <li>Air putih dan ginjal</li>
+          <li>Jamu/herbal “pasti aman”</li>
+        </ul></div>
+        <div class="detail-card"><h4>Cara mainnya</h4><p>Baca pernyataannya, lalu pilih <strong>MITOS</strong> atau <strong>FAKTA</strong>. Jawaban yang benar ditandai, penjelasan singkat muncul, dan skor Anda bertambah bila tepat. Di akhir ada penilaian dan tombol main lagi.</p><p>Tidak ada batas waktu dan tidak ada data yang dikirim — murni untuk belajar.</p></div>
+        <div class="detail-card"><h4>Setelah kuis, lanjut ke mana?</h4><p>Skor berapa pun, tiga menu ini pasangan alaminya: <strong>Artikel</strong> untuk bacaan mendalam, <strong>Poster</strong> untuk pengingat ringkas, dan <strong>Kalkulator</strong> untuk memeriksa angka kesehatan Anda sendiri.</p><p>Bagikan halaman ini ke keluarga agar sama-sama tidak termakan mitos.</p></div>
+      </div>
     </div>
   </section>
 </main>
@@ -1207,7 +1436,7 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
     <div class="faq">
       <details>
         <summary>Kapan dr. Tege praktik di mana?<span class="plus" aria-hidden="true">+</span></summary>
-        <div class="ans"><p><strong>KPRI Global Sarana Medika, Dampit:</strong> Senin 07.00 sampai Rabu 07.00. <strong>KPRI Andamari, Purwodadi:</strong> Kamis 07.00 sampai Sabtu 07.00. <strong>USG di Praktek Bidan Avivin, Gondanglegi:</strong> Sabtu 16.00 sampai selesai. Status di bagian atas halaman ini menunjukkan posisi praktik saat ini secara otomatis.</p></div>
+        <div class="ans"><p><strong>Praktik umum — KPRI Global Sarana Medika, Dampit:</strong> Senin 07.00 sampai Rabu 07.00. <strong>KPRI Andamari, Purwodadi:</strong> Kamis 07.00 sampai Sabtu 07.00.</p><p style="margin-top:9px"><strong>Jadwal khusus USG:</strong> Global Senin 09.30–13.00 dan Selasa 09.30–18.00 WIB; Andamari Kamis dan Jumat 07.00–21.00 WIB; Praktek Bidan Avivin, Gondanglegi, Sabtu 16.00 sampai selesai. Status di bagian atas halaman ini menunjukkan posisi praktik saat ini secara otomatis, termasuk bila layanan USG sedang buka.</p></div>
       </details>
       <details>
         <summary>Bagaimana cara membuat janji temu?<span class="plus" aria-hidden="true">+</span></summary>
@@ -1225,12 +1454,52 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
         <summary>Bagaimana bila keadaan darurat?<span class="plus" aria-hidden="true">+</span></summary>
         <div class="ans"><p>Jangan menunggu balasan pesan. Segera ke IGD rumah sakit terdekat atau hubungi layanan darurat <strong>119</strong>. Nyeri dada hebat, sesak berat, penurunan kesadaran, dan perdarahan hebat adalah tanda untuk bertindak sekarang juga.</p></div>
       </details>
+      <details>
+        <summary>Apa yang perlu saya bawa saat periksa?<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>Catatan keluhan dan sejak kapan, daftar obat yang sedang diminum (termasuk jamu/herbal dan suplemen), hasil laboratorium atau USG sebelumnya, serta riwayat alergi dan penyakit kronis. Untuk USG kehamilan, catat hari pertama haid terakhir (HPHT) bila ingat.</p></div>
+      </details>
+      <details>
+        <summary>Berapa biayanya? Apakah menerima BPJS?<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>Biaya dan ketentuan BPJS tidak tercantum di halaman ini karena bisa berbeda per tempat praktik dan jenis layanan. Tanyakan langsung lewat WhatsApp <strong>0812-4930-1012</strong> sebelum datang, sebutkan tempat dan keperluan Anda, agar informasinya tepat.</p></div>
+      </details>
+      <details>
+        <summary>Jadwal USG kapan saja, dan perlu persiapan apa?<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p><strong>Global Sarana Medika, Dampit:</strong> Senin 09.30–13.00 dan Selasa 09.30–18.00 WIB. <strong>KPRI Andamari, Purwodadi:</strong> Kamis dan Jumat 07.00–21.00 WIB. <strong>Praktek Bidan Avivin, Gondanglegi:</strong> Sabtu 16.00 sampai selesai.</p><p style="margin-top:9px">Buat janji dulu lewat WhatsApp dan bawa hasil pemeriksaan sebelumnya bila ada; untuk USG kehamilan, catat HPHT bila ingat. Persiapan khusus — misalnya kandung kemih penuh atau puasa — tergantung jenis USG-nya, jadi tanyakan saat membuat janji.</p></div>
+      </details>
+      <details>
+        <summary>Hasil kalkulator saya kurang bagus, harus bagaimana?<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>Jangan panik dan jangan pula diabaikan. Kalkulator di halaman ini adalah skrining awal, bukan diagnosis. Catat hasilnya, lalu diskusikan saat kontrol — dokter akan mengonfirmasikannya dengan pemeriksaan dan, bila perlu, tes laboratorium. Skor risiko diabetes sedang ke atas sebaiknya dilanjutkan cek gula darah puasa/HbA1c.</p></div>
+      </details>
+      <details>
+        <summary>Bagaimana cara mengakses ebook dan aplikasi DiabetKu?<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>Ebook “Health Myths” tersedia di Gumroad (doktertege.gumroad.com) — harga dan rincian isinya tercantum di sana. Aplikasi DiabetKu belum dipasang tautan unduhnya di halaman ini; untuk bertanya dan meminta akses, hubungi WhatsApp 0812-4930-1012.</p></div>
+      </details>
+      <details>
+        <summary>Bisakah membuat janji untuk anak atau orang tua saya?<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>Bisa. Di form janji temu, tulis nama pasiennya dan sebutkan hubungan Anda serta usia pasien di keluhan singkat. Untuk imunisasi anak, jadwalnya bisa dicek dulu di menu Kalkulator, lalu konfirmasikan ke buku KIA dan fasilitas kesehatan Anda.</p></div>
+      </details>
+      <details>
+        <summary>Hurufnya terlalu kecil, atau saya lebih nyaman bahasa lain?<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>Tekan tombol <strong>A+</strong> di bagian atas untuk mode lansia: huruf lebih besar dan kontras lebih tinggi. Tombol bahasa di sebelahnya mengganti antarmuka utama antara Bahasa Indonesia, Inggris, dan Jawa — artikel panjang tetap dalam Bahasa Indonesia.</p></div>
+      </details>
+      <details>
+        <summary>Bagaimana cara menyimpan kontak dan membagikan halaman ini?<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>Di menu Kontak ada tombol simpan kontak (vCard) agar nomor dan jadwal langsung tersimpan di HP, kode QR untuk dipindai orang lain, dan poster QR siap cetak untuk ruang tunggu. Tombol “Bagikan halaman ini” di menu Tautan dan Kontak mengirimkan tautan doktertege.my.id ke WhatsApp Status atau keluarga.</p></div>
+      </details>
     </div>
+    <div class="detail-note"><p>Pertanyaan Anda belum terjawab di sini? Tanyakan lewat WhatsApp <strong>0812-4930-1012</strong> untuk hal seputar jadwal dan layanan, atau diskusikan terbuka di Threads <strong>@doktertege</strong> untuk edukasi kesehatan.</p></div>
   </section>
 
   <section id="tautan" class="reveal">
     <div class="sec-head"><span class="no">12</span><h2>Semua tautan saya</h2></div>
     <p class="sec-sub">Satu tempat untuk semuanya — simpan halaman ini, atau bagikan ke keluarga yang membutuhkan.</p>
+    <div class="detail" style="margin:0 0 22px">
+      <div class="detail-grid">
+        <div class="detail-card"><h4>Mau berobat atau USG?</h4><p>Mulai dari <strong>WhatsApp</strong>, <strong>Buat janji temu</strong>, atau <strong>Halaman khusus USG</strong>. Simpan juga kontaknya agar nomor dan jadwal tersimpan di HP.</p></div>
+        <div class="detail-card"><h4>Mau belajar kesehatan?</h4><p><strong>Artikel</strong>, <strong>Kalkulator</strong>, dan <strong>Kuis</strong> bisa langsung dibuka dari daftar di bawah. Untuk yang lebih dalam: ebook Health Myths dan aplikasi DiabetKu.</p></div>
+        <div class="detail-card"><h4>Mau membagikan?</h4><p>Pakai <strong>Bagikan halaman ini</strong> untuk WhatsApp Status/keluarga, <strong>Gambar status praktik</strong> untuk status 9:16, atau <strong>Poster QR</strong> untuk dicetak di ruang tunggu.</p></div>
+      </div>
+    </div>
     <div class="link-list">
       <a class="link-card" href="https://wa.me/6281249301012?text=Halo%20dr.%20Tege%2C%20saya%20ingin%20bertanya%20tentang%20jadwal%20praktik." target="_blank" rel="noopener"><span class="ic" aria-hidden="true">WA</span><span><b>WhatsApp dr. Tege</b><span>0812-4930-1012 · jadwal &amp; janji temu</span></span><span class="arrow" aria-hidden="true">↗</span></a>
       <a class="link-card" href="#janji"><span class="ic" aria-hidden="true">✎</span><span><b>Buat janji temu</b><span>Form singkat, terkirim via WhatsApp</span></span><span class="arrow" aria-hidden="true">↓</span></a>
@@ -1249,6 +1518,12 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
       <a class="link-card" href="#kuis"><span class="ic" aria-hidden="true">?</span><span><b>Kuis mitos vs fakta</b><span>Uji pemahaman kesehatan Anda</span></span><span class="arrow" aria-hidden="true">↓</span></a>
       <a class="link-card" href="#layanan"><span class="ic" aria-hidden="true">⌖</span><span><b>Jadwal &amp; lokasi praktik</b><span>Global · Andamari · Bidan Avivin</span></span><span class="arrow" aria-hidden="true">↓</span></a>
       <a class="link-card" href="#kontak"><span class="ic" aria-hidden="true">▦</span><span><b>Kode QR halaman ini</b><span>Pindai untuk membagikan</span></span><span class="arrow" aria-hidden="true">↓</span></a>
+    </div>
+    <div class="detail">
+      <div class="detail-acc">
+        <details><summary>Akun resmi saya yang mana saja?</summary><div class="acc-body"><p>TikTok <strong>@dokter.tege</strong>, Instagram <strong>@doktertege</strong>, Threads <strong>@doktertege</strong>, ebook di <strong>doktertege.gumroad.com</strong>, dan WhatsApp <strong>0812-4930-1012</strong>. Di luar itu, berhati-hatilah terhadap akun yang mengatasnamakan saya — periksa ejaan usernamenya dan cocokkan dengan daftar di halaman ini.</p></div></details>
+        <details><summary>Apa bedanya halaman USG dengan halaman ini?</summary><div class="acc-body"><p>Halaman <strong>doktertege.my.id/usg</strong> khusus berisi layanan USG Sabtu di Praktek Bidan Avivin, Gondanglegi, sehingga ringkas untuk dibagikan ke ibu hamil atau keluarga yang hanya membutuhkan info USG. Tombol “Salin tautan USG” di menu Jadwal dan Kontak menyalin alamatnya siap tempel.</p></div></details>
+      </div>
     </div>
   </section>
 
@@ -1285,11 +1560,29 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
       <div class="qr-poster" id="qrPoster">
         <span class="mono">Poster untuk klinik &amp; ruang tunggu</span>
         <h3>Scan untuk jadwal &amp; janji temu</h3>
-        <p>dr. Tegar Widyantoro — Dokter Umum. Global Dampit Senin–Rabu · Andamari Purwodadi Kamis–Sabtu · USG Bidan Avivin Gondanglegi Sabtu 16.00.</p>
+        <p>dr. Tegar Widyantoro — Dokter Umum. Global Dampit Senin–Rabu (USG Senin–Selasa) · Andamari Purwodadi Kamis–Sabtu (USG Kamis–Jumat) · USG Bidan Avivin Gondanglegi Sabtu 16.00.</p>
         <div class="qr-big" id="posterQr" aria-label="Kode QR besar menuju doktertege.my.id"></div>
         <div class="poster-foot">doktertege.my.id<span>WhatsApp 0812-4930-1012 · @dokter.tege</span></div>
         <div class="poster-actions">
           <button class="btn btn-cream" id="downloadPosterBtn" type="button">Unduh poster PNG siap cetak</button>
+        </div>
+      </div>
+      <div class="detail">
+        <h3>Supaya pesan Anda cepat terbalas</h3>
+        <p class="detail-sub">Satu nomor untuk jadwal dan janji temu: WhatsApp 0812-4930-1012. Pesan yang lengkap lebih mudah saya tindak lanjuti di sela praktik.</p>
+        <div class="detail-grid">
+          <div class="detail-card"><h4>Tulis ini di pesan pertama</h4><ul>
+            <li>Nama Anda (dan nama pasien bila untuk keluarga)</li>
+            <li>Tempat yang dituju: Global, Andamari, atau USG Avivin</li>
+            <li>Tanggal yang diinginkan</li>
+            <li>Keluhan atau keperluan singkat, 1–2 kalimat</li>
+          </ul><p>Form di menu Janji menyusunkan pesan ini otomatis untuk Anda.</p></div>
+          <div class="detail-card"><h4>Simpan kontak &amp; QR</h4><p>Tombol <strong>Simpan kontak (vCard)</strong> mengunduh kartu kontak berisi nomor dan jadwal, langsung tersimpan di HP. Kode QR di atas menuju doktertege.my.id — pindai untuk membuka, atau tunjukkan ke keluarga.</p><p>Tombol <strong>Salin nomor</strong> menyalin 0812-4930-1012 siap tempel.</p></div>
+          <div class="detail-card"><h4>Poster &amp; gambar status</h4><p><strong>Poster QR siap cetak</strong> di atas bisa diunduh sebagai PNG untuk meja klinik dan ruang tunggu. <strong>Gambar status hari ini</strong> membuat gambar 9:16 berisi status praktik dan jadwal, siap diunggah ke WhatsApp Status.</p></div>
+        </div>
+        <div class="detail-acc">
+          <details><summary>Kapan sebaiknya tidak menunggu balasan WhatsApp?</summary><div class="acc-body"><p>Bila ada tanda darurat: nyeri dada hebat, sesak berat, penurunan kesadaran, perdarahan hebat, atau demam pada bayi di bawah 3 bulan. Segera ke IGD terdekat atau hubungi <strong>119</strong>. WhatsApp juga bukan pengganti pemeriksaan — diagnosis dan terapi tetap memerlukan pertemuan langsung.</p></div></details>
+          <details><summary>Di mana mengikuti edukasi harian saya?</summary><div class="acc-body"><p>TikTok <strong>@dokter.tege</strong> untuk video pendek, Instagram <strong>@doktertege</strong> untuk poster, dan Threads <strong>@doktertege</strong> untuk diskusi terbuka. Ebook “Health Myths” ada di Gumroad. Semua tautannya terkumpul di menu Tautan.</p></div></details>
         </div>
       </div>
   </section>
@@ -1596,10 +1889,10 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
   /* Marquee */
   function renderMarquee(){
     var words = lang === "en"
-      ? ["Health education","No myths","Simple language","Evidence-based","General consultation","Saturday ultrasound","Purwodadi · Dampit · Gondanglegi"]
+      ? ["Health education","No myths","Simple language","Evidence-based","General consultation","Ultrasound services","Purwodadi · Dampit · Gondanglegi"]
       : lang === "jw"
-      ? ["Edukasi kesehatan","Tanpa mitos","Basa sing gampang","Adhedhasar bukti","Konsultasi umum","Layanan USG Sabtu","Purwodadi · Dampit · Gondanglegi"]
-      : ["Edukasi kesehatan","Tanpa mitos","Bahasa sederhana","Berbasis bukti","Konsultasi umum","Layanan USG Sabtu","Purwodadi · Dampit · Gondanglegi"];
+      ? ["Edukasi kesehatan","Tanpa mitos","Basa sing gampang","Adhedhasar bukti","Konsultasi umum","Layanan USG","Purwodadi · Dampit · Gondanglegi"]
+      : ["Edukasi kesehatan","Tanpa mitos","Bahasa sederhana","Berbasis bukti","Konsultasi umum","Layanan USG","Purwodadi · Dampit · Gondanglegi"];
     var half = words.map(function(w){return "<span>"+w+"</span><span class='sep'>✦</span>";}).join("");
     document.getElementById("marqueeTrack").innerHTML = half + half;
   }
@@ -1646,6 +1939,14 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
       badge = L("Tidak praktik — berikutnya Global Sarana Medika, Dampit, Senin 07.00 WIB","Not practising — next: Global Sarana Medika, Dampit, Mon 07:00 WIB","Ora praktik — sabanjure Global Sarana Medika, Dampit, Senin 07.00 WIB");
       title = L("Sedang tidak praktik — berikutnya praktik di KPRI Global Sarana Medika, Dampit","Not practising now — next, practising at KPRI Global Sarana Medika, Dampit","Sak iki ora praktik — sabanjure praktik nang KPRI Global Sarana Medika, Dampit");
       text = L("Mulai Senin pukul 07.00 WIB sampai Rabu 07.00. Hubungi via WhatsApp untuk jadwal & janji temu: ","From Monday 07:00 WIB until Wednesday 07:00. Message on WhatsApp for schedules & appointments: ","Wiwit Senin jam 07.00 WIB nganti Rebo 07.00. Hubungi liwat WhatsApp kanggo jadwal & janji temu: ");
+    }
+    var usgUntil = null;
+    if(day === 1 && mins >= 570 && mins < 780) usgUntil = "13.00";
+    else if(day === 2 && mins >= 570 && mins < 1080) usgUntil = "18.00";
+    else if((day === 4 || day === 5) && mins >= 420 && mins < 1260) usgUntil = "21.00";
+    if(usgUntil && live){
+      badge += L(" · USG buka s.d. "+usgUntil+" WIB"," · ultrasound open until "+usgUntil.replace(".",":")+" WIB"," · USG bukak nganti "+usgUntil+" WIB");
+      text = L("Layanan USG sedang buka hari ini sampai pukul "+usgUntil+" WIB. ","Ultrasound service is open today until "+usgUntil.replace(".",":")+" WIB. ","Layanan USG lagi bukak dina iki nganti jam "+usgUntil+" WIB. ") + text;
     }
     var badgeEl = document.getElementById("liveBadge");
     badgeEl.classList.toggle("is-off", !live);
@@ -1861,8 +2162,7 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
     else if(note.length < 5) err = "Mohon tulis keluhan singkat (minimal 5 huruf).";
     if(err){ errEl.textContent = err; errEl.classList.add("show"); errEl.scrollIntoView({block:"nearest", behavior:"smooth"}); return; }
     errEl.textContent = ""; errEl.classList.remove("show");
-    var isUsg = place.indexOf("Avivin") !== -1;
-    var startUtcHour = isUsg ? 9 : 0; /* 16.00 WIB = 09.00 UTC; 07.00 WIB = 00.00 UTC */
+    var startUtcMin = place.indexOf("Avivin") !== -1 ? 540 : (place.indexOf("09.30") !== -1 ? 150 : 0); /* 16.00 WIB=09.00 UTC; 09.30 WIB=02.30 UTC; 07.00 WIB=00.00 UTC */
     var d = dateVal.replace(/-/g,"");
     function pad(n){ return (n < 10 ? "0" : "") + n; }
     var now = new Date();
@@ -1870,8 +2170,8 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
     var location = place.split(" (")[0].split(" — ")[0];
     var ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Dokter Tege//Janji Temu//ID","BEGIN:VEVENT",
       "UID:janji-"+Date.now()+"@doktertege.my.id","DTSTAMP:"+stamp,
-      "DTSTART:"+d+"T"+pad(startUtcHour)+"0000Z",
-      "DTEND:"+d+"T"+pad(startUtcHour+1)+"0000Z",
+      "DTSTART:"+d+"T"+pad(Math.floor(startUtcMin/60))+pad(startUtcMin%60)+"00Z",
+      "DTEND:"+d+"T"+pad(Math.floor((startUtcMin+60)/60))+pad((startUtcMin+60)%60)+"00Z",
       "SUMMARY:Janji temu dr. Tegar Widyantoro — "+location,
       "LOCATION:"+location,
       "DESCRIPTION:Nama: "+name+"\\nKeluhan: "+note+"\\nWhatsApp dr. Tege: 0812-4930-1012\\nJanji terkonfirmasi setelah dibalas via WhatsApp.",
@@ -2146,12 +2446,14 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
           ctx.fillText(line, W/2, 992 + i*48);
         });
         /* Jadwal */
-        ctx.font = "400 36px 'Plus Jakarta Sans', sans-serif"; ctx.fillStyle = "rgba(251,238,240,.92)";
-        ctx.fillText("Global Dampit · Senin 07.00 — Rabu 07.00", W/2, 1160);
-        ctx.fillText("Andamari Purwodadi · Kamis 07.00 — Sabtu 07.00", W/2, 1222);
-        ctx.fillText("USG Bidan Avivin Gondanglegi · Sabtu 16.00–selesai", W/2, 1284);
+        ctx.font = "400 33px 'Plus Jakarta Sans', sans-serif"; ctx.fillStyle = "rgba(251,238,240,.92)";
+        ctx.fillText("Global Dampit · Senin 07.00 — Rabu 07.00", W/2, 1136);
+        ctx.fillText("USG Global · Senin 09.30–13.00, Selasa 09.30–18.00", W/2, 1188);
+        ctx.fillText("Andamari Purwodadi · Kamis 07.00 — Sabtu 07.00", W/2, 1240);
+        ctx.fillText("USG Andamari · Kamis–Jumat 07.00–21.00", W/2, 1292);
+        ctx.fillText("USG Bidan Avivin Gondanglegi · Sabtu 16.00–selesai", W/2, 1344);
         /* QR */
-        var qs = 300, qx = (W-qs)/2, qy = 1360;
+        var qs = 280, qx = (W-qs)/2, qy = 1386;
         ctx.fillStyle = "#fffdfb"; rr(ctx, qx-24, qy-24, qs+48, qs+48, 32); ctx.fill();
         if(qr) ctx.drawImage(qr, qx, qy, qs, qs);
         ctx.fillStyle = "#fbeef0"; ctx.font = "700 44px 'Plus Jakarta Sans', sans-serif";
