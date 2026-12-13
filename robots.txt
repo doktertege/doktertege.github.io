@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://doktertege.my.id/sitemap.xml
