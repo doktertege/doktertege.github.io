@@ -123,7 +123,7 @@
 }
 </script>
 <script>
-(function(){try{var t=localStorage.getItem("doktertege-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+(function(){try{var t=localStorage.getItem("doktertege-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}document.documentElement.classList.add("shell");})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -471,6 +471,192 @@ footer{padding:42px 0 calc(96px + max(env(safe-area-inset-bottom,0px),var(--bott
 .form-error{display:none;background:color-mix(in srgb,var(--danger) 10%,var(--card));border:1px solid var(--danger);color:var(--danger);border-radius:13px;padding:11px 15px;font-size:.93rem;font-weight:650;margin:0 0 15px}
 .form-error.show{display:block}
 form{position:relative}
+
+/* ===== App-shell satu layar (HP & PC beda susunan, semua fitur di panel) ===== */
+html.shell,html.shell body{height:100dvh}
+html.shell body{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
+html.shell nav{flex:none}
+html.shell .nav-in{padding:8px 0}
+html.shell .marquee{display:none}
+html.shell main{display:contents}
+html.shell main>section{display:none}
+html.shell body>.principle{display:none}
+html.shell .wa-float{display:none}
+html.shell footer{flex:none;padding:6px 0 calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+html.shell .foot-in{justify-content:center;gap:6px 16px;font-size:.8rem}
+html.shell .foot-in .brand,html.shell .foot-in>span:nth-child(2){display:none}
+html.shell .disclaimer{margin-top:22px}
+
+/* Hero ringkas — HP: foto arch kecil di samping nama */
+html.shell .hero{flex:none}
+html.shell .hero-grid{padding:14px 0 10px;gap:8px 16px;align-items:center;
+  grid-template-columns:128px 1fr;
+  grid-template-areas:"photo eyebrow" "photo name" "photo title" "live live" "lede lede" "cta cta" "stats stats"}
+html.shell .hero-grid>div:first-child{display:contents}
+html.shell .eyebrow{grid-area:eyebrow;justify-self:start;font-size:.72rem;padding:5px 11px 5px 9px;line-height:1.35}
+html.shell h1{grid-area:name;font-size:1.52rem;margin:0;line-height:1.14}
+html.shell .hero-title{grid-area:title;margin:0;font-size:.68rem}
+html.shell .live-badge{grid-area:live;margin:2px 0 0;font-size:.86rem;padding:8px 14px 8px 12px;gap:9px;border-radius:16px}
+html.shell .lede{grid-area:lede;margin:0;font-size:.9rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html.shell .status-card{display:none}
+html.shell .hero-cta{grid-area:cta;margin:0;gap:10px;flex-wrap:nowrap}
+html.shell .hero-cta .btn{flex:1;padding:11px 12px;min-height:46px;font-size:.92rem}
+html.shell .hero-stats{grid-area:stats;max-width:none}
+html.shell .stat{padding:8px 10px 0 0}
+html.shell .stat b{font-size:1.08rem}
+html.shell .stat>span{font-size:.7rem;line-height:1.35;display:block}
+html.shell .hero-photo{grid-area:photo;order:0;width:128px;justify-self:center;align-self:start;margin-bottom:12px}
+html.shell .hero-photo img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center top}
+html.shell .stat b{white-space:nowrap}
+@media(max-width:768px){
+  html.shell .stat b{font-size:.98rem;white-space:nowrap}
+  html.shell .hero-cta .btn{font-size:.86rem;padding:10px 8px;min-height:44px}
+  html.shell .lede{display:none}
+  html.shell .hero-grid{grid-template-areas:"photo eyebrow" "photo name" "photo title" "live live" "cta cta";padding:12px 0 8px;gap:7px 14px}
+  html.shell .stat{padding:6px 8px 0 0}
+  html.shell .stat>span{display:none}
+  html.shell .live-badge{font-size:.82rem;padding:7px 12px}
+  .home-extra{padding:8px 14px 10px;gap:9px}
+  .mini-card{min-height:52px;padding:7px 10px}
+  .mini-card b{font-size:.76rem}
+  .mini-card span{font-size:.66rem}
+  .menu-grid{gap:8px}
+  .tile{min-height:60px;padding:7px 2px;gap:4px;border-radius:15px}
+  .tile .tic{width:34px;height:34px}
+  .tile .tic svg{width:18px;height:18px}
+  .tile b{font-size:.7rem}
+  html.shell .hero-photo{width:114px}
+  html.shell .hero-grid{grid-template-columns:114px 1fr}
+  html.shell h1{font-size:1.36rem}
+  html.shell .eyebrow{font-size:.66rem;padding:4px 10px 4px 8px}
+  html.shell .hero-title{font-size:.6rem;letter-spacing:.1em;white-space:nowrap}
+  html.shell .live-badge{font-size:.78rem;padding:6px 11px;line-height:1.3}
+  html.shell .hero-stats{display:none}
+  .mini-card b{font-size:.72rem}
+  .mini-card span{font-size:.62rem}
+  .tile{min-height:58px;padding:5px 2px;gap:3px}
+  .tile .tic{width:30px;height:30px}
+  .tile .tic svg{width:16px;height:16px}
+  .tile b{font-size:.66rem;line-height:1.2}
+}
+html.shell .hero-photo .ring{inset:-8px;border-radius:999px 999px 30px 30px}
+html.shell .hero-photo .ring2{inset:-15px;border-radius:999px 999px 38px 38px}
+html.shell .photo-tag{bottom:-11px;padding:4px 12px;font-size:.72rem}
+
+/* Area bawah hero: jadwal ringkas + grid menu */
+.home-extra{flex:1;min-height:0;overflow-y:auto;width:100%;max-width:1140px;margin-inline:auto;padding:10px 16px 12px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
+.home-extra::-webkit-scrollbar{display:none}
+.mini-sched{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.mini-card{position:relative;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:15px;padding:9px 11px;color:var(--ink);display:flex;flex-direction:column;gap:1px;min-height:58px}
+.mini-card b{font-size:.8rem;line-height:1.25}
+.mini-card span{font-size:.7rem;color:var(--ink-soft);line-height:1.35}
+.mini-card .mini-dot{display:none;position:absolute;top:9px;right:9px}
+.mini-card.is-now{background:var(--burgundy);border-color:var(--gold);color:#fbeef0}
+.mini-card.is-now span{color:color-mix(in srgb,#fbeef0 85%,transparent)}
+.mini-card.is-now .mini-dot{display:block}
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:9px;flex:1;align-content:stretch}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:10px 4px;color:var(--ink);text-align:center;min-height:66px;transition:border-color .15s ease,background .15s ease}
+.tile:hover,.tile:focus-visible{border-color:var(--gold);background:var(--burgundy-soft)}
+.tile .tic{width:38px;height:38px;border-radius:50%;background:var(--burgundy-soft);border:1px solid var(--gold);display:grid;place-items:center;color:var(--burgundy-2);flex:none}
+.tile .tic svg{width:20px;height:20px}
+.tile b{font-size:.74rem;line-height:1.25;font-weight:700}
+.tile small{display:none;color:var(--ink-soft);font-size:.8rem;line-height:1.4}
+
+/* Navigasi bawah ala aplikasi (HP) */
+.bottom-nav{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottom-nav a,.bottom-nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;background:none;border:0;color:var(--ink-soft);text-decoration:none;font-size:.7rem;font-weight:700;min-height:54px;justify-content:center}
+.bottom-nav svg{width:21px;height:21px}
+.bottom-nav .bn-wa{color:var(--wa)}
+
+/* Panel / sheet fitur */
+.panel-backdrop{position:fixed;inset:0;z-index:88;background:rgba(23,6,12,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .2s ease}
+.panel-backdrop.show{opacity:1;pointer-events:auto}
+.panel-close{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:96;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:var(--burgundy);color:#fbeef0;font-size:1.25rem;line-height:1;display:none;place-items:center;box-shadow:var(--shadow)}
+.panel-close.show{display:grid}
+html.shell main>section.panel-open{display:block;position:fixed;inset:0;z-index:90;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);opacity:1;transform:none;padding:66px max(18px,calc((100vw - 1080px)/2)) calc(48px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+html.shell main>section.contact.panel-open{margin:0;border:0;border-radius:0;background:var(--burgundy)}
+html.shell section .principle{margin-top:44px;border-radius:22px;padding:40px clamp(20px,4vw,44px)}
+html.shell section .marquee{display:block;border-radius:14px;margin-bottom:26px}
+html.shell section #perjalanan{padding-top:44px}
+
+/* Tablet: dua kolom */
+@media(min-width:769px){
+  html.shell body{display:grid;grid-template-columns:308px 1fr;grid-template-rows:auto 1fr auto}
+  html.shell nav{grid-column:1/-1}
+  html.shell .hero{grid-column:1;grid-row:2;border-right:1px solid var(--line);display:flex;align-items:center;overflow:hidden}
+  html.shell .hero .wrap{width:calc(100% - 36px)}
+  html.shell .hero-grid{grid-template-columns:1fr;grid-template-areas:"photo" "eyebrow" "name" "title" "live" "lede" "cta" "stats";justify-items:center;text-align:center;padding:16px 0;gap:9px}
+  html.shell .eyebrow{justify-self:center}
+  html.shell .hero-photo{width:172px;margin-bottom:14px}
+  html.shell h1{font-size:1.85rem}
+  html.shell .lede{-webkit-line-clamp:3}
+  html.shell .hero-cta{width:100%}
+  html.shell .hero-stats{width:100%;text-align:left}
+  html.shell .home-extra{grid-column:2;grid-row:2;max-width:none;padding:16px 20px;gap:14px}
+  html.shell .menu-grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:12px}
+  html.shell .tile{padding:14px 12px;border-radius:20px}
+  html.shell .tile b{font-size:.95rem}
+  html.shell .tile small{display:block}
+  html.shell .tile .tic{width:46px;height:46px}
+  html.shell .tile .tic svg{width:23px;height:23px}
+  html.shell .mini-card{padding:13px 15px;min-height:74px}
+  html.shell .mini-card b{font-size:.95rem}
+  html.shell .mini-card span{font-size:.82rem}
+  html.shell footer{grid-column:1/-1}
+  html.shell .bottom-nav{display:none}
+  html.shell main>section.panel-open{inset:3.5vh 3.5vw;border:1.5px solid var(--gold);border-radius:26px;box-shadow:var(--shadow);padding-top:58px}
+  html.shell main>section.contact.panel-open{border:1.5px solid var(--gold);border-radius:26px}
+  .panel-close{top:calc(3.5vh + 14px);right:calc(3.5vw + 16px)}
+}
+/* PC: dashboard bento, kolom profil lebih lebar, menu 4 kolom */
+@media(min-width:1025px){
+  html.shell body{grid-template-columns:minmax(350px,408px) 1fr}
+  html.shell .hero-photo{width:196px}
+  html.shell h1{font-size:2.05rem}
+  html.shell .lede{font-size:.94rem;-webkit-line-clamp:2}
+  html.shell .hero-grid{gap:8px;padding:12px 0}
+  html.shell .home-extra{padding:20px 26px;gap:16px}
+  html.shell .menu-grid{grid-template-columns:repeat(4,1fr);gap:14px}
+  html.shell .nav-links a:not(.nav-cta){display:inline-block}
+}
+/* Layar pendek: rapatkan agar tetap satu layar */
+@media(max-height:730px) and (max-width:768px){
+  html.shell .lede,html.shell .hero-stats{display:none}
+  html.shell .hero-photo{width:104px}
+  html.shell .hero-grid{grid-template-columns:104px 1fr;padding-top:10px}
+  html.shell h1{font-size:1.34rem}
+  .tile{min-height:58px}
+  .mini-card{min-height:52px}
+}
+@media(max-height:700px) and (min-width:769px){
+  html.shell .hero-photo{width:148px}
+  html.shell .lede{display:none}
+  html.shell h1{font-size:1.6rem}
+}
+
+/* Pola modern (modern-web-guidance lokal) dengan fallback aman */
+:root{color-scheme:light dark;accent-color:var(--burgundy)}
+html.shell,html.shell body{height:100vh;height:100dvh}
+html.shell body{overscroll-behavior:none}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.home-extra{container-type:inline-size;container-name:home}
+@container home (max-width:560px){.tile small{display:none}}
+@container home (min-width:900px){.menu-grid{gap:16px}.tile{border-radius:22px}}
+html.shell main>section.panel-open{scrollbar-gutter:stable;view-transition-name:panel}
+html.shell section .article,html.shell section .poster,html.shell section .place,html.shell section .work,html.shell section .link-card{content-visibility:auto;contain-intrinsic-size:auto 230px}
+body:has(>main>section.panel-open) .bottom-nav,body:has(>main>section.panel-open) footer{visibility:hidden}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  nav,.bottom-nav{background:var(--paper)}
+  .panel-backdrop{background:rgba(23,6,12,.72)}
+}
+::view-transition-old(panel){animation:panel-out .16s ease both}
+::view-transition-new(panel){animation:panel-in .22s ease both}
+@keyframes panel-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes panel-out{from{opacity:1}to{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-old(panel),::view-transition-new(panel){animation:none}
+}
 </style>
 </head>
 <body>
@@ -531,6 +717,28 @@ form{position:relative}
     </figure>
   </div>
 </header>
+
+<div class="home-extra" id="homeExtra">
+  <div class="mini-sched" role="group" aria-label="Jadwal praktik ringkas">
+    <button class="mini-card" id="mini-global" type="button" data-open="layanan"><span class="pulse mini-dot" aria-hidden="true"></span><b>Global · Dampit</b><span>Senin 07.00 – Rabu 07.00</span></button>
+    <button class="mini-card" id="mini-andamari" type="button" data-open="layanan"><span class="pulse mini-dot" aria-hidden="true"></span><b>Andamari · Purwodadi</b><span>Kamis 07.00 – Sabtu 07.00</span></button>
+    <button class="mini-card" id="mini-avivin" type="button" data-open="layanan"><span class="pulse mini-dot" aria-hidden="true"></span><b>USG Bidan Avivin</b><span>Sabtu 16.00 – selesai</span></button>
+  </div>
+  <div class="menu-grid" role="group" aria-label="Menu fitur">
+    <button class="tile" type="button" data-open="tentang"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span><b>Tentang</b><small>Profil, nilai, perjalanan &amp; prinsip saya</small></button>
+    <button class="tile" type="button" data-open="layanan"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><b>Jadwal &amp; Peta</b><small>3 tempat praktik + Google Maps</small></button>
+    <button class="tile" type="button" data-open="janji"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></span><b>Janji Temu</b><small>Form singkat via WhatsApp</small></button>
+    <button class="tile" type="button" data-open="artikel"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><b>Artikel</b><small>Puasa 16:8, demam, diabetes</small></button>
+    <button class="tile" type="button" data-open="poster"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span><b>Poster</b><small>Galeri 6 poster edukasi</small></button>
+    <button class="tile" type="button" data-open="alat"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 19h.01M12 19h.01M15.5 19h.01"/></svg></span><b>Kalkulator</b><small>BMI, kalori &amp; risiko diabetes</small></button>
+    <button class="tile" type="button" data-open="kuis"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><b>Kuis Mitos</b><small>Mitos vs fakta, 8 soal</small></button>
+    <button class="tile" type="button" data-open="karya"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><b>Ebook &amp; DiabetKu</b><small>Health Myths &amp; aplikasi diabetes</small></button>
+    <button class="tile" type="button" data-open="tautan"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><b>Tautan</b><small>Semua tautan saya di satu tempat</small></button>
+    <button class="tile" type="button" data-open="kontak"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></span><b>QR &amp; Kontak</b><small>Kode QR, salin nomor &amp; media sosial</small></button>
+    <button class="tile" type="button" data-open="pasien"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z"/></svg></span><b>Ulasan</b><small>Kata pasien di Google Maps</small></button>
+    <button class="tile" type="button" data-open="faq"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><b>FAQ</b><small>Sering ditanyakan &amp; darurat 119</small></button>
+  </div>
+</div>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
 
@@ -936,6 +1144,15 @@ form{position:relative}
   </div>
 </footer>
 
+<nav class="bottom-nav" aria-label="Navigasi bawah">
+  <button type="button" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Beranda</button>
+  <button type="button" data-open="layanan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Jadwal</button>
+  <button type="button" data-open="janji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Janji</button>
+  <a class="bn-wa" href="https://wa.me/6281249301012?text=Halo%20dr.%20Tege%2C%20saya%20ingin%20bertanya%20tentang%20jadwal%20praktik." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>WhatsApp</a>
+</nav>
+<div class="panel-backdrop" id="panelBackdrop"></div>
+<button class="panel-close" id="panelClose" type="button" aria-label="Tutup panel, kembali ke layar utama">✕</button>
+
 <a class="wa-float" href="https://wa.me/6281249301012?text=Halo%20dr.%20Tege%2C%20saya%20ingin%20bertanya%20tentang%20jadwal%20praktik." target="_blank" rel="noopener" aria-label="Chat WhatsApp dr. Tege">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
   <span class="wa-label">Chat dr. Tege</span>
@@ -951,6 +1168,23 @@ form{position:relative}
   var EN = {
     "Tentang":"About","Praktik":"Practice","Janji Temu":"Appointment","Artikel":"Articles",
     "Kalkulator":"Calculators","Kuis":"Quiz","Tautan":"Links",
+    "Jadwal & Peta":"Schedule & Map","Poster":"Posters","Kuis Mitos":"Myth Quiz",
+    "Ebook & DiabetKu":"Ebook & DiabetKu","QR & Kontak":"QR & Contact","Ulasan":"Reviews",
+    "Beranda":"Home","Jadwal":"Schedule","Janji":"Book",
+    "Senin 07.00 – Rabu 07.00":"Monday 07:00 – Wednesday 07:00",
+    "Kamis 07.00 – Sabtu 07.00":"Thursday 07:00 – Saturday 07:00",
+    "Sabtu 16.00 – selesai":"Saturday 16:00 – finish",
+    "Profil, nilai, perjalanan & prinsip saya":"Profile, values, journey & principles",
+    "3 tempat praktik + Google Maps":"3 practice locations + Google Maps",
+    "Form singkat via WhatsApp":"Short form via WhatsApp",
+    "Galeri 6 poster edukasi":"Gallery of 6 educational posters",
+    "BMI, kalori & risiko diabetes":"BMI, calories & diabetes risk",
+    "Mitos vs fakta, 8 soal":"Myth vs fact, 8 questions",
+    "Health Myths & aplikasi diabetes":"Health Myths & diabetes app",
+    "Semua tautan saya di satu tempat":"All my links in one place",
+    "Kode QR, salin nomor & media sosial":"QR code, copy number & social media",
+    "Kata pasien di Google Maps":"Patient reviews on Google Maps",
+    "Sering ditanyakan & darurat 119":"FAQ & emergency 119",
     "Dokter umum · Arjowinangun, Kedungkandang, Kota Malang":"General practitioner · Arjowinangun, Kedungkandang, Malang City",
     "Halo, saya":"Hello, I am","Dokter Tege — Dokter Umum":"Dokter Tege — General Practitioner",
     "Memeriksa jadwal praktik…":"Checking practice schedule…",
@@ -1387,6 +1621,124 @@ form{position:relative}
     nextBtn.onclick = function(){ qi = 0; nextBtn.onclick = null; renderQuiz(); };
   });
   renderQuiz();
+})();
+</script>
+<script>
+/* App-shell: semua seksi lama menjadi panel yang dibuka dari menu satu layar */
+(function(){
+  "use strict";
+  var tentang = document.getElementById("tentang");
+  var marquee = document.querySelector(".marquee");
+  var perjalanan = document.getElementById("perjalanan");
+  var principle = document.querySelector(".principle");
+  var disclaimer = document.querySelector("footer .disclaimer");
+  var faq = document.getElementById("faq");
+  if(tentang && marquee) tentang.insertBefore(marquee, tentang.querySelector(".about-grid"));
+  if(tentang && perjalanan){ perjalanan.classList.add("in"); tentang.appendChild(perjalanan); }
+  if(tentang && principle){ principle.classList.add("in"); tentang.appendChild(principle); }
+  if(faq && disclaimer) faq.appendChild(disclaimer);
+
+  var PANELS = ["tentang","layanan","pasien","janji","karya","artikel","poster","alat","kuis","faq","tautan","kontak"];
+  var backdrop = document.getElementById("panelBackdrop");
+  var closeBtn = document.getElementById("panelClose");
+  var openId = null, lastFocus = null;
+
+  /* View Transitions API bila tersedia & gerak diizinkan; selain itu langsung (fallback) */
+  function withTransition(apply, after){
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(document.startViewTransition && !reduced){
+      var vt = document.startViewTransition(apply);
+      if(after) vt.finished.then(after, after);
+    } else {
+      apply();
+      if(after) after();
+    }
+  }
+  function openPanel(id, opener){
+    if(PANELS.indexOf(id) === -1) return;
+    if(opener) lastFocus = opener;
+    withTransition(function(){
+      PANELS.forEach(function(p){
+        var el = document.getElementById(p);
+        if(el) el.classList.toggle("panel-open", p === id);
+      });
+      var panel = document.getElementById(id);
+      panel.classList.add("in");
+      panel.scrollTop = 0;
+      openId = id;
+      backdrop.classList.add("show");
+      closeBtn.classList.add("show");
+      try{ history.replaceState(null, "", "#" + id); }catch(e){}
+    }, function(){ closeBtn.focus({preventScroll:true}); });
+  }
+  function closePanel(){
+    if(!openId) return;
+    var target = lastFocus;
+    lastFocus = null;
+    withTransition(function(){
+      var panel = document.getElementById(openId);
+      if(panel) panel.classList.remove("panel-open");
+      openId = null;
+      backdrop.classList.remove("show");
+      closeBtn.classList.remove("show");
+      try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
+    }, function(){
+      if(target && document.contains(target)) target.focus({preventScroll:true});
+    });
+  }
+  document.querySelectorAll("[data-open]").forEach(function(btn){
+    btn.addEventListener("click", function(){ openPanel(btn.getAttribute("data-open"), btn); });
+  });
+  document.querySelectorAll("[data-home]").forEach(function(btn){
+    btn.addEventListener("click", closePanel);
+  });
+  closeBtn.addEventListener("click", closePanel);
+  backdrop.addEventListener("click", closePanel);
+  document.addEventListener("keydown", function(ev){
+    if(!openId) return;
+    if(ev.key === "Escape"){ closePanel(); return; }
+    if(ev.key === "Tab"){
+      var panel = document.getElementById(openId);
+      var focusables = [closeBtn].concat(Array.prototype.slice.call(
+        panel.querySelectorAll('a[href],button:not([disabled]),input:not([tabindex="-1"]),select,textarea,summary,[tabindex]:not([tabindex="-1"])')
+      ).filter(function(el){ return el.offsetParent !== null; }));
+      if(!focusables.length) return;
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      if(ev.shiftKey && document.activeElement === first){ ev.preventDefault(); last.focus(); }
+      else if(!ev.shiftKey && document.activeElement === last){ ev.preventDefault(); first.focus(); }
+    }
+  });
+  /* Tautan jangkar lama membuka panel yang sama */
+  document.addEventListener("click", function(ev){
+    var a = ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var id = a.getAttribute("href").slice(1);
+    if(id === "atas" || id === ""){ ev.preventDefault(); closePanel(); return; }
+    if(id === "perjalanan"){
+      ev.preventDefault(); openPanel("tentang", a);
+      setTimeout(function(){
+        var t = document.getElementById("perjalanan"), panel = document.getElementById("tentang");
+        if(t && panel) panel.scrollTop = Math.max(0, t.offsetTop - 70);
+      }, 90);
+      return;
+    }
+    if(PANELS.indexOf(id) !== -1){ ev.preventDefault(); openPanel(id, a); }
+  });
+
+  /* Kartu jadwal ringkas mengikuti status LIVE tempat praktik */
+  function syncMini(){
+    [["place-global","mini-global"],["place-andamari","mini-andamari"],["place-avivin","mini-avivin"]].forEach(function(pair){
+      var place = document.getElementById(pair[0]), mini = document.getElementById(pair[1]);
+      if(place && mini) mini.classList.toggle("is-now", place.classList.contains("is-now"));
+    });
+  }
+  syncMini();
+  setInterval(syncMini, 20000);
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden) syncMini(); });
+
+  /* Tautan langsung, mis. doktertege.my.id/#artikel */
+  var hash = (location.hash || "").slice(1);
+  if(PANELS.indexOf(hash) !== -1) openPanel(hash, null);
 })();
 </script>
 <script>
