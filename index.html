@@ -1035,6 +1035,147 @@ html.shell .foot-in{gap:6px 14px}
   background:var(--paper);border:1px solid var(--line);border-radius:14px;color:var(--ink);font-weight:650;font-size:.95rem;line-height:1.4}
 .related-btn:hover{border-color:var(--gold)}
 .related-btn .arrow{margin-left:auto;color:var(--gold);font-weight:800;flex:none}
+
+/* ===== Ronde berikutnya: pencarian, mode baca, bookmark, QR lokasi,
+   kalender mingguan, poster unduh, hasil kuis, darurat, BPJS, offline ===== */
+:root{--article-scale:1;--emergency:#b3261e}
+.search-trigger{flex:none;width:100%;display:flex;align-items:center;gap:10px;min-height:44px;
+  padding:10px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);
+  color:var(--ink-soft);font-weight:650;font-size:.92rem;text-align:left;box-shadow:0 1px 3px rgba(43,18,24,.05)}
+.search-trigger:hover,.search-trigger:focus-visible{border-color:var(--gold);color:var(--ink)}
+.search-trigger svg{width:19px;height:19px;flex:none;color:var(--gold)}
+.search-trigger .kbd{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:.7rem;
+  border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--ink-soft)}
+@media(max-width:768px){.search-trigger{min-height:42px;padding:8px 14px}.search-trigger .kbd{display:none}
+  .home-extra{gap:8px}}
+.search-overlay{position:fixed;inset:0;z-index:110;background:rgba(23,6,12,.58);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none;
+  padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.search-overlay.show{display:block}
+.search-card{max-width:620px;margin:6vh auto 0;background:var(--paper);color:var(--ink);
+  border:1.5px solid var(--gold);border-radius:22px;box-shadow:0 30px 70px -22px rgba(23,6,12,.65);
+  overflow:hidden;max-height:calc(100dvh - 12vh - 40px);display:flex;flex-direction:column}
+.search-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.search-head svg{width:21px;height:21px;color:var(--gold);flex:none}
+.search-head input{flex:1;min-width:0;border:0;background:transparent;font-size:1.05rem;font-weight:650;padding:8px 2px;min-height:44px}
+.search-head input:focus{outline:none}
+.search-close{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);
+  background:var(--card);color:var(--ink);font-size:1.1rem;display:grid;place-items:center}
+.search-results{overflow-y:auto;padding:10px;overscroll-behavior:contain}
+.search-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;
+  border:1px solid transparent;border-radius:14px;padding:12px 13px;color:var(--ink);min-height:56px}
+.search-item:hover,.search-item:focus-visible,.search-item.active{background:var(--burgundy-soft);border-color:var(--gold)}
+.search-item .sic{width:40px;height:40px;flex:none;border-radius:50%;background:var(--burgundy-soft);
+  border:1px solid var(--gold);display:grid;place-items:center;color:var(--burgundy-2);font-family:"Marcellus",serif}
+.search-item b{display:block;font-size:.98rem;line-height:1.35}
+.search-item span{color:var(--ink-soft);font-size:.87rem;line-height:1.4;display:block}
+.search-item .arrow{margin-left:auto;color:var(--gold);font-weight:800;flex:none}
+.search-empty{padding:26px 18px;text-align:center;color:var(--ink-soft)}
+.search-empty b{color:var(--ink);display:block;font-family:"Marcellus",serif;font-size:1.15rem;font-weight:400;margin-bottom:4px}
+.search-hint{padding:10px 16px;border-top:1px solid var(--line);color:var(--ink-soft);font-size:.84rem}
+
+/* Mode baca + bookmark artikel */
+.article-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 17px;margin:0 0 18px}
+.article-tools .read-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.article-tools .read-label{font-weight:750;font-size:.92rem;margin-right:2px}
+.read-btn{min-width:48px;min-height:46px;padding:9px 14px;border-radius:99px;border:1.5px solid var(--line);
+  background:var(--paper);color:var(--ink);font-weight:800}
+.read-btn:hover{border-color:var(--gold)}
+.read-btn[aria-pressed="true"]{background:var(--burgundy);border-color:var(--gold);color:#fbeef0}
+#readScaleLabel{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--ink-soft);min-width:44px;text-align:center}
+.fav-box{margin:0 0 18px}
+.fav-box h3{font-size:1.18rem;margin:0 0 8px}
+.fav-empty{color:var(--ink-soft);font-size:.93rem;margin:0;background:var(--gold-soft);
+  border:1px dashed var(--gold);border-radius:14px;padding:12px 16px}
+.fav-list{display:grid;gap:9px}
+.fav-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;min-height:52px;
+  background:var(--burgundy-soft);border:1px solid var(--gold);border-radius:14px;
+  padding:11px 15px;color:var(--ink);font-weight:700;line-height:1.4}
+.fav-item .star{color:var(--gold);font-size:1.1rem;flex:none}
+.fav-item .arrow{margin-left:auto;color:var(--gold);font-weight:800;flex:none}
+.article{position:relative}
+.article .body{font-size:calc(.96rem * var(--article-scale));line-height:1.78}
+.article>p{font-size:calc(.97rem * var(--article-scale));line-height:1.7}
+.article h3{padding-right:104px}
+.bookmark-btn{position:absolute;top:18px;right:18px;display:inline-flex;align-items:center;gap:6px;
+  min-height:44px;padding:8px 13px;border-radius:99px;border:1.5px solid var(--line);
+  background:var(--paper);color:var(--ink-soft);font-weight:800;font-size:.85rem}
+.bookmark-btn .star{font-size:1.05rem;line-height:1}
+.bookmark-btn[aria-pressed="true"]{background:var(--burgundy);border-color:var(--gold);color:#fbeef0}
+.bookmark-btn[aria-pressed="true"] .star{color:var(--gold-2)}
+
+/* QR per lokasi + kalender mingguan */
+.place-qr{display:flex;gap:14px;align-items:center;margin-top:14px;background:var(--paper);
+  border:1px solid var(--line);border-radius:16px;padding:13px 15px}
+.place-qr .qr-box{flex:none;width:104px;height:104px;background:#fff;border-radius:12px;padding:6px;border:1px solid var(--line)}
+.place-qr .qr-box svg{width:100%;height:100%;display:block}
+.place-qr b{display:block;font-size:.94rem;line-height:1.4}
+.place-qr span{color:var(--ink-soft);font-size:.86rem;line-height:1.45;display:block;margin:2px 0 9px}
+.qr-dl-btn,.ics-btn,.poster-dl-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:44px;padding:9px 16px;border-radius:99px;border:1.5px solid var(--burgundy);
+  background:transparent;color:var(--burgundy-2);font-weight:800;font-size:.89rem;text-decoration:none}
+:root[data-theme="dark"] .qr-dl-btn,:root[data-theme="dark"] .ics-btn{color:var(--burgundy-2);border-color:var(--burgundy-2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .qr-dl-btn,
+  :root:not([data-theme="light"]) .ics-btn{color:var(--burgundy-2);border-color:var(--burgundy-2)}}
+.qr-dl-btn:hover,.ics-btn:hover,.poster-dl-btn:hover{border-color:var(--gold)}
+.ics-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.ics-btn{background:var(--burgundy);color:#fbeef0;border-color:var(--gold)}
+:root[data-theme="dark"] .ics-btn{color:#fbeef0}
+@media(max-width:420px){.place-qr{align-items:flex-start}.place-qr .qr-box{width:92px;height:92px}}
+
+/* Poster bisa diunduh */
+.poster .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.poster-dl-btn{background:color-mix(in srgb,currentColor 8%,transparent);border-color:currentColor;color:inherit}
+
+/* Hasil akhir kuis */
+.quiz-result{display:none;margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+.quiz-result.show{display:block}
+.quiz-result .score-big{font-family:"Marcellus",serif;font-size:2.1rem;line-height:1.15;color:var(--burgundy-2)}
+.quiz-review{display:grid;gap:9px;margin:16px 0}
+.quiz-review-item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px 16px}
+.quiz-review-item b{display:block;line-height:1.45;margin-bottom:4px}
+.quiz-review-item p{margin:0;color:var(--ink-soft);font-size:.93rem;line-height:1.6}
+.quiz-review-item .verdict{display:inline-block;border-radius:99px;padding:2px 11px;font-size:.76rem;
+  font-weight:800;margin-bottom:7px;border:1px solid var(--gold);background:var(--gold-soft);color:var(--gold)}
+.quiz-review-item.is-wrong .verdict{background:color-mix(in srgb,var(--emergency) 10%,var(--card));
+  border-color:var(--emergency);color:var(--emergency)}
+.quiz-result-actions{display:flex;flex-wrap:wrap;gap:10px}
+.quiz-result-actions .btn{flex:1 1 160px}
+
+/* Darurat 119 */
+.emergency-box{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+  background:color-mix(in srgb,var(--emergency) 8%,var(--card));border:2px solid var(--emergency);
+  border-radius:20px;padding:18px 20px;margin:0 0 24px}
+.emergency-box h3{font-size:1.3rem;margin:0 0 3px;color:var(--emergency)}
+.emergency-box p{margin:0;color:var(--ink-soft);font-size:.95rem;max-width:34rem}
+.btn-emergency{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:58px;
+  padding:14px 26px;border-radius:99px;background:var(--emergency);color:#fff;text-decoration:none;
+  font-weight:900;font-size:1.12rem;border:2px solid color-mix(in srgb,#fff 35%,transparent);
+  box-shadow:0 14px 30px -12px rgba(179,38,30,.65);white-space:nowrap}
+.btn-emergency:hover{filter:brightness(1.07)}
+.contact .btn-emergency{border-color:var(--gold-2)}
+.sched-item .btn-emergency{min-height:50px;padding:10px 20px;font-size:1rem;margin-top:10px}
+
+/* BPJS & persiapan kunjungan */
+.visit-check{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.visit-check li{display:flex;gap:10px;align-items:flex-start;color:var(--ink-soft);font-size:.96rem;line-height:1.55}
+.visit-check li::before{content:"✓";flex:none;width:25px;height:25px;border-radius:50%;
+  background:var(--burgundy);color:var(--gold-2);border:1px solid var(--gold);
+  display:grid;place-items:center;font-weight:900;font-size:.82rem;margin-top:1px}
+.visit-check strong{color:var(--ink)}
+
+/* Peringatan koneksi lambat / offline */
+.net-banner{position:static;width:100%;display:none;align-items:flex-start;gap:10px;flex:none;
+  background:var(--burgundy);color:#fbeef0;border:1.5px solid var(--gold);border-radius:16px;
+  padding:8px 10px;box-shadow:0 14px 32px -16px rgba(23,6,12,.55);font-size:.84rem;line-height:1.45}
+.net-banner.show{display:flex}
+.net-banner.in-panel{position:sticky;top:0;z-index:6;margin-bottom:18px}
+.net-banner b{display:inline}
+.net-banner .net-close{flex:none;width:34px;height:34px;min-height:34px;border-radius:50%;border:1px solid color-mix(in srgb,#fbeef0 45%,transparent);
+  background:transparent;color:#fbeef0;font-size:1rem;display:grid;place-items:center;margin-left:auto}
+@media print{.search-trigger,.search-overlay,.net-banner,.article-tools,.bookmark-btn,.fav-box{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -1105,6 +1246,10 @@ html.shell .foot-in{gap:6px 14px}
     <button class="mini-card" id="mini-andamari" type="button" data-open="layanan"><span class="pulse mini-dot" aria-hidden="true"></span><b>Andamari</b><span>Purwodadi</span><span class="t">Kam–Sab 07.00</span></button>
     <button class="mini-card" id="mini-avivin" type="button" data-open="layanan"><span class="pulse mini-dot" aria-hidden="true"></span><b>USG Avivin</b><span>Gondanglegi</span><span class="t">Sab 16.00–selesai</span></button>
   </div>
+  <button class="search-trigger" id="searchTrigger" type="button" aria-haspopup="dialog" aria-controls="searchOverlay">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+    <span>Cari menu, artikel, USG, BPJS…</span><span class="kbd" aria-hidden="true">Ctrl K</span>
+  </button>
   <div class="menu-grid" id="menuFitur" tabindex="-1" role="group" aria-label="Menu fitur">
     <button class="tile" type="button" data-open="tentang"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span><b>Tentang</b><small>Profil, nilai, perjalanan &amp; prinsip saya</small></button>
     <button class="tile" type="button" data-open="layanan"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><b>Jadwal</b><small>3 tempat praktik + Google Maps</small></button>
@@ -1188,6 +1333,12 @@ html.shell .foot-in{gap:6px 14px}
         <div class="foot">
           <a href="https://www.google.com/maps/search/?api=1&amp;query=KPRI+Global+Sarana+Medika+Jl.+Gunung+Jati+No.+8+Dampit+Kabupaten+Malang" target="_blank" rel="noopener">Buka di Google Maps ↗</a>
           <a class="wa-link" href="https://wa.me/6281249301012?text=Halo%20dr.%20Tege%2C%20saya%20ingin%20janji%20temu%20di%20KPRI%20Global%20Sarana%20Medika." target="_blank" rel="noopener">Janji via WA</a>
+          <button type="button" class="ics-btn" data-ics="global">Kalender mingguan (.ics)</button>
+        </div>
+        <div class="place-qr">
+          <div class="qr-box" data-qr-box="global"><svg viewBox="0 0 53 53" role="img" aria-label="Kode QR Google Maps global"><rect width="53" height="53" fill="#fff"/><path stroke="#6d071a" stroke-width="1" d="M4 4.5h7M12 4.5h1M23 4.5h4M30 4.5h1M32 4.5h3M40 4.5h1M42 4.5h7M4 5.5h1M10 5.5h1M13 5.5h1M17 5.5h2M23 5.5h2M27 5.5h2M31 5.5h2M37 5.5h1M39 5.5h1M42 5.5h1M48 5.5h1M4 6.5h1M6 6.5h3M10 6.5h1M18 6.5h2M22 6.5h3M26 6.5h1M29 6.5h2M32 6.5h1M35 6.5h3M39 6.5h1M42 6.5h1M44 6.5h3M48 6.5h1M4 7.5h1M6 7.5h3M10 7.5h1M12 7.5h1M15 7.5h1M23 7.5h3M28 7.5h1M30 7.5h1M32 7.5h1M35 7.5h1M39 7.5h2M42 7.5h1M44 7.5h3M48 7.5h1M4 8.5h1M6 8.5h3M10 8.5h1M12 8.5h3M18 8.5h2M22 8.5h1M24 8.5h7M33 8.5h3M37 8.5h4M42 8.5h1M44 8.5h3M48 8.5h1M4 9.5h1M10 9.5h1M12 9.5h1M14 9.5h2M17 9.5h1M19 9.5h3M23 9.5h2M28 9.5h2M33 9.5h1M35 9.5h3M42 9.5h1M48 9.5h1M4 10.5h7M12 10.5h1M14 10.5h1M16 10.5h1M18 10.5h1M20 10.5h1M22 10.5h1M24 10.5h1M26 10.5h1M28 10.5h1M30 10.5h1M32 10.5h1M34 10.5h1M36 10.5h1M38 10.5h1M40 10.5h1M42 10.5h7M12 11.5h1M14 11.5h1M16 11.5h1M19 11.5h1M21 11.5h4M28 11.5h1M31 11.5h1M34 11.5h1M36 11.5h1M38 11.5h3M4 12.5h1M8 12.5h1M10 12.5h3M14 12.5h2M17 12.5h2M20 12.5h2M24 12.5h5M31 12.5h1M34 12.5h1M36 12.5h3M41 12.5h5M48 12.5h1M8 13.5h2M11 13.5h1M16 13.5h2M19 13.5h2M22 13.5h1M26 13.5h1M30 13.5h1M32 13.5h1M34 13.5h2M37 13.5h1M39 13.5h6M46 13.5h1M6 14.5h2M10 14.5h1M13 14.5h1M18 14.5h4M25 14.5h1M30 14.5h1M33 14.5h2M36 14.5h1M39 14.5h1M41 14.5h7M4 15.5h2M7 15.5h2M11 15.5h2M16 15.5h1M22 15.5h1M26 15.5h2M31 15.5h1M36 15.5h1M41 15.5h3M5 16.5h1M8 16.5h1M10 16.5h1M12 16.5h1M14 16.5h1M16 16.5h3M21 16.5h4M26 16.5h2M29 16.5h1M31 16.5h1M33 16.5h2M36 16.5h2M39 16.5h1M43 16.5h1M47 16.5h1M6 17.5h1M8 17.5h1M12 17.5h2M15 17.5h4M20 17.5h1M23 17.5h2M28 17.5h1M30 17.5h2M33 17.5h2M36 17.5h1M40 17.5h1M42 17.5h1M46 17.5h2M4 18.5h1M6 18.5h1M8 18.5h1M10 18.5h3M14 18.5h2M17 18.5h3M21 18.5h2M24 18.5h1M26 18.5h1M32 18.5h1M34 18.5h2M42 18.5h1M44 18.5h3M4 19.5h3M11 19.5h1M16 19.5h1M22 19.5h1M26 19.5h1M28 19.5h2M31 19.5h1M34 19.5h1M36 19.5h2M39 19.5h2M42 19.5h2M48 19.5h1M5 20.5h1M7 20.5h1M9 20.5h3M14 20.5h1M17 20.5h2M21 20.5h2M24 20.5h1M26 20.5h1M30 20.5h2M33 20.5h1M36 20.5h2M39 20.5h1M4 21.5h2M7 21.5h1M9 21.5h1M12 21.5h1M14 21.5h1M16 21.5h1M19 21.5h5M30 21.5h2M33 21.5h2M37 21.5h1M39 21.5h2M42 21.5h2M5 22.5h3M9 22.5h3M14 22.5h2M19 22.5h1M22 22.5h1M24 22.5h1M26 22.5h1M30 22.5h1M32 22.5h4M37 22.5h1M40 22.5h1M43 22.5h2M46 22.5h2M4 23.5h1M7 23.5h2M12 23.5h1M14 23.5h2M17 23.5h2M21 23.5h3M26 23.5h1M28 23.5h1M30 23.5h1M32 23.5h2M36 23.5h1M38 23.5h1M40 23.5h1M45 23.5h1M47 23.5h1M4 24.5h1M6 24.5h8M15 24.5h2M18 24.5h1M21 24.5h2M24 24.5h5M31 24.5h1M36 24.5h1M40 24.5h6M47 24.5h2M4 25.5h1M6 25.5h1M8 25.5h1M12 25.5h2M15 25.5h2M23 25.5h2M28 25.5h1M30 25.5h5M36 25.5h1M39 25.5h2M44 25.5h3M6 26.5h3M10 26.5h1M12 26.5h2M16 26.5h6M24 26.5h1M26 26.5h1M28 26.5h1M31 26.5h1M34 26.5h1M37 26.5h1M40 26.5h1M42 26.5h1M44 26.5h2M47 26.5h1M4 27.5h5M12 27.5h2M17 27.5h2M20 27.5h1M24 27.5h1M28 27.5h4M34 27.5h1M38 27.5h3M44 27.5h1M47 27.5h1M5 28.5h2M8 28.5h5M14 28.5h1M19 28.5h1M22 28.5h7M36 28.5h3M40 28.5h6M47 28.5h2M4 29.5h1M7 29.5h2M12 29.5h1M14 29.5h2M18 29.5h5M24 29.5h5M30 29.5h2M34 29.5h1M37 29.5h1M40 29.5h1M42 29.5h1M46 29.5h2M4 30.5h1M8 30.5h1M10 30.5h1M13 30.5h3M17 30.5h1M19 30.5h1M21 30.5h1M24 30.5h1M27 30.5h2M30 30.5h1M32 30.5h3M36 30.5h1M39 30.5h1M41 30.5h1M46 30.5h2M6 31.5h1M13 31.5h4M19 31.5h1M21 31.5h1M23 31.5h1M30 31.5h2M33 31.5h1M35 31.5h4M40 31.5h1M42 31.5h1M47 31.5h2M6 32.5h1M8 32.5h1M10 32.5h3M15 32.5h1M17 32.5h4M23 32.5h3M27 32.5h1M30 32.5h2M34 32.5h1M36 32.5h2M41 32.5h1M43 32.5h2M48 32.5h1M4 33.5h1M6 33.5h2M9 33.5h1M12 33.5h2M16 33.5h2M19 33.5h1M21 33.5h4M26 33.5h2M29 33.5h2M33 33.5h2M36 33.5h1M41 33.5h1M43 33.5h1M46 33.5h2M5 34.5h4M10 34.5h3M15 34.5h2M21 34.5h1M24 34.5h5M30 34.5h1M32 34.5h3M37 34.5h1M39 34.5h1M43 34.5h2M8 35.5h2M13 35.5h1M15 35.5h1M20 35.5h2M23 35.5h2M26 35.5h1M29 35.5h2M36 35.5h2M40 35.5h1M42 35.5h3M47 35.5h2M4 36.5h2M9 36.5h2M12 36.5h1M15 36.5h1M17 36.5h1M20 36.5h6M27 36.5h3M31 36.5h1M33 36.5h1M36 36.5h3M40 36.5h3M4 37.5h6M12 37.5h1M14 37.5h1M17 37.5h3M21 37.5h2M25 37.5h2M28 37.5h1M30 37.5h6M37 37.5h1M40 37.5h1M42 37.5h2M47 37.5h1M8 38.5h1M10 38.5h1M12 38.5h1M14 38.5h1M16 38.5h1M18 38.5h2M22 38.5h1M27 38.5h2M30 38.5h1M32 38.5h6M39 38.5h1M41 38.5h1M45 38.5h1M47 38.5h1M5 39.5h4M12 39.5h1M14 39.5h1M17 39.5h2M24 39.5h2M27 39.5h1M29 39.5h6M36 39.5h2M41 39.5h3M45 39.5h1M47 39.5h2M4 40.5h1M7 40.5h2M10 40.5h1M12 40.5h4M17 40.5h2M20 40.5h2M23 40.5h6M30 40.5h2M33 40.5h2M36 40.5h3M40 40.5h5M47 40.5h2M12 41.5h1M14 41.5h1M16 41.5h3M20 41.5h1M23 41.5h2M28 41.5h1M30 41.5h2M34 41.5h1M37 41.5h1M39 41.5h2M44 41.5h4M4 42.5h7M12 42.5h3M16 42.5h2M19 42.5h1M23 42.5h2M26 42.5h1M28 42.5h1M30 42.5h1M34 42.5h1M36 42.5h3M40 42.5h1M42 42.5h1M44 42.5h2M47 42.5h1M4 43.5h1M10 43.5h1M15 43.5h2M19 43.5h2M22 43.5h3M28 43.5h4M33 43.5h2M36 43.5h1M38 43.5h1M40 43.5h1M44 43.5h1M47 43.5h1M4 44.5h1M6 44.5h3M10 44.5h1M12 44.5h1M14 44.5h2M17 44.5h3M21 44.5h1M23 44.5h6M30 44.5h2M33 44.5h1M35 44.5h11M48 44.5h1M4 45.5h1M6 45.5h3M10 45.5h1M13 45.5h2M16 45.5h2M23 45.5h1M25 45.5h1M27 45.5h1M29 45.5h2M33 45.5h2M36 45.5h1M39 45.5h1M44 45.5h1M4 46.5h1M6 46.5h3M10 46.5h1M14 46.5h3M18 46.5h5M25 46.5h1M30 46.5h1M33 46.5h1M37 46.5h1M41 46.5h1M44 46.5h2M47 46.5h1M4 47.5h1M10 47.5h1M13 47.5h3M18 47.5h1M21 47.5h7M30 47.5h1M33 47.5h1M35 47.5h2M38 47.5h1M41 47.5h1M43 47.5h1M45 47.5h1M4 48.5h7M12 48.5h2M20 48.5h1M22 48.5h1M24 48.5h1M27 48.5h2M31 48.5h1M33 48.5h2M36 48.5h1M38 48.5h2M41 48.5h1M43 48.5h2M48 48.5h1"/></svg></div>
+          <div><b>QR Google Maps — KPRI Global Sarana Medika, Dampit</b><span>Pindai untuk membuka lokasi di Google Maps, atau unduh gambarnya untuk dibagikan ke keluarga.</span>
+          <button type="button" class="qr-dl-btn" data-qr-download="global">Unduh QR PNG</button></div>
         </div>
       </article>
       <article class="place" id="place-andamari">
@@ -1201,6 +1352,12 @@ html.shell .foot-in{gap:6px 14px}
         <div class="foot">
           <a href="https://www.google.com/maps/search/?api=1&amp;query=KPRI+Andamari+Jl.+Raya+Nongkojajar+Purwodadi+Kabupaten+Pasuruan" target="_blank" rel="noopener">Buka di Google Maps ↗</a>
           <a class="wa-link" href="https://wa.me/6281249301012?text=Halo%20dr.%20Tege%2C%20saya%20ingin%20janji%20temu%20di%20KPRI%20Andamari." target="_blank" rel="noopener">Janji via WA</a>
+          <button type="button" class="ics-btn" data-ics="andamari">Kalender mingguan (.ics)</button>
+        </div>
+        <div class="place-qr">
+          <div class="qr-box" data-qr-box="andamari"><svg viewBox="0 0 53 53" role="img" aria-label="Kode QR Google Maps andamari"><rect width="53" height="53" fill="#fff"/><path stroke="#6d071a" stroke-width="1" d="M4 4.5h7M14 4.5h2M21 4.5h1M23 4.5h1M26 4.5h1M29 4.5h1M33 4.5h5M40 4.5h1M42 4.5h7M4 5.5h1M10 5.5h1M13 5.5h2M16 5.5h4M22 5.5h2M25 5.5h7M35 5.5h2M39 5.5h1M42 5.5h1M48 5.5h1M4 6.5h1M6 6.5h3M10 6.5h1M12 6.5h3M17 6.5h2M21 6.5h2M27 6.5h2M33 6.5h5M39 6.5h1M42 6.5h1M44 6.5h3M48 6.5h1M4 7.5h1M6 7.5h3M10 7.5h1M12 7.5h2M16 7.5h2M20 7.5h8M33 7.5h3M39 7.5h2M42 7.5h1M44 7.5h3M48 7.5h1M4 8.5h1M6 8.5h3M10 8.5h1M12 8.5h3M16 8.5h1M20 8.5h1M23 8.5h6M31 8.5h1M33 8.5h4M38 8.5h3M42 8.5h1M44 8.5h3M48 8.5h1M4 9.5h1M10 9.5h1M12 9.5h1M20 9.5h2M24 9.5h1M28 9.5h1M31 9.5h1M33 9.5h1M37 9.5h1M42 9.5h1M48 9.5h1M4 10.5h7M12 10.5h1M14 10.5h1M16 10.5h1M18 10.5h1M20 10.5h1M22 10.5h1M24 10.5h1M26 10.5h1M28 10.5h1M30 10.5h1M32 10.5h1M34 10.5h1M36 10.5h1M38 10.5h1M40 10.5h1M42 10.5h7M12 11.5h3M17 11.5h1M19 11.5h2M23 11.5h2M28 11.5h1M31 11.5h2M36 11.5h1M39 11.5h2M4 12.5h1M6 12.5h5M16 12.5h1M21 12.5h1M23 12.5h8M33 12.5h1M35 12.5h1M38 12.5h1M42 12.5h5M4 13.5h1M8 13.5h1M12 13.5h1M17 13.5h4M22 13.5h4M27 13.5h3M31 13.5h6M40 13.5h1M44 13.5h1M46 13.5h3M6 14.5h1M8 14.5h3M16 14.5h5M22 14.5h2M25 14.5h2M28 14.5h1M30 14.5h1M32 14.5h1M35 14.5h1M38 14.5h6M47 14.5h1M6 15.5h4M12 15.5h4M17 15.5h5M27 15.5h2M31 15.5h1M33 15.5h2M36 15.5h1M38 15.5h1M40 15.5h3M44 15.5h3M4 16.5h1M6 16.5h1M9 16.5h2M13 16.5h2M16 16.5h1M19 16.5h5M26 16.5h1M28 16.5h1M30 16.5h2M33 16.5h3M39 16.5h1M41 16.5h2M48 16.5h1M7 17.5h3M12 17.5h2M19 17.5h1M26 17.5h2M29 17.5h1M31 17.5h5M37 17.5h1M40 17.5h2M4 18.5h1M6 18.5h1M8 18.5h1M10 18.5h2M13 18.5h2M16 18.5h5M22 18.5h1M24 18.5h5M32 18.5h2M35 18.5h1M38 18.5h3M42 18.5h1M47 18.5h1M5 19.5h1M8 19.5h2M11 19.5h2M14 19.5h2M18 19.5h1M20 19.5h1M23 19.5h1M26 19.5h3M31 19.5h3M36 19.5h3M45 19.5h4M5 20.5h4M10 20.5h1M12 20.5h2M19 20.5h1M21 20.5h2M25 20.5h1M27 20.5h2M30 20.5h1M33 20.5h1M35 20.5h1M38 20.5h2M42 20.5h1M48 20.5h1M5 21.5h3M9 21.5h1M13 21.5h1M15 21.5h3M19 21.5h2M23 21.5h1M25 21.5h1M31 21.5h6M39 21.5h3M44 21.5h1M4 22.5h1M7 22.5h4M12 22.5h2M16 22.5h1M18 22.5h5M24 22.5h1M27 22.5h2M30 22.5h3M35 22.5h1M37 22.5h1M39 22.5h1M42 22.5h4M47 22.5h1M4 23.5h2M7 23.5h3M11 23.5h2M16 23.5h1M20 23.5h1M22 23.5h2M27 23.5h4M34 23.5h3M38 23.5h2M44 23.5h5M5 24.5h2M8 24.5h5M14 24.5h5M21 24.5h8M30 24.5h1M35 24.5h1M37 24.5h2M40 24.5h5M48 24.5h1M4 25.5h2M8 25.5h1M12 25.5h1M14 25.5h2M17 25.5h4M24 25.5h1M28 25.5h3M32 25.5h4M37 25.5h1M39 25.5h2M44 25.5h5M4 26.5h2M8 26.5h1M10 26.5h1M12 26.5h2M18 26.5h3M22 26.5h3M26 26.5h1M28 26.5h1M31 26.5h3M37 26.5h4M42 26.5h1M44 26.5h1M46 26.5h2M8 27.5h1M12 27.5h2M15 27.5h2M18 27.5h2M21 27.5h4M28 27.5h6M36 27.5h1M40 27.5h1M44 27.5h4M5 28.5h1M7 28.5h7M17 28.5h2M20 28.5h1M22 28.5h1M24 28.5h8M33 28.5h1M35 28.5h1M38 28.5h1M40 28.5h6M4 29.5h1M6 29.5h4M11 29.5h1M16 29.5h4M21 29.5h3M26 29.5h1M28 29.5h2M33 29.5h2M36 29.5h1M43 29.5h1M46 29.5h1M48 29.5h1M5 30.5h1M8 30.5h1M10 30.5h3M17 30.5h5M24 30.5h1M30 30.5h1M35 30.5h2M38 30.5h1M40 30.5h2M44 30.5h2M47 30.5h1M4 31.5h1M6 31.5h1M8 31.5h1M11 31.5h3M17 31.5h1M22 31.5h2M25 31.5h1M27 31.5h2M30 31.5h3M34 31.5h4M39 31.5h1M42 31.5h1M44 31.5h5M4 32.5h1M10 32.5h1M12 32.5h1M17 32.5h1M20 32.5h2M27 32.5h1M29 32.5h1M35 32.5h1M42 32.5h1M44 32.5h1M47 32.5h2M5 33.5h1M7 33.5h3M13 33.5h4M20 33.5h1M24 33.5h4M33 33.5h3M37 33.5h1M40 33.5h1M42 33.5h1M45 33.5h1M48 33.5h1M7 34.5h4M12 34.5h1M17 34.5h2M22 34.5h2M28 34.5h1M30 34.5h2M33 34.5h1M37 34.5h4M43 34.5h1M46 34.5h1M5 35.5h1M9 35.5h1M14 35.5h4M20 35.5h1M22 35.5h3M26 35.5h2M30 35.5h5M36 35.5h1M38 35.5h2M42 35.5h2M46 35.5h2M4 36.5h1M6 36.5h2M9 36.5h2M14 36.5h3M19 36.5h2M22 36.5h2M29 36.5h2M33 36.5h1M35 36.5h1M37 36.5h2M40 36.5h1M44 36.5h1M48 36.5h1M5 37.5h4M11 37.5h1M14 37.5h3M18 37.5h2M22 37.5h6M29 37.5h1M33 37.5h2M36 37.5h1M40 37.5h2M46 37.5h1M48 37.5h1M8 38.5h1M10 38.5h2M14 38.5h2M17 38.5h2M20 38.5h3M24 38.5h2M27 38.5h1M29 38.5h1M31 38.5h1M35 38.5h4M40 38.5h2M43 38.5h4M5 39.5h4M14 39.5h1M16 39.5h1M19 39.5h1M21 39.5h4M27 39.5h2M31 39.5h1M36 39.5h8M45 39.5h3M4 40.5h1M7 40.5h2M10 40.5h4M16 40.5h1M20 40.5h2M23 40.5h7M33 40.5h3M38 40.5h1M40 40.5h5M48 40.5h1M12 41.5h2M15 41.5h1M20 41.5h1M22 41.5h1M24 41.5h1M28 41.5h1M34 41.5h1M39 41.5h2M44 41.5h3M48 41.5h1M4 42.5h7M14 42.5h4M19 42.5h2M22 42.5h3M26 42.5h1M28 42.5h2M32 42.5h2M39 42.5h2M42 42.5h1M44 42.5h1M46 42.5h2M4 43.5h1M10 43.5h1M12 43.5h1M14 43.5h1M17 43.5h1M20 43.5h2M23 43.5h2M28 43.5h5M36 43.5h1M39 43.5h2M44 43.5h4M4 44.5h1M6 44.5h3M10 44.5h1M12 44.5h1M15 44.5h3M19 44.5h4M24 44.5h6M35 44.5h1M38 44.5h8M47 44.5h1M4 45.5h1M6 45.5h3M10 45.5h1M12 45.5h1M15 45.5h1M17 45.5h1M19 45.5h1M23 45.5h1M25 45.5h1M28 45.5h1M31 45.5h1M33 45.5h5M39 45.5h1M43 45.5h2M48 45.5h1M4 46.5h1M6 46.5h3M10 46.5h1M12 46.5h2M16 46.5h2M19 46.5h3M28 46.5h1M30 46.5h1M32 46.5h1M35 46.5h7M43 46.5h1M46 46.5h2M4 47.5h1M10 47.5h1M13 47.5h2M16 47.5h1M19 47.5h2M22 47.5h4M28 47.5h1M30 47.5h7M39 47.5h3M43 47.5h2M46 47.5h1M4 48.5h7M12 48.5h1M14 48.5h2M19 48.5h1M21 48.5h3M25 48.5h1M27 48.5h4M33 48.5h3M37 48.5h2M40 48.5h3M44 48.5h1M47 48.5h1"/></svg></div>
+          <div><b>QR Google Maps — KPRI Andamari, Purwodadi</b><span>Pindai untuk membuka lokasi di Google Maps, atau unduh gambarnya untuk dibagikan ke keluarga.</span>
+          <button type="button" class="qr-dl-btn" data-qr-download="andamari">Unduh QR PNG</button></div>
         </div>
       </article>
       <article class="place" id="place-avivin">
@@ -1214,6 +1371,12 @@ html.shell .foot-in{gap:6px 14px}
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Praktek+Bidan+Avivin+Jl.+Letjend+Panjaitan+No.+104+Gondanglegi+Kabupaten+Malang" target="_blank" rel="noopener">Buka di Google Maps ↗</a>
           <a class="wa-link" href="https://wa.me/6281249301012?text=Halo%20dr.%20Tege%2C%20saya%20ingin%20janji%20USG%20Sabtu%20di%20Praktek%20Bidan%20Avivin." target="_blank" rel="noopener">Janji USG via WA</a>
           <button type="button" class="copy-usg-btn">Salin tautan USG</button>
+          <button type="button" class="ics-btn" data-ics="avivin">Kalender mingguan (.ics)</button>
+        </div>
+        <div class="place-qr">
+          <div class="qr-box" data-qr-box="avivin"><svg viewBox="0 0 57 57" role="img" aria-label="Kode QR Google Maps avivin"><rect width="57" height="57" fill="#fff"/><path stroke="#6d071a" stroke-width="1" d="M4 4.5h7M12 4.5h1M14 4.5h3M18 4.5h3M23 4.5h1M34 4.5h2M37 4.5h1M39 4.5h3M44 4.5h1M46 4.5h7M4 5.5h1M10 5.5h1M12 5.5h1M15 5.5h3M20 5.5h3M26 5.5h2M29 5.5h2M36 5.5h2M39 5.5h1M41 5.5h4M46 5.5h1M52 5.5h1M4 6.5h1M6 6.5h3M10 6.5h1M16 6.5h2M19 6.5h1M22 6.5h1M27 6.5h1M30 6.5h1M33 6.5h2M36 6.5h3M41 6.5h1M43 6.5h2M46 6.5h1M48 6.5h3M52 6.5h1M4 7.5h1M6 7.5h3M10 7.5h1M12 7.5h1M15 7.5h2M22 7.5h2M25 7.5h2M28 7.5h3M33 7.5h2M38 7.5h4M43 7.5h1M46 7.5h1M48 7.5h3M52 7.5h1M4 8.5h1M6 8.5h3M10 8.5h1M14 8.5h2M18 8.5h1M20 8.5h2M24 8.5h1M26 8.5h5M33 8.5h1M36 8.5h2M40 8.5h2M46 8.5h1M48 8.5h3M52 8.5h1M4 9.5h1M10 9.5h1M13 9.5h1M19 9.5h1M21 9.5h1M25 9.5h2M30 9.5h3M34 9.5h2M40 9.5h1M42 9.5h1M46 9.5h1M52 9.5h1M4 10.5h7M12 10.5h1M14 10.5h1M16 10.5h1M18 10.5h1M20 10.5h1M22 10.5h1M24 10.5h1M26 10.5h1M28 10.5h1M30 10.5h1M32 10.5h1M34 10.5h1M36 10.5h1M38 10.5h1M40 10.5h1M42 10.5h1M44 10.5h1M46 10.5h7M12 11.5h1M16 11.5h6M24 11.5h3M30 11.5h4M37 11.5h1M39 11.5h3M43 11.5h1M4 12.5h1M6 12.5h2M9 12.5h3M14 12.5h2M17 12.5h2M21 12.5h1M23 12.5h2M26 12.5h8M37 12.5h3M46 12.5h1M49 12.5h1M51 12.5h2M5 13.5h1M8 13.5h1M11 13.5h3M17 13.5h1M19 13.5h3M23 13.5h1M27 13.5h3M33 13.5h2M40 13.5h2M46 13.5h1M48 13.5h4M5 14.5h2M9 14.5h2M16 14.5h3M21 14.5h1M23 14.5h3M27 14.5h1M29 14.5h1M32 14.5h5M38 14.5h1M41 14.5h2M45 14.5h3M50 14.5h2M5 15.5h4M12 15.5h1M14 15.5h1M18 15.5h1M22 15.5h2M25 15.5h2M28 15.5h1M33 15.5h1M35 15.5h3M40 15.5h2M43 15.5h1M46 15.5h1M49 15.5h3M6 16.5h3M10 16.5h1M12 16.5h2M16 16.5h1M19 16.5h2M25 16.5h4M30 16.5h2M34 16.5h2M37 16.5h5M43 16.5h2M47 16.5h1M49 16.5h2M4 17.5h2M11 17.5h1M15 17.5h1M18 17.5h4M23 17.5h1M25 17.5h3M29 17.5h5M35 17.5h1M37 17.5h1M40 17.5h4M45 17.5h1M47 17.5h1M52 17.5h1M5 18.5h3M9 18.5h2M12 18.5h1M18 18.5h3M22 18.5h3M27 18.5h4M32 18.5h1M34 18.5h1M36 18.5h1M39 18.5h4M46 18.5h3M50 18.5h2M4 19.5h3M8 19.5h1M11 19.5h3M18 19.5h1M23 19.5h2M26 19.5h1M28 19.5h1M31 19.5h1M33 19.5h1M38 19.5h1M40 19.5h1M43 19.5h6M52 19.5h1M5 20.5h6M13 20.5h1M17 20.5h4M29 20.5h7M38 20.5h1M40 20.5h5M47 20.5h2M50 20.5h3M4 21.5h1M6 21.5h2M11 21.5h1M15 21.5h1M20 21.5h1M26 21.5h3M33 21.5h5M40 21.5h1M44 21.5h2M49 21.5h4M4 22.5h3M8 22.5h1M10 22.5h1M15 22.5h2M19 22.5h6M26 22.5h1M30 22.5h1M32 22.5h1M34 22.5h4M39 22.5h1M42 22.5h1M49 22.5h1M51 22.5h2M4 23.5h1M6 23.5h4M11 23.5h2M14 23.5h2M17 23.5h1M21 23.5h1M25 23.5h1M28 23.5h2M32 23.5h1M34 23.5h2M37 23.5h6M44 23.5h2M47 23.5h1M49 23.5h1M6 24.5h3M10 24.5h1M13 24.5h1M18 24.5h1M21 24.5h4M27 24.5h1M29 24.5h7M38 24.5h1M42 24.5h2M47 24.5h1M49 24.5h1M51 24.5h1M4 25.5h1M8 25.5h2M12 25.5h1M15 25.5h2M20 25.5h4M26 25.5h10M45 25.5h4M50 25.5h1M5 26.5h1M7 26.5h6M14 26.5h3M19 26.5h1M21 26.5h2M24 26.5h1M26 26.5h9M36 26.5h1M38 26.5h1M40 26.5h1M43 26.5h7M4 27.5h3M8 27.5h1M12 27.5h1M14 27.5h1M17 27.5h1M20 27.5h1M24 27.5h1M26 27.5h1M30 27.5h1M33 27.5h4M39 27.5h3M43 27.5h2M48 27.5h1M50 27.5h1M5 28.5h4M10 28.5h1M12 28.5h1M14 28.5h1M19 28.5h3M24 28.5h3M28 28.5h1M30 28.5h1M35 28.5h1M38 28.5h3M44 28.5h1M46 28.5h1M48 28.5h1M50 28.5h3M5 29.5h1M7 29.5h2M12 29.5h2M18 29.5h1M23 29.5h2M26 29.5h1M30 29.5h1M32 29.5h2M35 29.5h2M40 29.5h3M44 29.5h1M48 29.5h2M51 29.5h2M4 30.5h1M8 30.5h5M15 30.5h2M19 30.5h4M24 30.5h9M34 30.5h3M40 30.5h1M42 30.5h1M44 30.5h8M4 31.5h1M6 31.5h1M8 31.5h1M13 31.5h1M15 31.5h1M18 31.5h2M22 31.5h4M28 31.5h1M32 31.5h1M36 31.5h1M38 31.5h1M42 31.5h1M44 31.5h1M52 31.5h1M4 32.5h1M8 32.5h1M10 32.5h1M15 32.5h2M21 32.5h1M23 32.5h5M30 32.5h2M34 32.5h5M41 32.5h2M44 32.5h3M50 32.5h2M5 33.5h2M8 33.5h1M12 33.5h2M15 33.5h1M17 33.5h1M19 33.5h1M21 33.5h1M23 33.5h1M27 33.5h2M30 33.5h1M32 33.5h2M36 33.5h1M38 33.5h3M44 33.5h3M50 33.5h1M52 33.5h1M4 34.5h1M7 34.5h1M10 34.5h6M23 34.5h1M26 34.5h1M29 34.5h1M31 34.5h1M34 34.5h1M37 34.5h3M41 34.5h3M45 34.5h3M51 34.5h2M5 35.5h3M12 35.5h1M14 35.5h1M16 35.5h2M22 35.5h1M24 35.5h1M28 35.5h1M31 35.5h1M33 35.5h1M35 35.5h2M39 35.5h1M41 35.5h1M43 35.5h3M47 35.5h3M52 35.5h1M7 36.5h1M9 36.5h2M12 36.5h2M15 36.5h1M17 36.5h1M19 36.5h2M23 36.5h1M26 36.5h1M28 36.5h3M32 36.5h2M35 36.5h1M37 36.5h2M41 36.5h2M44 36.5h6M51 36.5h2M5 37.5h1M8 37.5h1M12 37.5h4M17 37.5h1M19 37.5h2M23 37.5h1M25 37.5h5M34 37.5h2M37 37.5h1M40 37.5h2M44 37.5h2M51 37.5h1M5 38.5h1M7 38.5h2M10 38.5h4M15 38.5h2M18 38.5h1M20 38.5h1M22 38.5h2M28 38.5h3M36 38.5h2M39 38.5h1M43 38.5h3M48 38.5h1M8 39.5h1M11 39.5h1M13 39.5h3M18 39.5h1M23 39.5h3M27 39.5h1M29 39.5h2M33 39.5h2M36 39.5h3M40 39.5h1M42 39.5h2M46 39.5h1M49 39.5h2M52 39.5h1M9 40.5h3M16 40.5h1M19 40.5h1M22 40.5h1M25 40.5h1M29 40.5h2M33 40.5h2M39 40.5h2M42 40.5h2M45 40.5h4M50 40.5h1M52 40.5h1M4 41.5h1M6 41.5h1M13 41.5h2M19 41.5h1M22 41.5h3M27 41.5h1M31 41.5h2M35 41.5h1M41 41.5h3M47 41.5h2M52 41.5h1M5 42.5h1M9 42.5h3M13 42.5h1M17 42.5h2M21 42.5h2M24 42.5h3M28 42.5h1M31 42.5h1M34 42.5h3M41 42.5h2M45 42.5h1M47 42.5h5M5 43.5h3M12 43.5h1M20 43.5h3M24 43.5h1M27 43.5h1M30 43.5h1M32 43.5h1M36 43.5h3M44 43.5h2M47 43.5h1M49 43.5h1M51 43.5h2M4 44.5h3M10 44.5h1M12 44.5h1M17 44.5h1M22 44.5h2M25 44.5h7M34 44.5h5M44 44.5h5M50 44.5h1M12 45.5h1M14 45.5h1M17 45.5h2M20 45.5h2M23 45.5h1M25 45.5h2M30 45.5h4M35 45.5h5M43 45.5h2M48 45.5h2M51 45.5h2M4 46.5h7M12 46.5h2M16 46.5h1M18 46.5h3M22 46.5h5M28 46.5h1M30 46.5h2M34 46.5h1M37 46.5h1M40 46.5h1M42 46.5h1M44 46.5h1M46 46.5h1M48 46.5h5M4 47.5h1M10 47.5h1M12 47.5h1M14 47.5h1M16 47.5h1M18 47.5h1M23 47.5h1M26 47.5h1M30 47.5h3M37 47.5h8M48 47.5h2M4 48.5h1M6 48.5h3M10 48.5h1M15 48.5h1M18 48.5h2M23 48.5h1M26 48.5h9M39 48.5h1M41 48.5h1M43 48.5h6M4 49.5h1M6 49.5h3M10 49.5h1M12 49.5h1M16 49.5h4M23 49.5h4M33 49.5h2M36 49.5h2M39 49.5h1M41 49.5h1M43 49.5h2M46 49.5h3M51 49.5h1M4 50.5h1M6 50.5h3M10 50.5h1M12 50.5h2M15 50.5h2M20 50.5h1M22 50.5h1M26 50.5h1M29 50.5h2M33 50.5h3M38 50.5h1M43 50.5h1M47 50.5h2M4 51.5h1M10 51.5h1M13 51.5h2M17 51.5h1M19 51.5h3M24 51.5h4M29 51.5h1M32 51.5h4M37 51.5h1M43 51.5h3M47 51.5h1M49 51.5h2M4 52.5h7M12 52.5h2M18 52.5h1M20 52.5h3M24 52.5h2M27 52.5h3M32 52.5h1M35 52.5h4M40 52.5h3M44 52.5h1M49 52.5h4"/></svg></div>
+          <div><b>QR Google Maps — Praktek Bidan Avivin, Gondanglegi</b><span>Pindai untuk membuka lokasi di Google Maps, atau unduh gambarnya untuk dibagikan ke keluarga.</span>
+          <button type="button" class="qr-dl-btn" data-qr-download="avivin">Unduh QR PNG</button></div>
         </div>
       </article>
     </div>
@@ -1247,6 +1410,33 @@ html.shell .foot-in{gap:6px 14px}
           <li><strong>Skrining:</strong> cek risiko sebelum gejala muncul, mis. gula darah dan tensi</li>
           <li><strong>Rujukan terarah:</strong> bila perlu dokter spesialis atau pemeriksaan lanjutan</li>
         </ul></div>
+      </div>
+      <div class="detail-grid two" style="margin-top:14px">
+        <div class="detail-card" id="bpjsCard"><h4>BPJS &amp; biaya — apa adanya</h4>
+          <p>Halaman ini <strong>tidak mencantumkan</strong> apakah BPJS diterima, faskes mana yang bekerja sama, atau berapa biayanya — karena ketentuannya bisa berbeda di tiap tempat praktik (Global, Andamari, Bidan Avivin) dan tiap jenis layanan (konsultasi, USG, tindakan).</p>
+          <p>Supaya tidak salah paham saat sudah datang: tanyakan dulu lewat WhatsApp <strong>0812-4930-1012</strong>, sebutkan tempat tujuan, keperluan Anda, dan jenis kepesertaan BPJS Anda (PBI/mandiri, kelas, dan faskes tingkat pertama yang tertera). Jawabannya akan sesuai ketentuan tempat itu saat ini, bukan tebakan dari halaman ini.</p>
+          <p>Bila Anda memang peserta BPJS, tetap bawa <strong>kartu BPJS/KIS (atau KTP)</strong> saat periksa — kartu itu yang dipakai petugas untuk memeriksa kepesertaan Anda.</p>
+        </div>
+        <div class="detail-card" id="persiapanCard"><h4>Persiapan kunjungan — bawa ini</h4>
+          <ul class="visit-check">
+            <li><span><strong>KTP dan kartu BPJS/KIS</strong> bila Anda peserta BPJS</span></li>
+            <li><span><strong>Buku KIA</strong> untuk USG kehamilan dan periksa anak — catatan kehamilan/imunisasi sebelumnya ada di sana</span></li>
+            <li><span><strong>Hasil lab, USG, rontgen, atau surat rujukan sebelumnya</strong> bila ada, jangan hanya difoto sebagian</span></li>
+            <li><span><strong>Daftar obat yang sedang diminum</strong>, termasuk jamu/herbal dan suplemen, beserta dosisnya</span></li>
+            <li><span><strong>Catatan keluhan</strong>: sejak kapan, apa yang sudah dicoba, dan riwayat alergi obat</span></li>
+            <li><span>Untuk USG kehamilan: <strong>hari pertama haid terakhir (HPHT)</strong> bila ingat</span></li>
+          </ul>
+          <p style="margin-top:11px">Persiapan khusus USG — misalnya kandung kemih penuh atau puasa — tergantung jenis pemeriksaannya, jadi tanyakan saat membuat janji lewat WhatsApp.</p>
+        </div>
+      </div>
+      <div class="detail-card" id="kalenderCard" style="margin-top:14px"><h4>Simpan jadwal mingguan ke kalender HP</h4>
+        <p>Unduh berkas kalender (.ics) berisi jadwal berulang tiap minggu — praktik umum dan USG — lengkap dengan alamat dan pengingat. Buka berkasnya di HP, lalu tambahkan ke aplikasi kalender Anda. Jadwal bisa berubah pada hari libur atau keadaan khusus; status LIVE di halaman ini dan balasan WhatsApp tetap yang paling mutakhir.</p>
+        <div class="ics-row">
+          <button type="button" class="ics-btn" data-ics="global">Global, Dampit (.ics)</button>
+          <button type="button" class="ics-btn" data-ics="andamari">Andamari, Purwodadi (.ics)</button>
+          <button type="button" class="ics-btn" data-ics="avivin">USG Avivin, Gondanglegi (.ics)</button>
+          <button type="button" class="ics-btn" data-ics="semua">Semua jadwal (.ics)</button>
+        </div>
       </div>
       <div class="detail-note"><p><strong>Soal biaya dan BPJS:</strong> keduanya tidak tercantum di halaman ini karena bisa berbeda per tempat dan jenis layanan. Tanyakan langsung lewat WhatsApp <strong>0812-4930-1012</strong> sebelum datang, supaya tidak ada kejutan. Keadaan darurat jangan menunggu jadwal — segera ke IGD terdekat atau hubungi <strong>119</strong>.</p></div>
     </div>
@@ -1309,7 +1499,7 @@ html.shell .foot-in{gap:6px 14px}
         <div class="sched-item"><b>KPRI Global Sarana Medika — Dampit</b><span class="time">Praktik umum Senin 07.00 — Rabu 07.00 · USG Senin 09.30–13.00 &amp; Selasa 09.30–18.00</span><br><span>Jl. Gunung Jati No. 8, Dampit, Kab. Malang</span></div>
         <div class="sched-item"><b>KPRI Andamari — Purwodadi</b><span class="time">Praktik umum Kamis 07.00 — Sabtu 07.00 · USG Kamis &amp; Jumat 07.00–21.00</span><br><span>Jl. Raya Nongkojajar, Purwodadi, Kab. Pasuruan</span></div>
         <div class="sched-item"><b>Praktek Bidan Avivin — Gondanglegi (USG)</b><span class="time">Sabtu 16.00 — selesai</span><br><span>Jl. Letjend Panjaitan No. 104, Gondanglegi Kulon, Gondanglegi, Kab. Malang</span></div>
-        <div class="sched-item"><b>Keadaan darurat?</b><span>Jangan menunggu balasan pesan. Segera ke IGD terdekat atau hubungi <strong>119</strong>.</span></div>
+        <div class="sched-item"><b>Keadaan darurat?</b><span>Jangan menunggu balasan pesan. Segera ke IGD terdekat atau hubungi <strong>119</strong>.</span><br><a class="btn-emergency" href="tel:119" aria-label="Hubungi layanan darurat 119">☎ Darurat 119</a></div>
       </div>
       <form class="form-card" id="bookForm" novalidate>
         <div class="hp-field" aria-hidden="true"><label for="fWebsite">Website (kosongkan)</label><input id="fWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
@@ -1397,8 +1587,24 @@ html.shell .foot-in{gap:6px 14px}
     <div class="sec-head"><span class="no">07</span><h2>Artikel edukasi</h2></div>
     <p class="sec-sub">Bacaan singkat untuk keputusan kesehatan yang lebih tenang. Klik “Baca artikel” untuk membuka isinya.</p>
     <p class="lang-note" id="langNote" lang="en">Note: the full articles, posters, and quiz explanations remain in Indonesian. Headings and main navigation are translated.</p>
+    <div class="article-tools" role="group" aria-label="Mode baca artikel">
+      <div class="read-ctl">
+        <span class="read-label">Mode baca</span>
+        <button type="button" class="read-btn" id="readMinus" aria-label="Perkecil huruf artikel">A−</button>
+        <span id="readScaleLabel" aria-live="polite">100%</span>
+        <button type="button" class="read-btn" id="readPlus" aria-label="Perbesar huruf artikel">A+</button>
+        <button type="button" class="read-btn" id="readReset">Normal</button>
+      </div>
+      <span style="color:var(--ink-soft);font-size:.9rem">Ukuran huruf &amp; artikel favorit tersimpan di perangkat ini.</span>
+    </div>
+    <div class="fav-box" id="favBox">
+      <h3>Artikel favorit Anda</h3>
+      <p class="fav-empty" id="favEmpty">Belum ada favorit. Ketuk tombol ☆ Simpan pada artikel yang ingin Anda baca lagi nanti.</p>
+      <div class="fav-list" id="favList"></div>
+    </div>
     <div class="grid3">
       <article class="article" id="artikel-puasa">
+        <button type="button" class="bookmark-btn" data-bookmark="artikel-puasa" aria-pressed="false" aria-label="Simpan artikel ini sebagai favorit"><span class="star" aria-hidden="true">☆</span><span class="bookmark-label">Simpan</span></button>
         <span class="kind">Gaya hidup</span>
         <h3>Puasa 16:8 yang aman: atur waktu makan, bukan sekadar menahan lapar</h3>
         <p>Puasa intermiten 16:8 berarti 16 jam tidak makan dan 8 jam jendela makan. Manfaatnya nyata tapi sederhana — dan tidak untuk semua orang.</p>
@@ -1413,6 +1619,7 @@ html.shell .foot-in{gap:6px 14px}
         </div></details>
       </article>
       <article class="article" id="artikel-demam">
+        <button type="button" class="bookmark-btn" data-bookmark="artikel-demam" aria-pressed="false" aria-label="Simpan artikel ini sebagai favorit"><span class="star" aria-hidden="true">☆</span><span class="bookmark-label">Simpan</span></button>
         <span class="kind">Kapan periksa</span>
         <h3>Demam: kapan cukup di rumah, kapan harus periksa?</h3>
         <p>Demam adalah gejala, bukan penyakit. Yang menentukan bahaya bukan hanya angkanya, tapi tanda penyertanya.</p>
@@ -1434,6 +1641,7 @@ html.shell .foot-in{gap:6px 14px}
         </div></details>
       </article>
       <article class="article" id="artikel-diabetes">
+        <button type="button" class="bookmark-btn" data-bookmark="artikel-diabetes" aria-pressed="false" aria-label="Simpan artikel ini sebagai favorit"><span class="star" aria-hidden="true">☆</span><span class="bookmark-label">Simpan</span></button>
         <span class="kind">Diabetes</span>
         <h3>Cek gula darah &amp; mencegah diabetes sejak dini</h3>
         <p>Diabetes sering datang tanpa gejala. Skrining sederhana bisa menangkap risikonya bertahun-tahun lebih awal.</p>
@@ -1471,14 +1679,14 @@ html.shell .foot-in{gap:6px 14px}
 
   <section id="poster" class="reveal">
     <div class="sec-head"><span class="no">08</span><h2>Galeri poster edukasi</h2></div>
-    <p class="sec-sub">Poster ringkas dari topik yang paling sering ditanyakan pasien dan pengikut.</p>
+    <p class="sec-sub">Poster ringkas dari topik yang paling sering ditanyakan pasien dan pengikut. Tiap poster bisa diunduh sebagai gambar PNG untuk dibagikan atau dicetak.</p>
     <div class="grid3">
-      <article class="poster p-burgundy"><span class="kind">Poster · Puasa</span><h3>Puasa 16:8</h3><p>Makan 12.00–20.00, puasa 20.00–12.00. Mulai bertahap 12:12 → 14:10 → 16:8. Air putih tetap jalan.</p><details><summary>Penjelasan poster ↓</summary><div class="poster-more"><p>Kuncinya jadwal, bukan kelaparan. Di luar jendela makan, air putih serta teh/kopi tanpa gula tetap boleh.</p><p>Jangan mulai tanpa konsultasi bila hamil/menyusui, punya riwayat gangguan makan, atau diabetes dengan insulin/sulfonilurea. Baca artikel lengkapnya di menu Artikel.</p></div></details><div class="foot">@dokter.tege</div></article>
-      <article class="poster p-gold"><span class="kind">Poster · Ibadah &amp; sehat</span><h3>Sholat rawatib qabliyah &amp; ba'diyah</h3><p>Subuh 2 sebelum · Dzuhur 4 sebelum + 2 sesudah · Maghrib 2 sesudah · Isya 2 sesudah. Gerakan ringan, hati tenang.</p><details><summary>Penjelasan poster ↓</summary><div class="poster-more"><p>Itu 12 rakaat rawatib muakkad dalam sehari: 2 sebelum Subuh, 4 sebelum dan 2 sesudah Dzuhur, 2 sesudah Maghrib, 2 sesudah Isya.</p><p>Selain nilai ibadahnya, gerakan sholat yang teratur adalah aktivitas fisik ringan yang tersebar sepanjang hari — jeda bergerak yang baik di tengah duduk lama.</p></div></details><div class="foot">@dokter.tege</div></article>
-      <article class="poster p-cream"><span class="kind">Poster · Gula darah</span><h3>Minuman manis, musuh diam-diam</h3><p>Satu gelas teh manis ≈ 4–5 sendok teh gula. Ganti separuhnya dengan air putih, mulai hari ini.</p><details><summary>Penjelasan poster ↓</summary><div class="poster-more"><p>Gula dari minuman tidak membuat kenyang, jadi mudah berlebih tanpa terasa. Tiga gelas teh manis sehari bisa berarti 12–15 sendok teh gula.</p><p>Cara paling ringan memulainya: kurangi takaran gula separuh dulu, atau ganti satu gelas sehari dengan air putih. Lidah beradaptasi dalam beberapa minggu.</p></div></details><div class="foot">@dokter.tege</div></article>
-      <article class="poster p-cream"><span class="kind">Poster · Tekanan darah</span><h3>Tensi tinggi sering tanpa gejala</h3><p>Satu-satunya cara tahu: ukur. Cek tensi minimal setahun sekali, lebih sering bila ada riwayat keluarga.</p><details><summary>Penjelasan poster ↓</summary><div class="poster-more"><p>Hipertensi sering tanpa gejala sampai terjadi komplikasi seperti stroke atau serangan jantung — karena itu dijuluki <em>silent killer</em>.</p><p>Saat mengukur: duduk tenang 5 menit, lengan disangga setinggi jantung, jangan bicara. Satu angka tinggi belum tentu hipertensi; dokter akan mengonfirmasikannya dengan pengukuran ulang.</p></div></details><div class="foot">@dokter.tege</div></article>
-      <article class="poster p-burgundy"><span class="kind">Poster · Antibiotik</span><h3>Antibiotik bukan obat flu</h3><p>Flu dan batuk pilek umumnya virus. Antibiotik sembarangan membuat kuman kebal dan obat kehilangan daya.</p><details><summary>Penjelasan poster ↓</summary><div class="poster-more"><p>Antibiotik hanya melawan bakteri. Untuk flu biasa, yang membantu adalah istirahat, cairan cukup, dan obat pereda gejala bila perlu.</p><p>Bila dokter meresepkan antibiotik, habiskan sesuai aturan dan jangan menyimpan sisanya untuk dipakai sendiri lain kali. Periksa bila demam lebih dari 3 hari, sesak, atau batuk lebih dari 2 minggu.</p></div></details><div class="foot">@dokter.tege</div></article>
-      <article class="poster p-gold"><span class="kind">Poster · Tidur</span><h3>Tidur adalah obat gratis</h3><p>7–9 jam untuk dewasa. Kurang tidur menaikkan gula darah, tekanan darah, dan nafsu makan keesokan harinya.</p><details><summary>Penjelasan poster ↓</summary><div class="poster-more"><p>Tidur adalah waktu tubuh memperbaiki diri: hormon lapar-kenyang, gula darah, dan tekanan darah ikut diatur di sana.</p><p>Bantu dengan jam tidur-bangun yang teratur, kurangi layar dan kafein menjelang malam, dan jangan makan besar tepat sebelum tidur. Mendengkur keras dengan henti napas perlu diperiksakan.</p></div></details><div class="foot">@dokter.tege</div></article>
+      <article class="poster p-burgundy"><span class="kind">Poster · Puasa</span><h3>Puasa 16:8</h3><p>Makan 12.00–20.00, puasa 20.00–12.00. Mulai bertahap 12:12 → 14:10 → 16:8. Air putih tetap jalan.</p><details><summary>Penjelasan poster ↓</summary><div class="poster-more"><p>Kuncinya jadwal, bukan kelaparan. Di luar jendela makan, air putih serta teh/kopi tanpa gula tetap boleh.</p><p>Jangan mulai tanpa konsultasi bila hamil/menyusui, punya riwayat gangguan makan, atau diabetes dengan insulin/sulfonilurea. Baca artikel lengkapnya di menu Artikel.</p></div></details><div class="foot"><span>@dokter.tege</span><button type="button" class="poster-dl-btn">Unduh poster PNG</button></div></article>
+      <article class="poster p-gold"><span class="kind">Poster · Ibadah &amp; sehat</span><h3>Sholat rawatib qabliyah &amp; ba'diyah</h3><p>Subuh 2 sebelum · Dzuhur 4 sebelum + 2 sesudah · Maghrib 2 sesudah · Isya 2 sesudah. Gerakan ringan, hati tenang.</p><details><summary>Penjelasan poster ↓</summary><div class="poster-more"><p>Itu 12 rakaat rawatib muakkad dalam sehari: 2 sebelum Subuh, 4 sebelum dan 2 sesudah Dzuhur, 2 sesudah Maghrib, 2 sesudah Isya.</p><p>Selain nilai ibadahnya, gerakan sholat yang teratur adalah aktivitas fisik ringan yang tersebar sepanjang hari — jeda bergerak yang baik di tengah duduk lama.</p></div></details><div class="foot"><span>@dokter.tege</span><button type="button" class="poster-dl-btn">Unduh poster PNG</button></div></article>
+      <article class="poster p-cream"><span class="kind">Poster · Gula darah</span><h3>Minuman manis, musuh diam-diam</h3><p>Satu gelas teh manis ≈ 4–5 sendok teh gula. Ganti separuhnya dengan air putih, mulai hari ini.</p><details><summary>Penjelasan poster ↓</summary><div class="poster-more"><p>Gula dari minuman tidak membuat kenyang, jadi mudah berlebih tanpa terasa. Tiga gelas teh manis sehari bisa berarti 12–15 sendok teh gula.</p><p>Cara paling ringan memulainya: kurangi takaran gula separuh dulu, atau ganti satu gelas sehari dengan air putih. Lidah beradaptasi dalam beberapa minggu.</p></div></details><div class="foot"><span>@dokter.tege</span><button type="button" class="poster-dl-btn">Unduh poster PNG</button></div></article>
+      <article class="poster p-cream"><span class="kind">Poster · Tekanan darah</span><h3>Tensi tinggi sering tanpa gejala</h3><p>Satu-satunya cara tahu: ukur. Cek tensi minimal setahun sekali, lebih sering bila ada riwayat keluarga.</p><details><summary>Penjelasan poster ↓</summary><div class="poster-more"><p>Hipertensi sering tanpa gejala sampai terjadi komplikasi seperti stroke atau serangan jantung — karena itu dijuluki <em>silent killer</em>.</p><p>Saat mengukur: duduk tenang 5 menit, lengan disangga setinggi jantung, jangan bicara. Satu angka tinggi belum tentu hipertensi; dokter akan mengonfirmasikannya dengan pengukuran ulang.</p></div></details><div class="foot"><span>@dokter.tege</span><button type="button" class="poster-dl-btn">Unduh poster PNG</button></div></article>
+      <article class="poster p-burgundy"><span class="kind">Poster · Antibiotik</span><h3>Antibiotik bukan obat flu</h3><p>Flu dan batuk pilek umumnya virus. Antibiotik sembarangan membuat kuman kebal dan obat kehilangan daya.</p><details><summary>Penjelasan poster ↓</summary><div class="poster-more"><p>Antibiotik hanya melawan bakteri. Untuk flu biasa, yang membantu adalah istirahat, cairan cukup, dan obat pereda gejala bila perlu.</p><p>Bila dokter meresepkan antibiotik, habiskan sesuai aturan dan jangan menyimpan sisanya untuk dipakai sendiri lain kali. Periksa bila demam lebih dari 3 hari, sesak, atau batuk lebih dari 2 minggu.</p></div></details><div class="foot"><span>@dokter.tege</span><button type="button" class="poster-dl-btn">Unduh poster PNG</button></div></article>
+      <article class="poster p-gold"><span class="kind">Poster · Tidur</span><h3>Tidur adalah obat gratis</h3><p>7–9 jam untuk dewasa. Kurang tidur menaikkan gula darah, tekanan darah, dan nafsu makan keesokan harinya.</p><details><summary>Penjelasan poster ↓</summary><div class="poster-more"><p>Tidur adalah waktu tubuh memperbaiki diri: hormon lapar-kenyang, gula darah, dan tekanan darah ikut diatur di sana.</p><p>Bantu dengan jam tidur-bangun yang teratur, kurangi layar dan kafein menjelang malam, dan jangan makan besar tepat sebelum tidur. Mendengkur keras dengan henti napas perlu diperiksakan.</p></div></details><div class="foot"><span>@dokter.tege</span><button type="button" class="poster-dl-btn">Unduh poster PNG</button></div></article>
     </div>
     <div class="detail">
       <h3>Cara memakai poster-poster ini</h3>
@@ -1637,6 +1845,15 @@ html.shell .foot-in{gap:6px 14px}
       </div>
       <div class="quiz-explain" id="quizExplain" aria-live="polite"></div>
       <button class="btn btn-burgundy quiz-next" id="quizNext" type="button">Soal berikutnya →</button>
+      <div class="quiz-result" id="quizResult" aria-live="polite">
+        <div class="score-big" id="quizScoreBig"></div>
+        <p id="quizResultMsg" style="color:var(--ink-soft);margin:6px 0 0"></p>
+        <div class="quiz-review" id="quizReview"></div>
+        <div class="quiz-result-actions">
+          <button type="button" class="btn btn-burgundy" id="quizShareBtn">Bagikan hasil</button>
+          <button type="button" class="btn btn-ghost" id="quizCardBtn">Unduh kartu hasil PNG</button>
+        </div>
+      </div>
     </div>
     <div class="detail">
       <h3>Tentang kuis ini</h3>
@@ -1670,6 +1887,10 @@ html.shell .foot-in{gap:6px 14px}
   <section id="faq" class="reveal">
     <div class="sec-head"><span class="no">11</span><h2>Sering ditanyakan</h2></div>
     <p class="sec-sub">Sebelum datang atau menghubungi, mungkin ini menjawab pertanyaan Anda.</p>
+    <div class="emergency-box" id="emergencyFaq">
+      <div><h3>Keadaan darurat?</h3><p>Nyeri dada hebat, sesak berat, penurunan kesadaran, perdarahan hebat, atau kejang — jangan menunggu balasan pesan. Segera ke IGD terdekat atau hubungi layanan darurat.</p></div>
+      <a class="btn-emergency" href="tel:119" aria-label="Hubungi layanan darurat 119">☎ Darurat 119</a>
+    </div>
     <div class="faq">
       <details>
         <summary>Kapan dr. Tege praktik di mana?<span class="plus" aria-hidden="true">+</span></summary>
@@ -1697,7 +1918,7 @@ html.shell .foot-in{gap:6px 14px}
       </details>
       <details>
         <summary>Berapa biayanya? Apakah menerima BPJS?<span class="plus" aria-hidden="true">+</span></summary>
-        <div class="ans"><p>Biaya dan ketentuan BPJS tidak tercantum di halaman ini karena bisa berbeda per tempat praktik dan jenis layanan. Tanyakan langsung lewat WhatsApp <strong>0812-4930-1012</strong> sebelum datang, sebutkan tempat dan keperluan Anda, agar informasinya tepat.</p></div>
+        <div class="ans"><p>Biaya dan ketentuan BPJS tidak tercantum di halaman ini karena bisa berbeda per tempat praktik dan jenis layanan — halaman ini tidak berani mengarangnya. Tanyakan langsung lewat WhatsApp <strong>0812-4930-1012</strong> sebelum datang; sebutkan tempat tujuan, keperluan Anda, dan jenis kepesertaan BPJS Anda (PBI/mandiri, kelas, faskes tingkat pertama) agar informasinya tepat. Bila Anda peserta BPJS, tetap bawa kartu BPJS/KIS atau KTP saat periksa, plus buku KIA untuk USG kehamilan/periksa anak dan hasil lab/USG sebelumnya bila ada.</p></div>
       </details>
       <details>
         <summary>Jadwal USG kapan saja, dan perlu persiapan apa?<span class="plus" aria-hidden="true">+</span></summary>
@@ -1775,6 +1996,7 @@ html.shell .foot-in{gap:6px 14px}
           <a class="btn btn-wa" href="https://wa.me/6281249301012?text=Halo%20dr.%20Tege%2C%20saya%20ingin%20bertanya%20tentang%20jadwal%20praktik." target="_blank" rel="noopener">WhatsApp dr. Tege</a>
           <button class="copy-btn" id="copyBtn" type="button">Salin nomor: 0812-4930-1012</button>
           <a class="btn btn-cream" href="https://doktertege.my.id/kontak.vcf" download="kontak-dokter-tege.vcf">Simpan kontak (vCard)</a>
+          <a class="btn-emergency" href="tel:119" aria-label="Hubungi layanan darurat 119">☎ Darurat 119</a>
         </div>
         <div class="quick-actions">
           <button class="copy-btn share-btn" type="button">Bagikan halaman ini</button>
@@ -1857,6 +2079,22 @@ html.shell .foot-in{gap:6px 14px}
     <button class="btn btn-burgundy" id="installGo" type="button">Pasang sekarang</button>
     <button class="btn btn-ghost" id="installLater" type="button">Nanti saja</button>
   </div>
+</div>
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+  <div class="search-card">
+    <div class="search-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <label class="hp-field" for="searchInput" id="searchTitle">Pencarian cepat menu dan artikel</label>
+      <input id="searchInput" type="search" autocomplete="off" enterkeyhint="search" placeholder="Cari: USG, demam, BPJS, jadwal, kuis…">
+      <button class="search-close" id="searchClose" type="button" aria-label="Tutup pencarian">✕</button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox" aria-label="Hasil pencarian"></div>
+    <div class="search-hint">Ketik kata kunci, lalu ketuk hasilnya untuk langsung melompat ke menu atau artikelnya. Tekan Esc untuk menutup.</div>
+  </div>
+</div>
+<div class="net-banner" id="netBanner" role="status" aria-live="polite">
+  <div><b id="netTitle">Koneksi terputus</b><span id="netText">— WhatsApp/Maps butuh internet; halaman & unduhan lokal tetap jalan.</span></div>
+  <button class="net-close" id="netClose" type="button" aria-label="Tutup peringatan koneksi">✕</button>
 </div>
 <div class="panel-backdrop" id="panelBackdrop"></div>
 <button class="panel-close" id="panelClose" type="button" aria-label="Tutup panel, kembali ke layar utama">✕</button>
@@ -2017,6 +2255,27 @@ html.shell .foot-in{gap:6px 14px}
     "Cetak poster":"Print poster","Unduh poster PNG":"Download poster PNG",
     "Hitung sendiri dalam hitungan detik: BMI, kalori, risiko diabetes, jadwal imunisasi anak, dan cek gejala sederhana. Hasilnya untuk edukasi — bukan diagnosis.":"Calculate it yourself in seconds: BMI, calories, diabetes risk, child immunisation schedule, and a simple symptom check. Results are for education — not a diagnosis.",
 
+    "Praktik umum: Senin 07.00 — Rabu 07.00":"General practice: Monday 07:00 — Wednesday 07:00",
+    "Praktik umum: Kamis 07.00 — Sabtu 07.00":"General practice: Thursday 07:00 — Saturday 07:00",
+    "USG: Senin 09.30–13.00 · Selasa 09.30–18.00":"Ultrasound: Mon 09:30–13:00 · Tue 09:30–18:00",
+    "USG: Kamis & Jumat 07.00–21.00":"Ultrasound: Thu & Fri 07:00–21:00",
+    "USG: Sabtu 16.00 — selesai":"Ultrasound: Saturday 16:00 — finish",
+    "Jadwal khusus pemeriksaan USG (WIB)":"Dedicated ultrasound hours (WIB)",
+    "Cari menu, artikel, USG, BPJS…":"Search menus, articles, ultrasound, BPJS…",
+    "Mode baca":"Reading mode",
+    "Ukuran huruf & artikel favorit tersimpan di perangkat ini.":"Font size & favourite articles are saved on this device.",
+    "Artikel favorit Anda":"Your favourite articles",
+    "Belum ada favorit. Ketuk tombol ☆ Simpan pada artikel yang ingin Anda baca lagi nanti.":"No favourites yet. Tap ☆ Save on an article you want to read again later.",
+    "Simpan":"Save","Kalender mingguan (.ics)":"Weekly calendar (.ics)","Unduh QR PNG":"Download QR PNG",
+    "Pindai untuk membuka lokasi di Google Maps, atau unduh gambarnya untuk dibagikan ke keluarga.":"Scan to open the location in Google Maps, or download the image to share with family.",
+    "BPJS & biaya — apa adanya":"BPJS & fees — honestly",
+    "Persiapan kunjungan — bawa ini":"Visit preparation — bring these",
+    "Simpan jadwal mingguan ke kalender HP":"Save the weekly schedule to your phone calendar",
+    "Semua jadwal (.ics)":"All schedules (.ics)",
+    "Ketik kata kunci, lalu ketuk hasilnya untuk langsung melompat ke menu atau artikelnya. Tekan Esc untuk menutup.":"Type a keyword, then tap a result to jump straight to that menu or article. Press Esc to close.",
+    "Poster ringkas dari topik yang paling sering ditanyakan pasien dan pengikut. Tiap poster bisa diunduh sebagai gambar PNG untuk dibagikan atau dicetak.":"Concise posters on the topics patients and followers ask about most. Each poster can be downloaded as a PNG image to share or print.",
+    "Penjelasan poster ↓":"Poster explanation ↓",
+    "Nyeri dada hebat, sesak berat, penurunan kesadaran, perdarahan hebat, atau kejang — jangan menunggu balasan pesan. Segera ke IGD terdekat atau hubungi layanan darurat.":"Severe chest pain, severe breathlessness, loss of consciousness, heavy bleeding, or seizures — do not wait for a reply. Go to the nearest emergency department or call the emergency service.",
     "Seluruh konten di halaman ini bersifat edukasi kesehatan umum dan tidak menggantikan pemeriksaan, diagnosis, maupun terapi oleh dokter yang merawat Anda. Dalam keadaan darurat, segera ke IGD terdekat atau hubungi 119.":"All content on this page is general health education and does not replace examination, diagnosis, or treatment by your own doctor. In an emergency, go to the nearest emergency department or call 119."
   };
   var JW = {
@@ -2058,13 +2317,83 @@ html.shell .foot-in{gap:6px 14px}
     "Kebutuhan kalori":"Kabutuhan kalori",
     "Kirim janji temu via WhatsApp":"Kirim janji temu liwat WhatsApp",
     "Nama Anda":"Asma panjenengan","Tanggal yang diinginkan":"Tanggal sing dikarepake",
-    "Keluhan singkat":"Keluhan ringkes"
+    "Keluhan singkat":"Keluhan ringkes",
+    "Praktik":"Praktik","Artikel":"Artikel","Kalkulator":"Kalkulator","Kuis":"Kuis","Jadwal":"Jadwal","Janji":"Janji","Kontak":"Kontak","Poster":"Poster",
+    "Dokter umum · Arjowinangun, Kedungkandang, Kota Malang":"Dokter umum · Arjowinangun, Kedungkandang, Kutha Malang",
+    "tahun":"taun","lokasi praktik & layanan USG":"lokasi praktik & layanan USG",
+    "Galeri 6 poster edukasi":"Galeri 6 poster edukasi",
+    "BMI, kalori, imunisasi & cek gejala":"BMI, kalori, imunisasi & cek gejala",
+    "Health Myths & aplikasi diabetes":"Health Myths & aplikasi diabetes",
+    "Praktik umum: Senin 07.00 — Rabu 07.00":"Praktik umum: Senin 07.00 — Rebo 07.00",
+    "Praktik umum: Kamis 07.00 — Sabtu 07.00":"Praktik umum: Kemis 07.00 — Setu 07.00",
+    "USG: Senin 09.30–13.00 · Selasa 09.30–18.00":"USG: Senin 09.30–13.00 · Selasa 09.30–18.00",
+    "USG: Kamis & Jumat 07.00–21.00":"USG: Kemis & Jumat 07.00–21.00",
+    "USG: Sabtu 16.00 — selesai":"USG: Setu 16.00 — rampung",
+    "dr. Tegar bertugas dalam rentang ini":"dr. Tegar tugas nang rentang iki",
+    "Jadwal khusus pemeriksaan USG (WIB)":"Jadwal khusus pemeriksaan USG (WIB)",
+    "Tempat praktik buka setiap hari 07.00–21.00":"Panggonan praktik bukak saben dina 07.00–21.00",
+    "Cari menu, artikel, USG, BPJS…":"Golek menu, artikel, USG, BPJS…",
+    "Dokter di ruang praktik, pembelajar di luar jam praktik.":"Dokter nang ruang praktik, sinau nang njaba jam praktik.",
+    "Jelas, tanpa menakut-nakuti":"Cetha, tanpa medeni",
+    "Diagnosis dan terapi dijelaskan sampai pasien benar-benar paham, bukan sekadar diberi resep.":"Diagnosis lan terapi diterangake nganti pasien tenan paham, ora mung diwenehi resep.",
+    "Berbasis bukti":"Adhedhasar bukti",
+    "Konten dan terapi berpijak pada pedoman dan riset terkini — bukan katanya-katanya.":"Konten lan terapi adhedhasar pedoman lan riset paling anyar — dudu jarene-jarene.",
+    "Manusiawi":"Manungsani",
+    "Pasien adalah manusia dengan cerita, bukan sekadar daftar gejala dan angka laboratorium.":"Pasien iku manungsa sing duwe crita, dudu mung daftar gejala lan angka laboratorium.",
+    "Tiga tempat praktik dengan jadwal tetap. Klik peta untuk navigasi, atau WhatsApp untuk janji temu.":"Telung panggonan praktik jadwale tetep. Tutuk peta kanggo navigasi, utawa WhatsApp kanggo gawe janji.",
+    "Sedang praktik di sini sekarang":"Sak iki lagi praktik nang kene",
+    "Sedang USG di sini sekarang":"Sak iki lagi USG nang kene",
+    "Senin – Rabu":"Senin – Rebo","Kamis – Sabtu · Pimpinan klinik":"Kemis – Setu · Pimpinan klinik","Sabtu sore · USG":"Setu sore · USG",
+    "Praktik dokter umum untuk warga Dampit dan sekitarnya.":"Praktik dokter umum kanggo warga Dampit lan sakupenge.",
+    "Tempat saya memimpin layanan dan praktik sebagai dokter umum. Konsultasi, pemeriksaan, dan rujukan terarah bila diperlukan.":"Panggonan kula mimpin layanan lan praktik dadi dokter umum. Konsultasi, pemeriksaan, lan rujukan sing cetha yen dibutuhake.",
+    "Pemeriksaan ultrasonografi (USG) untuk membantu menegakkan diagnosis dengan lebih pasti, hasilnya dijelaskan dengan bahasa sederhana.":"Pemeriksaan ultrasonografi (USG) kanggo mbantu mesthekake diagnosis, hasile diterangake nganggo basa sing gampang.",
+    "Buka di Google Maps ↗":"Bukak nang Google Maps ↗","Janji via WA":"Gawe janji liwat WA","Janji USG via WA":"Gawe janji USG liwat WA",
+    "Kalender mingguan (.ics)":"Kalender mingguan (.ics)","Unduh QR PNG":"Unduh QR PNG",
+    "Pindai untuk membuka lokasi di Google Maps, atau unduh gambarnya untuk dibagikan ke keluarga.":"Scan kanggo mbukak lokasi nang Google Maps, utawa unduh gambare kanggo dibagi menyang kulawarga.",
+    "Konsultasi dokter umum":"Konsultasi dokter umum","Pemeriksaan USG":"Pemeriksaan USG",
+    "Pengelolaan penyakit kronis":"Ngrawat penyakit kronis","Edukasi & skrining kesehatan":"Edukasi & skrining kesehatan",
+    "Rujukan terarah":"Rujukan sing cetha","Konten edukasi untuk komunitas":"Konten edukasi kanggo masyarakat",
+    "BPJS & biaya — apa adanya":"BPJS & biaya — apa anane",
+    "Persiapan kunjungan — bawa ini":"Siap-siap teka — gawa iki",
+    "Simpan jadwal mingguan ke kalender HP":"Simpen jadwal mingguan nang kalender HP",
+    "Semua jadwal (.ics)":"Kabeh jadwal (.ics)",
+    "Kata pasien":"Kata pasien",
+    "Kepercayaan dibangun dari pengalaman nyata. Lihat langsung ulasan pasien di Google Maps.":"Kapercayan dibangun saka pengalaman nyata. Delok langsung ulasan pasien nang Google Maps.",
+    "Lihat ulasan di Google Maps ↗":"Delok ulasan nang Google Maps ↗",
+    "Dari bangku kuliah sampai ruang praktik hari ini.":"Saka bangku kuliah nganti ruang praktik dina iki.",
+    "Isi singkat, lalu terkirim sebagai pesan WhatsApp siap kirim ke dr. Tege.":"Isi ringkes, banjur kekirim dadi pesen WhatsApp siap kirim menyang dr. Tege.",
+    "Tempat praktik":"Panggonan praktik","Keadaan darurat?":"Kahanan darurat?",
+    "Yang saya buat di luar ruang praktik — semuanya berangkat dari pertanyaan nyata pasien.":"Sing kula gawe nang njaba ruang praktik — kabeh saka pitakon nyata pasien.",
+    "Bacaan singkat untuk keputusan kesehatan yang lebih tenang. Klik “Baca artikel” untuk membuka isinya.":"Wacan ringkes kanggo keputusan kesehatan sing luwih tenang. Tutuk “Waca artikel” kanggo mbukak isine.",
+    "Gaya hidup":"Gaya urip","Kapan periksa":"Kapan kudu periksa","Baca artikel ↓":"Waca artikel ↓",
+    "Mode baca":"Mode waca","Artikel favorit Anda":"Artikel favorit panjenengan","Simpan":"Simpen",
+    "Ukuran huruf & artikel favorit tersimpan di perangkat ini.":"Ukuran huruf & artikel favorit kesimpen nang piranti iki.",
+    "Belum ada favorit. Ketuk tombol ☆ Simpan pada artikel yang ingin Anda baca lagi nanti.":"Durung ana favorit. Tutuk tombol ☆ Simpen nang artikel sing pengin diwaca maneh mengko.",
+    "Poster ringkas dari topik yang paling sering ditanyakan pasien dan pengikut. Tiap poster bisa diunduh sebagai gambar PNG untuk dibagikan atau dicetak.":"Poster ringkes saka topik sing paling kerep ditakokake pasien lan pengikut. Saben poster bisa diunduh dadi gambar PNG kanggo dibagi utawa dicetak.",
+    "Penjelasan poster ↓":"Panjelasan poster ↓","Unduh poster PNG":"Unduh poster PNG",
+    "Hitung sendiri dalam hitungan detik: BMI, kalori, risiko diabetes, jadwal imunisasi anak, dan cek gejala sederhana. Hasilnya untuk edukasi — bukan diagnosis.":"Itung dhewe mung sawetara detik: BMI, kalori, risiko diabetes, jadwal imunisasi bocah, lan cek gejala prasaja. Hasile kanggo edukasi — dudu diagnosis.",
+    "Skrining risiko diabetes":"Skrining risiko diabetes",
+    "Tinggi badan (cm)":"Dhuwur awak (cm)","Berat badan (kg)":"Bobot awak (kg)","Hitung BMI":"Itung BMI",
+    "Pria":"Lanang","Wanita":"Wadon","Usia (tahun)":"Umur (taun)","Aktivitas harian":"Aktivitas saben dina",
+    "Hitung kebutuhan kalori":"Itung kabutuhan kalori",
+    "Delapan pernyataan yang sering beredar. Menurut Anda, mitos atau fakta?":"Wolung pernyataan sing kerep sumebar. Miturut panjenengan, mitos utawa fakta?",
+    "Sebelum datang atau menghubungi, mungkin ini menjawab pertanyaan Anda.":"Sadurunge teka utawa ngubungi, mbokmenawa iki njawab pitakon panjenengan.",
+    "Nyeri dada hebat, sesak berat, penurunan kesadaran, perdarahan hebat, atau kejang — jangan menunggu balasan pesan. Segera ke IGD terdekat atau hubungi layanan darurat.":"Nyeri dhadha banget, sesek abot, semaput, getihen akeh, utawa kejang — aja ngenteni balesan pesen. Ndang menyang IGD paling cedhak utawa hubungi layanan darurat.",
+    "Satu tempat untuk semuanya — simpan halaman ini, atau bagikan ke keluarga yang membutuhkan.":"Sak panggonan kanggo kabeh — simpen kaca iki, utawa bagi menyang kulawarga sing butuh.",
+    "Untuk jadwal praktik dan janji temu, hubungi WhatsApp saya. Untuk edukasi kesehatan harian, ikuti saya di media sosial. Pindai QR di samping untuk membagikan halaman ini.":"Kanggo jadwal praktik lan gawe janji, hubungi WhatsApp kula. Kanggo edukasi kesehatan saben dina, tutna kula nang media sosial. Scan QR nang sandhinge kanggo mbagi kaca iki.",
+    "Ketik kata kunci, lalu ketuk hasilnya untuk langsung melompat ke menu atau artikelnya. Tekan Esc untuk menutup.":"Ketik tembung kunci, banjur tutuk hasile kanggo langsung mlumpat menyang menu utawa artikele. Pencet Esc kanggo nutup."
   };
   var EN_PH = {
     "Contoh: Budi Santoso":"Example: Budi Santoso",
     "Contoh: demam sejak kemarin, batuk, ingin kontrol gula darah…":"Example: fever since yesterday, cough, want a blood-sugar check…",
     "Contoh: 170":"Example: 170","Contoh: 65":"Example: 65","Contoh: 35":"Example: 35"
   };
+  var JW_PH = {
+    "Contoh: Budi Santoso":"Contone: Budi Santoso",
+    "Contoh: demam sejak kemarin, batuk, ingin kontrol gula darah…":"Contone: demam wiwit wingi, watuk, pengin kontrol gula darah…",
+    "Cari: USG, demam, BPJS, jadwal, kuis…":"Golek: USG, demam, BPJS, jadwal, kuis…"
+  };
+  var EN_PH2 = { "Cari: USG, demam, BPJS, jadwal, kuis…":"Search: ultrasound, fever, BPJS, schedule, quiz…" };
   var originals = null;
   function collectOriginals(){
     originals = [];
@@ -2072,14 +2401,15 @@ html.shell .foot-in{gap:6px 14px}
       acceptNode: function(node){
         var el = node.parentElement;
         if(!el) return NodeFilter.FILTER_REJECT;
-        if(el.closest("script,style,textarea,#marqueeTrack,#liveBadgeText,#statusTitle,#statusText,#quizBox,.result,#visitorCountNum")) return NodeFilter.FILTER_REJECT;
+        if(el.closest("script,style,textarea,#marqueeTrack,#liveBadgeText,#statusTitle,#statusText,#quizBox,.result,#visitorCountNum,#searchResults,#favList,#netBanner")) return NodeFilter.FILTER_REJECT;
         var key = node.nodeValue.trim(); return (EN[key] || JW[key]) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       }
     });
     var node;
     while((node = walker.nextNode())) originals.push({ node: node, text: node.nodeValue });
     document.querySelectorAll("[placeholder]").forEach(function(el){
-      if(EN_PH[el.getAttribute("placeholder")]) originals.push({ el: el, ph: el.getAttribute("placeholder") });
+      var ph0 = el.getAttribute("placeholder");
+      if(EN_PH[ph0] || JW_PH[ph0] || EN_PH2[ph0]) originals.push({ el: el, ph: ph0 });
     });
   }
   function applyLang(){
@@ -2091,7 +2421,7 @@ html.shell .foot-in{gap:6px 14px}
         if(dict && dict[trimmed]) item.node.nodeValue = item.text.replace(trimmed, dict[trimmed]);
         else item.node.nodeValue = item.text;
       } else if(item.el){
-        item.el.setAttribute("placeholder", lang === "en" ? EN_PH[item.ph] : item.ph);
+        item.el.setAttribute("placeholder", lang === "en" ? (EN_PH[item.ph] || EN_PH2[item.ph] || item.ph) : (lang === "jw" ? (JW_PH[item.ph] || item.ph) : item.ph));
       }
     });
     document.documentElement.setAttribute("lang", lang === "en" ? "en" : (lang === "jw" ? "jv" : "id"));
@@ -2099,11 +2429,17 @@ html.shell .foot-in{gap:6px 14px}
     if(btn){
       btn.textContent = lang === "id" ? "EN" : (lang === "en" ? "JW" : "ID");
       btn.setAttribute("aria-pressed", lang === "id" ? "false" : "true");
-      btn.setAttribute("aria-label", lang === "id" ? "Switch to English / Ganti ke bahasa Inggris" : (lang === "en" ? "Ganti menyang basa Jawa / Switch to Javanese" : "Ganti ke bahasa Indonesia / Switch to Indonesian"));
+      btn.setAttribute("aria-label", lang === "id" ? "Bahasa Indonesia. Ketuk untuk English, ketuk lagi untuk basa Jawa" : (lang === "en" ? "English. Tap for basa Jawa (Javanese), tap again for Indonesian" : "Basa Jawa. Tutuk kanggo basa Indonesia, tutuk maneh kanggo English"));
       btn.title = lang === "id" ? "English" : (lang === "en" ? "Basa Jawa" : "Bahasa Indonesia");
     }
     var note = document.getElementById("langNote");
-    if(note) note.classList.toggle("show", lang === "en");
+    if(note){
+      note.textContent = lang === "jw"
+        ? "Cathetan: artikel, poster, lan panjelasan kuis tetep nganggo basa Indonesia. Judhul lan menu utama wis diterjemahake menyang basa Jawa."
+        : "Note: the full articles, posters, and quiz explanations remain in Indonesian. Headings and main navigation are translated.";
+      note.setAttribute("lang", lang === "jw" ? "jv" : "en");
+      note.classList.toggle("show", lang !== "id");
+    }
     renderMarquee();
     updateStatus();
   }
@@ -2116,11 +2452,14 @@ html.shell .foot-in{gap:6px 14px}
     if(t) return t;
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
+  function syncThemeBtn(){ if(themeBtn) themeBtn.setAttribute("aria-pressed", currentTheme() === "dark" ? "true" : "false"); }
   themeBtn.addEventListener("click", function(){
     var next = currentTheme() === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     try{ localStorage.setItem("doktertege-theme", next); }catch(e){}
+    syncThemeBtn();
   });
+  syncThemeBtn();
 
   /* Mode lansia: huruf besar + kontras tinggi, tersimpan di perangkat */
   var a11yBtn = document.getElementById("a11yBtn");
@@ -2253,7 +2592,11 @@ html.shell .foot-in{gap:6px 14px}
 
   /* Form janji temu -> WhatsApp */
   var dateInput = document.getElementById("fDate");
-  try{ dateInput.min = new Date().toISOString().slice(0,10); }catch(e){}
+  function localISODate(d){
+    function p2(n){ return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p2(d.getMonth()+1) + "-" + p2(d.getDate());
+  }
+  try{ dateInput.min = localISODate(new Date()); }catch(e){}
   document.getElementById("bookForm").addEventListener("submit", function(ev){
     ev.preventDefault();
     /* Anti-spam ringan: honeypot terisi = bot, berhenti diam-diam */
@@ -2441,7 +2784,7 @@ html.shell .foot-in{gap:6px 14px}
 
   /* Kalkulator imunisasi anak (program Kemenkes/IDAI umum) */
   var immunDob = document.getElementById("immunDob");
-  try{ immunDob.max = new Date().toISOString().slice(0,10); }catch(e){}
+  try{ immunDob.max = localISODate(new Date()); }catch(e){}
   var IMMUN = [
     { m:0,  when:"Baru lahir", items:"Hepatitis B (HB-0, <24 jam), BCG, Polio tetes 1" },
     { m:2,  when:"2 bulan", items:"DPT-HB-Hib 1, Polio tetes 2, PCV 1, Rotavirus 1" },
@@ -2738,7 +3081,7 @@ html.shell .foot-in{gap:6px 14px}
     { q:"“Minum air putih yang cukup membantu ginjal bekerja.”", fakta:true, ex:"FAKTA. Kecukupan cairan membantu ginjal membuang sisa metabolisme dan menurunkan risiko batu ginjal. Kebutuhan tiap orang berbeda; urine kuning pucat adalah patokan sederhana." },
     { q:"“Jamu dan herbal pasti aman karena alami.”", fakta:false, ex:"MITOS. Alami tidak otomatis aman — beberapa herbal berinteraksi dengan obat resep atau membebani hati dan ginjal. Selalu sampaikan ke dokter apa saja yang Anda konsumsi." }
   ];
-  var qi = 0, qScore = 0, qAnswered = false;
+  var qi = 0, qScore = 0, qAnswered = false, qHistory = [], finalScore = 0, finalMsg = "";
   var qEl = document.getElementById("quizQ"), progEl = document.getElementById("quizProgress"),
       scoreEl = document.getElementById("quizScore"), exEl = document.getElementById("quizExplain"),
       nextBtn = document.getElementById("quizNext"),
@@ -2750,6 +3093,7 @@ html.shell .foot-in{gap:6px 14px}
     qEl.textContent = quiz[qi].q;
     exEl.className = "quiz-explain"; exEl.textContent = "";
     nextBtn.className = "btn btn-burgundy quiz-next";
+    var qr0 = document.getElementById("quizResult"); if(qr0) qr0.className = "quiz-result";
     [mitosBtn, faktaBtn].forEach(function(b){ b.disabled = false; b.className = ""; });
   }
   function answer(choseFakta){
@@ -2757,6 +3101,7 @@ html.shell .foot-in{gap:6px 14px}
     qAnswered = true;
     var correct = choseFakta === quiz[qi].fakta;
     if(correct) qScore++;
+    qHistory.push({ q: quiz[qi].q, correct: correct, ex: quiz[qi].ex });
     var chosenBtn = choseFakta ? faktaBtn : mitosBtn;
     var rightBtn = quiz[qi].fakta ? faktaBtn : mitosBtn;
     rightBtn.className = "correct";
@@ -2770,23 +3115,85 @@ html.shell .foot-in{gap:6px 14px}
   }
   mitosBtn.addEventListener("click", function(){ answer(false); });
   faktaBtn.addEventListener("click", function(){ answer(true); });
+  function quizShareText(){
+    return "Skor kuis mitos vs fakta saya: " + finalScore + " dari " + quiz.length +
+      " di doktertege.my.id — coba juga, jangan sampai termakan mitos kesehatan: https://doktertege.my.id/#kuis";
+  }
+  var quizShareBtn = document.getElementById("quizShareBtn");
+  if(quizShareBtn) quizShareBtn.addEventListener("click", function(){
+    var data = { title: "Kuis Mitos vs Fakta — Dokter Tege", text: quizShareText(), url: "https://doktertege.my.id/#kuis" };
+    if(navigator.share){ navigator.share(data).catch(function(){}); }
+    else window.open("https://wa.me/?text=" + encodeURIComponent(quizShareText()), "_blank", "noopener");
+  });
+  var quizCardBtn = document.getElementById("quizCardBtn");
+  if(quizCardBtn) quizCardBtn.addEventListener("click", function(){
+    var btn = quizCardBtn, old = btn.textContent;
+    btn.disabled = true; btn.textContent = "Menyiapkan kartu…";
+    Promise.all([loadPhoto(), loadQrImage(), (document.fonts ? document.fonts.ready : Promise.resolve())]).then(function(res){
+      var photo = res[0], qr = res[1], W = 1080, H = 1350;
+      var canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
+      var ctx = canvas.getContext("2d");
+      burgundyBg(ctx, W, H);
+      ctx.fillStyle = "#d9b36a"; ctx.font = "600 30px 'IBM Plex Mono', monospace";
+      ctx.fillText("K U I S   M I T O S   V S   F A K T A", W/2, 150);
+      ctx.fillStyle = "#fbeef0"; ctx.font = "64px Marcellus, serif";
+      ctx.fillText("Skor saya", W/2, 250);
+      ctx.font = "230px Marcellus, serif"; ctx.fillStyle = "#d9b36a";
+      ctx.fillText(finalScore + "/" + quiz.length, W/2, 500);
+      ctx.fillStyle = "#fbeef0"; ctx.font = "700 42px 'Plus Jakarta Sans', sans-serif";
+      wrapLines(ctx, finalMsg, W-280).slice(0,3).forEach(function(line, i){ ctx.fillText(line, W/2, 600 + i*56); });
+      var qs = 250, qx = (W-qs)/2, qy = 800;
+      ctx.fillStyle = "#fffdfb"; rr(ctx, qx-22, qy-22, qs+44, qs+44, 30); ctx.fill();
+      if(qr) ctx.drawImage(qr, qx, qy, qs, qs);
+      ctx.fillStyle = "#fbeef0"; ctx.font = "700 44px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("doktertege.my.id", W/2, qy+qs+100);
+      ctx.font = "400 34px 'Plus Jakarta Sans', sans-serif"; ctx.fillStyle = "rgba(251,238,240,.88)";
+      ctx.fillText("Scan untuk ikut kuisnya · dr. Tegar Widyantoro", W/2, qy+qs+156);
+      canvas.toBlob(function(blob){
+        if(blob) downloadBlob(blob, "kartu-hasil-kuis-dokter-tege.png");
+        btn.disabled = false; btn.textContent = old;
+      }, "image/png");
+    });
+  });
   nextBtn.addEventListener("click", function(){
+    if(qi === -1){ qi = 0; qScore = 0; qHistory = []; renderQuiz(); return; }
     if(qi < quiz.length-1){ qi++; renderQuiz(); return; }
-    var msg;
-    if(qScore === quiz.length) msg = "Sempurna! Anda sudah kebal mitos kesehatan.";
-    else if(qScore >= 6) msg = "Hebat! Pemahaman kesehatan Anda di atas rata-rata.";
-    else if(qScore >= 4) msg = "Bagus — tinggal sedikit lagi. Baca artikel edukasi di atas ya.";
-    else msg = "Tidak apa-apa, mitos memang bandel. Yuk baca artikel dan poster edukasi di halaman ini.";
+    finalScore = qScore;
+    if(qScore === quiz.length) finalMsg = "Sempurna! Anda sudah kebal mitos kesehatan.";
+    else if(qScore >= 6) finalMsg = "Hebat! Pemahaman kesehatan Anda di atas rata-rata.";
+    else if(qScore >= 4) finalMsg = "Bagus — tinggal sedikit lagi. Baca artikel edukasi di menu Artikel ya.";
+    else finalMsg = "Tidak apa-apa, mitos memang bandel. Yuk baca artikel dan poster edukasi di halaman ini.";
     progEl.textContent = "Kuis selesai";
-    qEl.textContent = "Skor akhir Anda: " + qScore + " dari " + quiz.length;
-    exEl.textContent = msg + " Bagikan halaman ini ke keluarga agar sama-sama tidak termakan mitos.";
+    scoreEl.textContent = "Skor: " + finalScore;
+    qEl.textContent = "Skor akhir Anda: " + finalScore + " dari " + quiz.length;
+    exEl.textContent = finalMsg + " Penjelasan tiap soal ada di bawah — bagikan hasil atau kartu skornya ke keluarga agar sama-sama tidak termakan mitos.";
     exEl.className = "quiz-explain show";
     mitosBtn.disabled = true; faktaBtn.disabled = true;
     mitosBtn.className = ""; faktaBtn.className = "";
+    var big = document.getElementById("quizScoreBig");
+    var rmsg = document.getElementById("quizResultMsg");
+    var review = document.getElementById("quizReview");
+    var resultBox = document.getElementById("quizResult");
+    if(big) big.textContent = finalScore + " dari " + quiz.length + " benar";
+    if(rmsg) rmsg.textContent = finalMsg;
+    if(review){
+      review.innerHTML = "";
+      qHistory.forEach(function(item, idx){
+        var div = document.createElement("div");
+        div.className = "quiz-review-item" + (item.correct ? "" : " is-wrong");
+        var verdict = document.createElement("span");
+        verdict.className = "verdict";
+        verdict.textContent = (idx+1) + " · " + (item.correct ? "Benar" : "Kurang tepat");
+        var b = document.createElement("b"); b.textContent = item.q;
+        var par = document.createElement("p"); par.textContent = item.ex;
+        div.appendChild(verdict); div.appendChild(b); div.appendChild(par);
+        review.appendChild(div);
+      });
+    }
+    if(resultBox) resultBox.className = "quiz-result show";
     nextBtn.textContent = "Main lagi";
     nextBtn.className = "btn btn-burgundy quiz-next show";
     qi = -1; qScore = 0;
-    nextBtn.onclick = function(){ qi = 0; nextBtn.onclick = null; renderQuiz(); };
   });
   renderQuiz();
 })();
@@ -2860,6 +3267,7 @@ html.shell .foot-in{gap:6px 14px}
       if(target && document.contains(target)) target.focus({preventScroll:true});
     });
   }
+  window.DokterTegePanels = { open: openPanel, close: closePanel };
   document.querySelectorAll("[data-open]").forEach(function(btn){
     btn.addEventListener("click", function(){ openPanel(btn.getAttribute("data-open"), btn, btn.getAttribute("data-scroll")); });
   });
@@ -3090,5 +3498,590 @@ html.shell .foot-in{gap:6px 14px}
   });
 })();
 </script>
+<script>
+/* Ronde berikutnya: pencarian cepat, mode baca, bookmark, kalender mingguan,
+   QR lokasi, unduh poster, peringatan koneksi. Semua berjalan di perangkat. */
+(function(){
+  "use strict";
+  function langCode(){
+    var l = document.documentElement.getAttribute("lang") || "id";
+    return l === "en" ? "en" : (l === "jv" ? "jw" : "id");
+  }
+  function downloadBlob(blob, name){
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function feedback(btn, text){
+    if(!btn) return;
+    var old = btn.textContent;
+    btn.textContent = text;
+    setTimeout(function(){ btn.textContent = old; }, 2400);
+  }
+  function rr(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x+r, y);
+    ctx.arcTo(x+w, y, x+w, y+h, r); ctx.arcTo(x+w, y+h, x, y+h, r);
+    ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r);
+    ctx.closePath();
+  }
+  function wrapLines(ctx, text, maxW){
+    var words = String(text).split(/\s+/), lines = [], line = "";
+    words.forEach(function(w){
+      var test = line ? line + " " + w : w;
+      if(ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; }
+      else line = test;
+    });
+    if(line) lines.push(line);
+    return lines;
+  }
+  function burgundyBg(ctx, W, H){
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, "#7a0c24"); g.addColorStop(1, "#3d0410");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#d9b36a"; ctx.lineWidth = 4; ctx.strokeRect(34, 34, W-68, H-68);
+    ctx.lineWidth = 1.5; ctx.strokeRect(50, 50, W-100, H-100);
+    ctx.textAlign = "center";
+  }
+  function scrollInPanel(panelId, targetId){
+    var panel = document.getElementById(panelId), target = document.getElementById(targetId);
+    if(!panel || !target) return;
+    panel.scrollTop = Math.max(0, panel.scrollTop + target.getBoundingClientRect().top - panel.getBoundingClientRect().top - 72);
+  }
+
+  /* ===== 1. Pencarian cepat menu & artikel ===== */
+  var INDEX = [
+    {t:"Jadwal & lokasi praktik", d:"Global Dampit · Andamari Purwodadi · USG Avivin Gondanglegi", i:"⌖", panel:"layanan", k:"jadwal praktik buka jam tempat lokasi alamat peta maps rute dampit purwodadi gondanglegi schedule"},
+    {t:"Buat janji temu", d:"Form singkat, terkirim via WhatsApp", i:"✎", panel:"janji", k:"janji temu daftar booking reservasi whatsapp periksa konsultasi appointment"},
+    {t:"USG — jadwal & persiapan", d:"Global Sen–Sel · Andamari Kam–Jum · Avivin Sabtu 16.00", i:"◎", panel:"layanan", scroll:"persiapanCard", k:"usg ultrasonografi hamil kehamilan kandungan bayi hpht kia ultrasound"},
+    {t:"BPJS & biaya", d:"Ketentuan jujur + yang perlu ditanyakan sebelum datang", i:"▤", panel:"layanan", scroll:"bpjsCard", k:"bpjs kis asuransi biaya bayar harga tarif faskes kartu"},
+    {t:"Persiapan kunjungan", d:"KTP, kartu BPJS, buku KIA, hasil lab/USG sebelumnya", i:"✓", panel:"layanan", scroll:"persiapanCard", k:"persiapan bawa ktp kartu bpjs buku kia hasil lab usg obat hpht checklist"},
+    {t:"Kalender jadwal mingguan (.ics)", d:"Simpan jadwal berulang ke kalender HP", i:"▦", panel:"layanan", scroll:"kalenderCard", k:"kalender ics pengingat jadwal mingguan unduh calendar reminder"},
+    {t:"QR Google Maps per lokasi", d:"Pindai atau unduh QR Global, Andamari, Avivin", i:"▦", panel:"layanan", scroll:"place-global", k:"qr scan pindai google maps lokasi rute unduh"},
+    {t:"Darurat 119", d:"IGD terdekat / layanan darurat — jangan menunggu pesan", i:"☎", panel:"faq", scroll:"emergencyFaq", k:"darurat emergency 119 igd gawat sesak nyeri dada kejang"},
+    {t:"Artikel: Puasa 16:8 yang aman", d:"Atur waktu makan, bukan sekadar menahan lapar", i:"☰", panel:"artikel", article:"artikel-puasa", k:"puasa 16:8 intermittent fasting diet makan lapar artikel"},
+    {t:"Artikel: Demam, kapan harus periksa?", d:"Kapan cukup di rumah, kapan harus periksa", i:"☰", panel:"artikel", article:"artikel-demam", k:"demam panas anak suhu parasetamol periksa artikel fever"},
+    {t:"Artikel: Cek gula darah & diabetes", d:"Mencegah diabetes sejak dini", i:"☰", panel:"artikel", article:"artikel-diabetes", k:"diabetes gula darah pradiabetes hba1c skrining artikel"},
+    {t:"Artikel edukasi", d:"Puasa 16:8, demam, diabetes + favorit & mode baca", i:"☰", panel:"artikel", k:"artikel baca edukasi favorit bookmark mode baca huruf"},
+    {t:"Poster edukasi", d:"6 poster, bisa diunduh sebagai gambar PNG", i:"▣", panel:"poster", k:"poster gambar unduh edukasi puasa tensi antibiotik tidur gula"},
+    {t:"Kalkulator BMI / IMT", d:"Indeks massa tubuh dari tinggi & berat", i:"∑", panel:"alat", calc:"bmi", k:"bmi imt berat badan tinggi badan obesitas kurus kalkulator"},
+    {t:"Kalkulator kebutuhan kalori", d:"Perkiraan kalori harian (Mifflin-St Jeor)", i:"∑", panel:"alat", calc:"kalori", k:"kalori kebutuhan makan diet tdee bmr kalkulator"},
+    {t:"Skrining risiko diabetes", d:"Skor FINDRISC ringkas", i:"∑", panel:"alat", calc:"diabetes", k:"diabetes risiko findrisc gula skrining kalkulator"},
+    {t:"Jadwal imunisasi anak", d:"Dari tanggal lahir anak + buku KIA", i:"∑", panel:"alat", calc:"imunisasi", k:"imunisasi vaksin anak bayi kia jadwal bcg polio campak"},
+    {t:"Cek gejala sederhana", d:"Demam, batuk, diare, nyeri perut, sakit kepala, sesak", i:"∑", panel:"alat", calc:"gejala", k:"gejala cek sakit demam batuk diare perut kepala sesak triase"},
+    {t:"Kuis mitos vs fakta", d:"8 soal, skor akhir + kartu hasil", i:"?", panel:"kuis", k:"kuis mitos fakta soal skor kerokan antibiotik quiz"},
+    {t:"Tentang dr. Tege", d:"Profil, nilai, perjalanan & prinsip", i:"dr", panel:"tentang", k:"tentang profil dokter tegar widyantoro perjalanan prinsip about"},
+    {t:"Ebook Health Myths & DiabetKu", d:"Karya & edukasi di luar ruang praktik", i:"▤", panel:"karya", k:"ebook buku health myths diabetku aplikasi diabetes gumroad"},
+    {t:"Ulasan pasien", d:"Kata pasien di Google Maps", i:"★", panel:"pasien", k:"ulasan review kata pasien bintang google maps testimoni"},
+    {t:"FAQ — sering ditanyakan", d:"Jadwal, janji, BPJS, USG, darurat 119", i:"?", panel:"faq", k:"faq tanya jawab pertanyaan bpjs biaya usg darurat"},
+    {t:"Kontak & QR halaman ini", d:"WhatsApp 0812-4930-1012, simpan kontak, poster QR", i:"✆", panel:"kontak", k:"kontak whatsapp nomor telepon qr simpan vcard hubungi"},
+    {t:"Semua tautan", d:"TikTok, Instagram, Threads, Gumroad & bagikan halaman", i:"↗", panel:"tautan", k:"tautan link tiktok instagram threads gumroad sosmed bagikan share"}
+  ];
+  var overlay = document.getElementById("searchOverlay"),
+      input = document.getElementById("searchInput"),
+      resultsEl = document.getElementById("searchResults"),
+      trigger = document.getElementById("searchTrigger"),
+      closeSearchBtn = document.getElementById("searchClose");
+  var activeIdx = -1, currentResults = [], lastTrigger = null;
+  function normalize(txt){
+    return String(txt).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+  function searchEntries(q){
+    var query = normalize(q).trim();
+    if(!query) return INDEX.slice(0, 9);
+    var words = query.split(/\s+/);
+    return INDEX.map(function(e){
+      var title = normalize(e.t), hay = normalize(e.t + " " + e.d + " " + e.k);
+      var ok = words.every(function(w){ return hay.indexOf(w) !== -1; });
+      if(!ok) return null;
+      var score = 0;
+      words.forEach(function(w){
+        if(title.indexOf(w) === 0) score += 5;
+        else if(title.indexOf(w) !== -1) score += 3;
+        else score += 1;
+      });
+      return { e: e, score: score };
+    }).filter(Boolean).sort(function(a, b){ return b.score - a.score; })
+      .map(function(x){ return x.e; }).slice(0, 12);
+  }
+  function renderResults(){
+    currentResults = searchEntries(input.value);
+    activeIdx = currentResults.length ? 0 : -1;
+    resultsEl.innerHTML = "";
+    if(!currentResults.length){
+      var empty = document.createElement("div");
+      empty.className = "search-empty";
+      var lc = langCode();
+      empty.innerHTML = lc === "en"
+        ? "<b>No results</b>Try another keyword, e.g. ultrasound, fever, BPJS, or schedule."
+        : lc === "jw"
+        ? "<b>Ora ketemu</b>Coba tembung liyane, contone USG, demam, BPJS, utawa jadwal."
+        : "<b>Tidak ketemu</b>Coba kata lain, misalnya USG, demam, BPJS, atau jadwal.";
+      resultsEl.appendChild(empty);
+      return;
+    }
+    currentResults.forEach(function(e, idx){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "search-item" + (idx === activeIdx ? " active" : "");
+      btn.setAttribute("role", "option");
+      btn.setAttribute("aria-selected", idx === activeIdx ? "true" : "false");
+      var ic = document.createElement("span"); ic.className = "sic"; ic.setAttribute("aria-hidden", "true"); ic.textContent = e.i;
+      var mid = document.createElement("span");
+      var b = document.createElement("b"); b.textContent = e.t;
+      var d = document.createElement("span"); d.textContent = e.d;
+      mid.appendChild(b); mid.appendChild(d);
+      var arrow = document.createElement("span"); arrow.className = "arrow"; arrow.setAttribute("aria-hidden", "true"); arrow.textContent = "→";
+      btn.appendChild(ic); btn.appendChild(mid); btn.appendChild(arrow);
+      btn.addEventListener("click", function(){ goTo(e); });
+      btn.addEventListener("mouseenter", function(){ setActive(idx); });
+      resultsEl.appendChild(btn);
+    });
+  }
+  function setActive(idx){
+    activeIdx = idx;
+    Array.prototype.forEach.call(resultsEl.children, function(el, i){
+      if(el.classList && el.classList.contains("search-item")){
+        el.classList.toggle("active", i === idx);
+        el.setAttribute("aria-selected", i === idx ? "true" : "false");
+      }
+    });
+  }
+  function goTo(e){
+    closeSearch(true);
+    if(window.DokterTegePanels) window.DokterTegePanels.open(e.panel, trigger, e.scroll || null);
+    setTimeout(function(){
+      if(e.article){
+        var art = document.getElementById(e.article);
+        if(art){
+          var det = art.querySelector("details"); if(det) det.open = true;
+          scrollInPanel(e.panel, e.article);
+          var sum = art.querySelector("summary");
+          if(sum) sum.focus({ preventScroll: true });
+        }
+      } else if(e.calc){
+        var chip = document.querySelector('[data-calc="' + e.calc + '"]');
+        if(chip) chip.click();
+        scrollInPanel(e.panel, "calc-" + e.calc);
+      } else if(e.scroll){
+        scrollInPanel(e.panel, e.scroll);
+      }
+    }, 220);
+  }
+  function openSearch(){
+    lastTrigger = document.activeElement;
+    overlay.classList.add("show");
+    input.value = "";
+    renderResults();
+    setTimeout(function(){ input.focus({ preventScroll: true }); }, 30);
+  }
+  function closeSearch(skipFocus){
+    overlay.classList.remove("show");
+    if(!skipFocus && lastTrigger && document.contains(lastTrigger)) lastTrigger.focus({ preventScroll: true });
+  }
+  if(trigger) trigger.addEventListener("click", openSearch);
+  if(closeSearchBtn) closeSearchBtn.addEventListener("click", function(){ closeSearch(false); });
+  if(overlay) overlay.addEventListener("click", function(ev){ if(ev.target === overlay) closeSearch(false); });
+  if(input){
+    input.addEventListener("input", renderResults);
+    input.addEventListener("keydown", function(ev){
+      if(ev.key === "ArrowDown"){ ev.preventDefault(); if(currentResults.length) setActive(Math.min(activeIdx + 1, currentResults.length - 1)); }
+      else if(ev.key === "ArrowUp"){ ev.preventDefault(); if(currentResults.length) setActive(Math.max(activeIdx - 1, 0)); }
+      else if(ev.key === "Enter"){ ev.preventDefault(); if(currentResults[activeIdx]) goTo(currentResults[activeIdx]); }
+      else if(ev.key === "Escape"){ ev.preventDefault(); closeSearch(false); }
+    });
+  }
+  document.addEventListener("keydown", function(ev){
+    var tag = (document.activeElement && document.activeElement.tagName) || "";
+    var typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+    if((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "k"){
+      ev.preventDefault();
+      if(overlay.classList.contains("show")) closeSearch(false); else openSearch();
+    } else if(ev.key === "/" && !typing && !overlay.classList.contains("show")){
+      ev.preventDefault(); openSearch();
+    } else if(ev.key === "Escape" && overlay.classList.contains("show")){
+      closeSearch(false);
+    }
+  });
+
+  /* ===== 2+3. Mode baca artikel & bookmark favorit (tersimpan di perangkat) ===== */
+  var SCALES = [0.9, 1, 1.12, 1.25, 1.4];
+  var scaleIdx = 1;
+  try{
+    var savedScale = parseFloat(localStorage.getItem("doktertege-article-scale"));
+    var found = SCALES.indexOf(savedScale);
+    if(found !== -1) scaleIdx = found;
+  }catch(e){}
+  var scaleLabel = document.getElementById("readScaleLabel");
+  function applyScale(save){
+    var v = SCALES[scaleIdx];
+    document.documentElement.style.setProperty("--article-scale", String(v));
+    if(scaleLabel) scaleLabel.textContent = Math.round(v * 100) + "%";
+    var minus = document.getElementById("readMinus"), plus = document.getElementById("readPlus"),
+        reset = document.getElementById("readReset");
+    if(minus) minus.disabled = scaleIdx === 0;
+    if(plus) plus.disabled = scaleIdx === SCALES.length - 1;
+    if(reset) reset.setAttribute("aria-pressed", scaleIdx === 1 ? "true" : "false");
+    if(save){ try{ localStorage.setItem("doktertege-article-scale", String(v)); }catch(e){} }
+  }
+  var readMinus = document.getElementById("readMinus"),
+      readPlus = document.getElementById("readPlus"),
+      readReset = document.getElementById("readReset");
+  if(readMinus) readMinus.addEventListener("click", function(){ if(scaleIdx > 0){ scaleIdx--; applyScale(true); } });
+  if(readPlus) readPlus.addEventListener("click", function(){ if(scaleIdx < SCALES.length - 1){ scaleIdx++; applyScale(true); } });
+  if(readReset) readReset.addEventListener("click", function(){ scaleIdx = 1; applyScale(true); });
+  applyScale(false);
+
+  var favs = [];
+  try{
+    var rawFavs = JSON.parse(localStorage.getItem("doktertege-fav-artikel") || "[]");
+    if(Array.isArray(rawFavs)) favs = rawFavs.filter(function(id){ return document.getElementById(id); });
+  }catch(e){ favs = []; }
+  function saveFavs(){ try{ localStorage.setItem("doktertege-fav-artikel", JSON.stringify(favs)); }catch(e){} }
+  function bookmarkLabels(){
+    var lc = langCode();
+    return lc === "en" ? { save: "Save", saved: "Saved" }
+      : lc === "jw" ? { save: "Simpen", saved: "Kesimpen" }
+      : { save: "Simpan", saved: "Tersimpan" };
+  }
+  function renderFavs(){
+    var list = document.getElementById("favList"),
+        empty = document.getElementById("favEmpty");
+    if(!list) return;
+    list.innerHTML = "";
+    if(empty) empty.style.display = favs.length ? "none" : "";
+    favs.forEach(function(id){
+      var art = document.getElementById(id);
+      if(!art) return;
+      var titleEl = art.querySelector("h3");
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "fav-item";
+      var star = document.createElement("span"); star.className = "star"; star.setAttribute("aria-hidden", "true"); star.textContent = "★";
+      var label = document.createElement("span"); label.textContent = titleEl ? titleEl.textContent.trim() : id;
+      var arrow = document.createElement("span"); arrow.className = "arrow"; arrow.setAttribute("aria-hidden", "true"); arrow.textContent = "→";
+      btn.appendChild(star); btn.appendChild(label); btn.appendChild(arrow);
+      btn.addEventListener("click", function(){
+        var det = art.querySelector("details"); if(det) det.open = true;
+        scrollInPanel("artikel", id);
+        var sum = art.querySelector("summary");
+        if(sum) setTimeout(function(){ sum.focus({ preventScroll: true }); }, 350);
+      });
+      list.appendChild(btn);
+    });
+    var labels = bookmarkLabels();
+    document.querySelectorAll("[data-bookmark]").forEach(function(btn){
+      var on = favs.indexOf(btn.getAttribute("data-bookmark")) !== -1;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      var star = btn.querySelector(".star"), lab = btn.querySelector(".bookmark-label");
+      if(star) star.textContent = on ? "★" : "☆";
+      if(lab) lab.textContent = on ? labels.saved : labels.save;
+    });
+  }
+  document.querySelectorAll("[data-bookmark]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-bookmark");
+      var idx = favs.indexOf(id);
+      if(idx === -1) favs.unshift(id); else favs.splice(idx, 1);
+      saveFavs(); renderFavs();
+    });
+  });
+  renderFavs();
+
+  /* ===== 4. Kalender jadwal praktik berulang (.ics) ===== */
+  var ICS_PLACES = {
+    global: { file: "jadwal-global-dampit-dokter-tege.ics", events: [
+      { byday: "MO", startDay: 1, start: [0,0], endDay: 3, end: [0,0],
+        summary: "Praktik umum dr. Tegar Widyantoro — KPRI Global Sarana Medika, Dampit",
+        loc: "KPRI Global Sarana Medika, Jl. Gunung Jati No. 8, Dampit, Kab. Malang",
+        desc: "Bertugas Senin 07.00 sampai Rabu 07.00 WIB. USG Senin 09.30-13.00 dan Selasa 09.30-18.00 WIB. WhatsApp 0812-4930-1012. Jadwal dapat berubah pada hari libur; konfirmasi via WhatsApp." },
+      { byday: "MO", startDay: 1, start: [2,30], endDay: 1, end: [6,0],
+        summary: "USG dr. Tegar Widyantoro — KPRI Global Sarana Medika, Dampit",
+        loc: "KPRI Global Sarana Medika, Jl. Gunung Jati No. 8, Dampit, Kab. Malang",
+        desc: "Layanan USG Senin 09.30-13.00 WIB. Buat janji dulu via WhatsApp 0812-4930-1012; bawa buku KIA dan hasil USG/lab sebelumnya bila ada." },
+      { byday: "TU", startDay: 2, start: [2,30], endDay: 2, end: [11,0],
+        summary: "USG dr. Tegar Widyantoro — KPRI Global Sarana Medika, Dampit",
+        loc: "KPRI Global Sarana Medika, Jl. Gunung Jati No. 8, Dampit, Kab. Malang",
+        desc: "Layanan USG Selasa 09.30-18.00 WIB. Buat janji dulu via WhatsApp 0812-4930-1012; bawa buku KIA dan hasil USG/lab sebelumnya bila ada." }
+    ]},
+    andamari: { file: "jadwal-andamari-purwodadi-dokter-tege.ics", events: [
+      { byday: "TH", startDay: 4, start: [0,0], endDay: 6, end: [0,0],
+        summary: "Praktik umum dr. Tegar Widyantoro — KPRI Andamari, Purwodadi",
+        loc: "KPRI Andamari, Jl. Raya Nongkojajar, Purwodadi, Kab. Pasuruan",
+        desc: "Bertugas Kamis 07.00 sampai Sabtu 07.00 WIB (pimpinan klinik). USG Kamis dan Jumat 07.00-21.00 WIB. WhatsApp 0812-4930-1012. Jadwal dapat berubah pada hari libur; konfirmasi via WhatsApp." },
+      { byday: "TH", startDay: 4, start: [0,0], endDay: 4, end: [14,0],
+        summary: "USG dr. Tegar Widyantoro — KPRI Andamari, Purwodadi",
+        loc: "KPRI Andamari, Jl. Raya Nongkojajar, Purwodadi, Kab. Pasuruan",
+        desc: "Layanan USG Kamis 07.00-21.00 WIB. Buat janji dulu via WhatsApp 0812-4930-1012; bawa buku KIA dan hasil USG/lab sebelumnya bila ada." },
+      { byday: "FR", startDay: 5, start: [0,0], endDay: 5, end: [14,0],
+        summary: "USG dr. Tegar Widyantoro — KPRI Andamari, Purwodadi",
+        loc: "KPRI Andamari, Jl. Raya Nongkojajar, Purwodadi, Kab. Pasuruan",
+        desc: "Layanan USG Jumat 07.00-21.00 WIB. Buat janji dulu via WhatsApp 0812-4930-1012; bawa buku KIA dan hasil USG/lab sebelumnya bila ada." }
+    ]},
+    avivin: { file: "jadwal-usg-avivin-gondanglegi-dokter-tege.ics", events: [
+      { byday: "SA", startDay: 6, start: [9,0], endDay: 6, end: [14,0],
+        summary: "USG dr. Tegar Widyantoro — Praktek Bidan Avivin, Gondanglegi",
+        loc: "Praktek Bidan Avivin, Jl. Letjend Panjaitan No. 104, Gondanglegi, Kab. Malang",
+        desc: "USG Sabtu mulai 16.00 WIB sampai selesai (tempat praktik buka setiap hari 07.00-21.00). Buat janji dulu via WhatsApp 0812-4930-1012; bawa buku KIA dan hasil USG sebelumnya bila ada." }
+    ]}
+  };
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function icsEscape(t){ return String(t).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
+  function wibToday(){
+    try{
+      var parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", weekday: "short", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+      var map = {}; parts.forEach(function(p){ map[p.type] = p.value; });
+      var days = { Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6 };
+      return { y: parseInt(map.year, 10), m: parseInt(map.month, 10), d: parseInt(map.day, 10), day: days[map.weekday] };
+    }catch(e){
+      var now = new Date();
+      return { y: now.getFullYear(), m: now.getMonth()+1, d: now.getDate(), day: now.getDay() };
+    }
+  }
+  function icsDateTime(base, addDays, hm){
+    var dt = new Date(Date.UTC(base.y, base.m-1, base.d + addDays, hm[0], hm[1], 0));
+    return dt.getUTCFullYear() + pad2(dt.getUTCMonth()+1) + pad2(dt.getUTCDate()) +
+      "T" + pad2(dt.getUTCHours()) + pad2(dt.getUTCMinutes()) + "00Z";
+  }
+  function buildIcs(keys){
+    var today = wibToday();
+    var now = new Date();
+    var stamp = now.getUTCFullYear() + pad2(now.getUTCMonth()+1) + pad2(now.getUTCDate()) + "T" +
+      pad2(now.getUTCHours()) + pad2(now.getUTCMinutes()) + pad2(now.getUTCSeconds()) + "Z";
+    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Dokter Tege//Jadwal Praktik//ID",
+      "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Jadwal Praktik dr. Tegar Widyantoro"];
+    keys.forEach(function(key){
+      ICS_PLACES[key].events.forEach(function(ev, idx){
+        var delta = (ev.startDay - today.day + 7) % 7;
+        var endDelta = delta + ((ev.endDay - ev.startDay + 7) % 7);
+        lines.push("BEGIN:VEVENT",
+          "UID:jadwal-" + key + "-" + idx + "@doktertege.my.id",
+          "DTSTAMP:" + stamp,
+          "DTSTART:" + icsDateTime(today, delta, ev.start),
+          "DTEND:" + icsDateTime(today, endDelta, ev.end),
+          "RRULE:FREQ=WEEKLY;BYDAY=" + ev.byday,
+          "SUMMARY:" + icsEscape(ev.summary),
+          "LOCATION:" + icsEscape(ev.loc),
+          "DESCRIPTION:" + icsEscape(ev.desc),
+          "BEGIN:VALARM", "TRIGGER:-PT2H", "ACTION:DISPLAY",
+          "DESCRIPTION:" + icsEscape("Pengingat: " + ev.summary), "END:VALARM",
+          "END:VEVENT");
+      });
+    });
+    lines.push("END:VCALENDAR");
+    return lines.join("\r\n");
+  }
+  document.querySelectorAll("[data-ics]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-ics");
+      var keys = key === "semua" ? ["global", "andamari", "avivin"] : [key];
+      var file = key === "semua" ? "jadwal-praktik-dokter-tege.ics" : ICS_PLACES[key].file;
+      downloadBlob(new Blob([buildIcs(keys)], { type: "text/calendar;charset=utf-8" }), file);
+      feedback(btn, "✓ Kalender terunduh");
+    });
+  });
+
+  /* ===== 5. QR per lokasi: unduh PNG ===== */
+  var QR_INFO = {
+    global: { name: "KPRI Global Sarana Medika", addr: "Jl. Gunung Jati No. 8, Dampit, Kab. Malang", sched: "Praktik Sen 07.00 — Rab 07.00 · USG Sen–Sel" },
+    andamari: { name: "KPRI Andamari", addr: "Jl. Raya Nongkojajar, Purwodadi, Kab. Pasuruan", sched: "Praktik Kam 07.00 — Sab 07.00 · USG Kam–Jum" },
+    avivin: { name: "Praktek Bidan Avivin", addr: "Jl. Letjend Panjaitan No. 104, Gondanglegi, Kab. Malang", sched: "USG Sabtu 16.00 — selesai" }
+  };
+  function svgToImage(svg){
+    return new Promise(function(resolve){
+      try{
+        var clone = svg.cloneNode(true);
+        clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        clone.setAttribute("width", "800"); clone.setAttribute("height", "800");
+        var url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: "image/svg+xml;charset=utf-8" }));
+        var img = new Image();
+        img.onload = function(){ resolve(img); };
+        img.onerror = function(){ resolve(null); };
+        img.src = url;
+      }catch(e){ resolve(null); }
+    });
+  }
+  document.querySelectorAll("[data-qr-download]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-qr-download"), info = QR_INFO[key];
+      var box = document.querySelector('[data-qr-box="' + key + '"] svg');
+      if(!info || !box) return;
+      var old = btn.textContent;
+      btn.disabled = true; btn.textContent = "Menyiapkan QR…";
+      Promise.all([svgToImage(box), (document.fonts ? document.fonts.ready : Promise.resolve())]).then(function(res){
+        var qr = res[0], W = 1080, H = 1350;
+        var canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
+        var ctx = canvas.getContext("2d");
+        burgundyBg(ctx, W, H);
+        ctx.fillStyle = "#d9b36a"; ctx.font = "600 29px 'IBM Plex Mono', monospace";
+        ctx.fillText("D O K T E R   T E G E", W/2, 140);
+        ctx.fillStyle = "#fbeef0"; ctx.font = "62px Marcellus, serif";
+        var titleLines = wrapLines(ctx, info.name, W-240).slice(0, 2);
+        titleLines.forEach(function(line, i){ ctx.fillText(line, W/2, 228 + i*74); });
+        var y = 228 + titleLines.length*74 + 6;
+        ctx.font = "400 36px 'Plus Jakarta Sans', sans-serif"; ctx.fillStyle = "rgba(251,238,240,.9)";
+        wrapLines(ctx, info.addr, W-280).slice(0, 2).forEach(function(line, i){ ctx.fillText(line, W/2, y + i*48); });
+        var qs = 560, qx = (W-qs)/2, qy = 520;
+        ctx.fillStyle = "#fffdfb"; rr(ctx, qx-30, qy-30, qs+60, qs+60, 38); ctx.fill();
+        if(qr) ctx.drawImage(qr, qx, qy, qs, qs);
+        ctx.fillStyle = "#fbeef0"; ctx.font = "700 42px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("Pindai untuk Google Maps", W/2, qy+qs+102);
+        ctx.font = "400 35px 'Plus Jakarta Sans', sans-serif"; ctx.fillStyle = "rgba(251,238,240,.9)";
+        ctx.fillText(info.sched, W/2, qy+qs+158);
+        ctx.fillText("doktertege.my.id · WA 0812-4930-1012", W/2, qy+qs+212);
+        canvas.toBlob(function(blob){
+          if(blob) downloadBlob(blob, "qr-maps-" + key + "-dokter-tege.png");
+          btn.disabled = false; btn.textContent = old;
+        }, "image/png");
+      });
+    });
+  });
+
+  /* ===== 6. Poster edukasi: unduh sebagai gambar PNG ===== */
+  document.querySelectorAll(".poster-dl-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var poster = btn.closest(".poster");
+      if(!poster) return;
+      var kind = poster.querySelector(".kind"), title = poster.querySelector("h3"),
+          body = poster.querySelector(":scope > p"), more = poster.querySelector(".poster-more p");
+      var kindText = kind ? kind.textContent.trim() : "Poster edukasi";
+      var titleText = title ? title.textContent.trim() : "Poster Dokter Tege";
+      var bodyText = body ? body.textContent.trim() : "";
+      var moreText = more ? more.textContent.trim() : "";
+      var scheme = poster.classList.contains("p-burgundy")
+        ? { bg1: "#7a0c24", bg2: "#3d0410", ink: "#fbeef0", soft: "rgba(251,238,240,.9)", accent: "#d9b36a" }
+        : poster.classList.contains("p-gold")
+        ? { bg1: "#f6dde2", bg2: "#e9b7c3", ink: "#4a0512", soft: "rgba(74,5,18,.88)", accent: "#800020" }
+        : { bg1: "#f6ecdd", bg2: "#efe0c8", ink: "#2b1218", soft: "rgba(43,18,24,.85)", accent: "#7a5816" };
+      var old = btn.textContent;
+      btn.disabled = true; btn.textContent = "Menyiapkan poster…";
+      Promise.resolve(document.fonts ? document.fonts.ready : null).then(function(){
+        var W = 1080, H = 1350;
+        var canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
+        var ctx = canvas.getContext("2d");
+        var g = ctx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, scheme.bg1); g.addColorStop(1, scheme.bg2);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = scheme.accent; ctx.lineWidth = 4; ctx.strokeRect(34, 34, W-68, H-68);
+        ctx.lineWidth = 1.5; ctx.strokeRect(50, 50, W-100, H-100);
+        ctx.textAlign = "left";
+        ctx.fillStyle = scheme.accent; ctx.font = "600 30px 'IBM Plex Mono', monospace";
+        ctx.fillText(kindText.toUpperCase(), 96, 150);
+        ctx.fillStyle = scheme.accent; ctx.font = "54px serif"; ctx.textAlign = "right";
+        ctx.fillText("✦", W-96, 158); ctx.textAlign = "left";
+        ctx.fillStyle = scheme.ink; ctx.font = "86px Marcellus, serif";
+        var y = 268;
+        wrapLines(ctx, titleText, W-192).slice(0, 4).forEach(function(line){ ctx.fillText(line, 96, y); y += 104; });
+        y += 26;
+        ctx.fillStyle = scheme.soft; ctx.font = "400 44px 'Plus Jakarta Sans', sans-serif";
+        wrapLines(ctx, bodyText, W-192).slice(0, 6).forEach(function(line){ ctx.fillText(line, 96, y); y += 62; });
+        if(moreText && y < H-330){
+          y += 30;
+          ctx.strokeStyle = scheme.accent; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(96, y-38); ctx.lineTo(220, y-38); ctx.stroke();
+          ctx.font = "400 36px 'Plus Jakarta Sans', sans-serif";
+          wrapLines(ctx, moreText, W-192).slice(0, 4).forEach(function(line){
+            if(y < H-210){ ctx.fillText(line, 96, y); y += 52; }
+          });
+        }
+        ctx.fillStyle = scheme.ink; ctx.font = "800 40px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("@dokter.tege", 96, H-128);
+        ctx.font = "400 34px 'Plus Jakarta Sans', sans-serif"; ctx.fillStyle = scheme.soft;
+        ctx.fillText("dr. Tegar Widyantoro · doktertege.my.id", 96, H-76);
+        var slug = titleText.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48);
+        canvas.toBlob(function(blob){
+          if(blob) downloadBlob(blob, "poster-" + slug + "-dokter-tege.png");
+          btn.disabled = false; btn.textContent = old;
+        }, "image/png");
+      });
+    });
+  });
+
+  /* ===== 11. Peringatan koneksi lambat / offline yang ramah ===== */
+  var banner = document.getElementById("netBanner"),
+      netTitle = document.getElementById("netTitle"),
+      netText = document.getElementById("netText"),
+      netClose = document.getElementById("netClose");
+  var netState = null, netDismissed = false, hideTimer = null;
+  function netCopy(state){
+    var lc = langCode();
+    if(state === "offline"){
+      return lc === "en" ? ["Connection lost", "— WhatsApp/Maps need internet; this page & local downloads still work."]
+        : lc === "jw" ? ["Koneksi pedhot", "— WhatsApp/Maps butuh internet; kaca & unduhan lokal tetep jalan."]
+        : ["Koneksi terputus", "— WhatsApp/Maps butuh internet; halaman & unduhan lokal tetap jalan."];
+    }
+    if(state === "slow"){
+      return lc === "en" ? ["Connection feels slow", "— this page stays usable; images/downloads may take longer."]
+        : lc === "jw" ? ["Koneksi krasa alon", "— kaca tetep bisa dienggo; gambar/unduhan mbokmenawa luwih suwe."]
+        : ["Koneksi terasa lambat", "— halaman tetap bisa dipakai; gambar/unduhan mungkin lebih lama."];
+    }
+    return lc === "en" ? ["Connection is back", "— WhatsApp & Google Maps work again."]
+      : lc === "jw" ? ["Koneksi wis bali", "— WhatsApp & Google Maps wis bisa dienggo maneh."]
+      : ["Koneksi kembali", "— WhatsApp & Google Maps bisa dipakai lagi."];
+  }
+  function placeBanner(){
+    if(!banner) return;
+    var open = document.querySelector("main>section.panel-open");
+    if(open){
+      banner.classList.add("in-panel");
+      if(banner.parentNode !== open) open.insertBefore(banner, open.firstChild);
+    } else {
+      banner.classList.remove("in-panel");
+      var home = document.getElementById("homeExtra");
+      if(home && banner.parentNode !== home) home.insertBefore(banner, home.firstChild);
+    }
+  }
+  function showNet(state, autoHideMs){
+    if(!banner || netDismissed && state !== "online") return;
+    placeBanner();
+    netState = state;
+    var copy = netCopy(state);
+    if(netTitle) netTitle.textContent = copy[0];
+    if(netText) netText.textContent = copy[1];
+    banner.classList.add("show");
+    if(hideTimer) clearTimeout(hideTimer);
+    if(autoHideMs) hideTimer = setTimeout(hideNet, autoHideMs);
+  }
+  function hideNet(){
+    if(banner) banner.classList.remove("show");
+    if(hideTimer){ clearTimeout(hideTimer); hideTimer = null; }
+  }
+  if(netClose) netClose.addEventListener("click", function(){ netDismissed = true; hideNet(); });
+  function checkConnection(first){
+    if(navigator.onLine === false){ showNet("offline"); return; }
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if(conn && (conn.effectiveType === "slow-2g" || conn.effectiveType === "2g" || conn.saveData)){
+      showNet("slow", 9000);
+    } else if(!first && netState === "slow"){
+      hideNet(); netState = null;
+    }
+  }
+  window.addEventListener("offline", function(){ netDismissed = false; showNet("offline"); });
+  window.addEventListener("online", function(){
+    var wasOffline = netState === "offline";
+    netDismissed = false;
+    if(wasOffline) showNet("online", 4500); else checkConnection(false);
+    netState = wasOffline ? "online" : netState;
+  });
+  var connObj = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if(connObj && connObj.addEventListener) connObj.addEventListener("change", function(){ checkConnection(false); });
+  checkConnection(true);
+
+  /* Label dinamis mengikuti ganti bahasa */
+  var langBtn = document.getElementById("langBtn");
+  if(langBtn) langBtn.addEventListener("click", function(){
+    setTimeout(function(){
+      renderFavs();
+      if(banner && banner.classList.contains("show") && netState){
+        var copy = netCopy(netState);
+        if(netTitle) netTitle.textContent = copy[0];
+        if(netText) netText.textContent = copy[1];
+      }
+      if(overlay && overlay.classList.contains("show")) renderResults();
+    }, 0);
+  });
+})();
+</script>
 </body>
 </html>
+
