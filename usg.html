@@ -1,28 +1,60 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>USG Kehamilan — Dokter Tege, Gondanglegi</title>
-<meta name="description" content="USG kehamilan oleh dr. Tegar Widyantoro (Dokter Tege) di Praktek Bidan Avivin, Gondanglegi, setiap Sabtu pukul 16.00 sampai selesai.">
+<title>USG Kehamilan — Dokter Tege</title>
+<meta name="description" content="USG kehamilan oleh dr. Tegar Widyantoro (Dokter Tege): Senin–Selasa di KPRI Global Sarana Medika Dampit, Kamis–Jumat di KPRI Andamari Purwodadi, Sabtu di Praktek Bidan Avivin Gondanglegi.">
 <meta property="og:title" content="USG Kehamilan — Dokter Tege">
-<meta property="og:description" content="Setiap Sabtu 16.00–selesai di Praktek Bidan Avivin, Gondanglegi.">
+<meta property="og:description" content="Jadwal USG di Dampit, Purwodadi, dan Gondanglegi.">
 <meta property="og:image" content="https://doktertege.my.id/og.jpg">
 <meta property="og:url" content="https://doktertege.my.id/usg.html">
 <link rel="icon" href="/icon-192.png">
 <style>body{margin:0;font-family:Georgia,serif;background:#fff8f3;color:#2b0a12;display:grid;place-items:center;min-height:100dvh;padding:24px;box-sizing:border-box}
-main{max-width:520px;text-align:center}h1{color:#6d071a;font-size:2rem;margin:.2em 0}
-.card{background:#fff;border:1px solid #ead9c8;border-radius:20px;padding:22px;box-shadow:0 12px 32px rgba(109,7,26,.12);text-align:left;line-height:1.6}
+main{width:min(560px,100%);text-align:center}h1{color:#6d071a;font-size:2rem;margin:.2em 0}
+.card{background:#fff;border:1px solid #ead9c8;border-radius:20px;padding:18px 22px;box-shadow:0 12px 32px rgba(109,7,26,.12);text-align:left;line-height:1.55;margin:14px 0}
+.card.today{border:2px solid #b8860b;background:#fffdf4}
+.badge{display:none;font-family:system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#6d071a;background:#f3d27a;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle}
+.card.today .badge{display:inline-block}
+.card h2{font-size:1.12rem;color:#6d071a;margin:.1em 0 .35em}
+.card p{margin:.25em 0}
 a.btn{display:inline-block;margin:10px 6px 0;padding:13px 22px;border-radius:999px;background:#6d071a;color:#fff;text-decoration:none;font-family:system-ui,sans-serif;font-weight:600}
 a.ghost{background:transparent;color:#6d071a;border:1.5px solid #6d071a}
 small{color:#7a5a63}</style></head><body><main>
 <p><small>DOKTER TEGE — DOKTER UMUM</small></p>
 <h1>USG Kehamilan</h1>
 <p>dr. Tegar Widyantoro</p>
+
+<section class="card" data-days="1,2">
+<h2>KPRI Global Sarana Medika, Dampit<span class="badge">HARI INI</span></h2>
+<p><strong>Senin</strong> pukul 09.30–13.00 WIB<br><strong>Selasa</strong> pukul 09.30–18.00 WIB</p>
+<p>Jl. Gunung Jati No. 8, Dampit, Kabupaten Malang</p>
+</section>
+
+<section class="card" data-days="4,5">
+<h2>KPRI Andamari, Purwodadi<span class="badge">HARI INI</span></h2>
+<p><strong>Kamis–Jumat</strong> pukul 07.00–21.00 WIB</p>
+<p>Jl. Raya Nongkojajar, Purwodadi, Kabupaten Pasuruan</p>
+</section>
+
+<section class="card" data-days="6">
+<h2>Praktek Bidan Avivin, Gondanglegi<span class="badge">HARI INI</span></h2>
+<p><strong>Sabtu</strong> pukul 16.00 WIB – selesai</p>
+<p>Jl. Letjend Panjaitan No. 104, Gondanglegi, Kabupaten Malang</p>
+</section>
+
 <div class="card">
-<p><strong>Jadwal:</strong> setiap <strong>Sabtu pukul 16.00 – selesai</strong></p>
-<p><strong>Tempat:</strong> Praktek Bidan Avivin<br>Jl. Letjend Panjaitan No. 104, Gondanglegi, Kabupaten Malang</p>
 <p><strong>Persiapan:</strong> bawa buku KIA dan hasil USG sebelumnya bila ada. Untuk USG awal kehamilan, kandung kemih yang cukup penuh membantu gambaran lebih jelas.</p>
 </div>
-<a class="btn" href="https://wa.me/6281249301012?text=Halo%20Dokter%20Tege%2C%20saya%20ingin%20bertanya%20tentang%20USG%20hari%20Sabtu.">Tanya via WhatsApp</a>
+
+<a class="btn" href="https://wa.me/6281249301012?text=Halo%20Dokter%20Tege%2C%20saya%20ingin%20bertanya%20tentang%20jadwal%20USG.">Tanya via WhatsApp</a>
 <a class="btn ghost" href="https://doktertege.my.id/">Website Dokter Tege</a>
 <p><small>doktertege.my.id/usg</small></p>
-</main></body></html>
+</main>
+<script>
+(function(){
+  var day = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'})).getDay();
+  document.querySelectorAll('[data-days]').forEach(function(card){
+    if(card.dataset.days.split(',').map(Number).includes(day)) card.classList.add('today');
+  });
+})();
+</script>
+</body></html>
