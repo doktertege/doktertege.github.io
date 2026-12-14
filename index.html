@@ -1278,6 +1278,83 @@ html.shell .foot-in{gap:6px 14px}
 }
 @media print{.search-icon-btn{display:none!important}}
 
+/* ===== Perbaikan audit HP/PC: satu layar di layar pendek, lansia rapi,
+   banner koneksi ringkas, panel tanpa lompatan scroll ===== */
+/* Kartu di dalam panel jangan di-skip render: tinggi scroll stabil,
+   isi paling bawah selalu terjangkau sekali gulir. */
+html.shell section .article,html.shell section .poster,html.shell section .place,
+html.shell section .work,html.shell section .link-card{content-visibility:visible;contain-intrinsic-size:none}
+/* PC: titik eyebrow tidak terpisah dari teksnya; lede boleh 3 baris */
+@media(min-width:769px){
+  html.shell .eyebrow{text-align:center;justify-content:center;max-width:100%;font-size:.74rem}
+  html.shell .eyebrow .dot-static{display:none}
+  html.shell .lede{-webkit-line-clamp:3}
+}
+@media(max-width:768px){
+  /* Banner koneksi ringkas: tidak mendorong menu keluar layar */
+  .net-banner{font-size:.8rem;line-height:1.4;padding:7px 8px 7px 12px;border-radius:13px;align-items:center;gap:8px}
+  .net-banner .net-close{width:32px;height:32px;min-height:32px;font-size:.9rem}
+  .search-head input{font-size:1rem}
+  /* Mode lansia: tombol header tetap bulat (bukan oval), tag foto tidak
+     keluar layar / menimpa nama, jam jadwal ringkas tidak terpotong */
+  html.lansia nav .search-icon-btn,html.lansia nav .a11y-btn,html.lansia nav .theme-btn{min-height:34px}
+  html.lansia nav .lang-btn{min-height:34px}
+  html.lansia .photo-tag{left:0;transform:none;font-size:.66rem;padding:3px 8px;max-width:106px}
+  html.lansia .mini-card .t{white-space:nowrap;font-size:clamp(.58rem,2.9vw,.72rem);letter-spacing:-.03em}
+  html.lansia .tile .tic{width:27px;height:27px}
+  html.lansia .bottom-nav a,html.lansia .bottom-nav button{min-height:50px}
+  html.lansia .bottom-nav .bn-janji,html.lansia .bottom-nav .bn-wa{min-height:44px}
+  html.lansia .home-extra{gap:8px}
+  html.lansia .visitor-count{padding:4px 14px}
+  html.shell html.lansia footer,html.lansia.shell footer{padding-top:2px}
+}
+/* Layar HP pendek (mis. 360x640): seluruh beranda muat satu layar —
+   12 label menu utuh tanpa gulir, juga saat banner koneksi tampil */
+@media(max-height:720px) and (max-width:768px){
+  html.shell .hero-grid{grid-template-columns:74px 1fr;gap:3px 12px;padding:7px 0 6px}
+  html.shell .hero-photo{width:74px;margin-bottom:8px}
+  html.shell .eyebrow{font-size:.66rem;line-height:1.3}
+  html.shell h1{font-size:1.18rem}
+  html.shell h1 .hello{font-size:.74rem}
+  html.shell .hero-title{display:none}
+  html.shell .live-badge{padding:6px 11px;font-size:.75rem;margin-top:2px}
+  html.shell .hero-cta .btn{min-height:37px;padding:6px 10px;font-size:.85rem}
+  .home-extra{padding:6px 12px;gap:6px}
+  .mini-sched{gap:7px}
+  .mini-card{padding:5px 8px;border-radius:12px}
+  .mini-card b{font-size:.78rem}
+  .mini-card span:not(.t){display:none}
+  .mini-card .t{font-size:clamp(.6rem,3vw,.72rem)}
+  .menu-grid{gap:7px;grid-template-rows:repeat(3,minmax(min-content,1fr))}
+  .tile{min-height:50px;padding:5px 2px;gap:3px;border-radius:14px}
+  .tile .tic{width:28px;height:28px}
+  .tile .tic svg{width:16px;height:16px}
+  .tile b{font-size:.72rem}
+  html.shell footer{padding-top:2px}
+  html.shell .foot-in .mono{display:none}
+  html.shell .visitor-count{min-height:30px;padding:4px 13px;font-size:.8rem}
+  .bottom-nav a,.bottom-nav button{min-height:48px;padding:4px 2px 3px;font-size:.66rem}
+  .bottom-nav svg{width:18px;height:18px}
+  .bottom-nav .bn-janji,.bottom-nav .bn-wa{min-height:42px;margin:4px}
+  /* Lansia di layar pendek: huruf menu tetap besar, sisanya dirampingkan */
+  html.lansia .hero-grid{grid-template-columns:66px 1fr}
+  html.lansia .hero-photo{width:66px}
+  html.lansia h1{font-size:1.24rem}
+  html.lansia .live-badge{font-size:.82rem}
+  html.lansia .hero-cta .btn{min-height:42px}
+  html.lansia .tile{min-height:56px}
+  html.lansia .tile .tic{width:26px;height:26px}
+  html.lansia .tile b{font-size:.78rem;white-space:nowrap}
+  html.lansia .mini-card b{font-size:.84rem}
+  html.lansia .bottom-nav a,html.lansia .bottom-nav button{min-height:46px}
+}
+@media(max-height:600px) and (max-width:768px){
+  html.shell .hero-grid{grid-template-columns:64px 1fr}
+  html.shell .hero-photo{width:64px}
+  html.shell .eyebrow{display:none}
+  .tile{min-height:46px}
+  .tile .tic{width:25px;height:25px}
+}
 </style>
 </head>
 <body>
@@ -1619,7 +1696,7 @@ html.shell .foot-in{gap:6px 14px}
             <option value="Praktek Bidan Avivin, Gondanglegi — USG Sabtu 16.00">Praktek Bidan Avivin, Gondanglegi — USG Sabtu 16.00</option>
           </select>
         </div>
-        <div class="field"><label for="fDate">Tanggal yang diinginkan</label><input id="fDate" name="date" type="date" required></div>
+        <div class="field"><label for="fDate">Tanggal yang diinginkan</label><input id="fDate" name="date" type="date" required><p class="form-note" id="dateWarn" role="status" style="display:none;color:var(--gold);font-weight:700"></p></div>
         <div class="field"><label for="fNote">Keluhan singkat</label><textarea id="fNote" name="note" placeholder="Contoh: demam sejak kemarin, batuk, ingin kontrol gula darah…" required></textarea></div>
         <button class="btn btn-wa" type="submit" style="width:100%">Kirim janji temu via WhatsApp</button>
         <button class="btn btn-ghost form-alt" id="icsBtn" type="button">Tambah ke kalender HP (.ics)</button>
@@ -1842,7 +1919,7 @@ html.shell .foot-in{gap:6px 14px}
         <button class="chip" data-calc="gejala" aria-pressed="false">Cek gejala</button>
       </div>
 
-      <form id="calc-bmi" class="calc-panel">
+      <form id="calc-bmi" class="calc-panel" novalidate>
         <div class="calc-grid">
           <div class="field"><label for="bmiH">Tinggi badan (cm)</label><input id="bmiH" type="number" inputmode="decimal" min="80" max="250" step="0.1" placeholder="Contoh: 170" required></div>
           <div class="field"><label for="bmiW">Berat badan (kg)</label><input id="bmiW" type="number" inputmode="decimal" min="20" max="300" step="0.1" placeholder="Contoh: 65" required></div>
@@ -1851,7 +1928,7 @@ html.shell .foot-in{gap:6px 14px}
         <div class="result" id="bmiResult" aria-live="polite"></div>
       </form>
 
-      <form id="calc-kalori" class="calc-panel" hidden>
+      <form id="calc-kalori" class="calc-panel" hidden novalidate>
         <div class="calc-grid">
           <div class="field"><label for="calSex">Jenis kelamin</label><select id="calSex"><option value="pria">Pria</option><option value="wanita">Wanita</option></select></div>
           <div class="field"><label for="calAge">Usia (tahun)</label><input id="calAge" type="number" inputmode="numeric" min="10" max="110" placeholder="Contoh: 35" required></div>
@@ -1871,7 +1948,7 @@ html.shell .foot-in{gap:6px 14px}
         <div class="result" id="calResult" aria-live="polite"></div>
       </form>
 
-      <form id="calc-diabetes" class="calc-panel" hidden>
+      <form id="calc-diabetes" class="calc-panel" hidden novalidate>
         <div class="calc-grid">
           <div class="field"><label for="dmAge">Usia</label>
             <select id="dmAge"><option value="0">Di bawah 45 tahun</option><option value="2">45–54 tahun</option><option value="3">55–64 tahun</option><option value="4">65 tahun ke atas</option></select></div>
@@ -1894,7 +1971,7 @@ html.shell .foot-in{gap:6px 14px}
         <div class="result" id="dmResult" aria-live="polite"></div>
       </form>
       
-      <form id="calc-imunisasi" class="calc-panel" hidden>
+      <form id="calc-imunisasi" class="calc-panel" hidden novalidate>
         <div class="calc-grid">
           <div class="field"><label for="immunDob">Tanggal lahir anak</label><input id="immunDob" type="date" required></div>
         </div>
@@ -1902,7 +1979,7 @@ html.shell .foot-in{gap:6px 14px}
         <div class="result" id="immunResult" aria-live="polite"></div>
       </form>
 
-      <form id="calc-gejala" class="calc-panel" hidden>
+      <form id="calc-gejala" class="calc-panel" hidden novalidate>
         <div class="calc-grid">
           <div class="field"><label for="symComplaint">Keluhan utama</label>
             <select id="symComplaint">
@@ -2729,6 +2806,28 @@ html.shell .foot-in{gap:6px 14px}
     return d.getFullYear() + "-" + p2(d.getMonth()+1) + "-" + p2(d.getDate());
   }
   try{ dateInput.min = localISODate(new Date()); }catch(e){}
+  /* Peringatan lembut bila tanggal di luar hari praktik tempat terpilih
+     (tidak memblokir: janji tetap terkonfirmasi setelah dibalas) */
+  var placeSelect = document.getElementById("fPlace");
+  var dateWarn = document.getElementById("dateWarn");
+  var PLACE_DAYS = [[1,2,3],[4,5,6],[1,2],[4,5],[6]];
+  var PLACE_DAY_LABEL = ["Senin–Rabu","Kamis–Sabtu","Senin–Selasa","Kamis–Jumat","Sabtu"];
+  function checkDateWarn(){
+    if(!dateWarn || !dateInput.value){ if(dateWarn) dateWarn.style.display = "none"; return; }
+    var day = new Date(dateInput.value+"T00:00:00").getDay();
+    var idx = placeSelect ? placeSelect.selectedIndex : 0;
+    var ok = (PLACE_DAYS[idx] || []).indexOf(day) !== -1;
+    dateWarn.style.display = ok ? "none" : "block";
+    if(!ok){
+      dateWarn.textContent = lang === "en"
+        ? "Note: this location's schedule is "+PLACE_DAY_LABEL[idx]+". You can still send it — Dr. Tege will confirm or suggest another day."
+        : lang === "jw"
+        ? "Cathetan: jadwal panggonan iki "+PLACE_DAY_LABEL[idx]+". Tetep bisa dikirim — dr. Tege bakal mesthekake utawa menehi dina liya."
+        : "Catatan: jadwal tempat ini "+PLACE_DAY_LABEL[idx]+". Tetap bisa dikirim — dr. Tege akan mengonfirmasi atau menyarankan hari lain.";
+    }
+  }
+  if(dateInput) dateInput.addEventListener("change", checkDateWarn);
+  if(placeSelect) placeSelect.addEventListener("change", checkDateWarn);
   document.getElementById("bookForm").addEventListener("submit", function(ev){
     ev.preventDefault();
     /* Anti-spam ringan: honeypot terisi = bot, berhenti diam-diam */
@@ -2738,11 +2837,11 @@ html.shell .foot-in{gap:6px 14px}
     var dateVal = dateInput.value;
     var note = document.getElementById("fNote").value.trim();
     var errEl = document.getElementById("formError");
-    var en = lang === "en", err = "";
+    var en = lang === "en", jw = lang === "jw", err = "";
     var today = new Date(); today.setHours(0,0,0,0);
-    if(name.length < 3) err = en ? "Please enter your name (at least 3 characters)." : "Mohon isi nama Anda (minimal 3 huruf).";
-    else if(!dateVal || new Date(dateVal+"T00:00:00") < today) err = en ? "Please choose today or a future date." : "Mohon pilih tanggal hari ini atau yang akan datang.";
-    else if(note.length < 5) err = en ? "Please briefly describe your complaint (at least 5 characters)." : "Mohon tulis keluhan singkat (minimal 5 huruf).";
+    if(name.length < 3) err = en ? "Please enter your name (at least 3 characters)." : jw ? "Mangga isi asma panjenengan (minimal 3 huruf)." : "Mohon isi nama Anda (minimal 3 huruf).";
+    else if(!dateVal || new Date(dateVal+"T00:00:00") < today) err = en ? "Please choose today or a future date." : jw ? "Mangga pilih tanggal dina iki utawa sing bakal teka." : "Mohon pilih tanggal hari ini atau yang akan datang.";
+    else if(note.length < 5) err = en ? "Please briefly describe your complaint (at least 5 characters)." : jw ? "Mangga tulis keluhan ringkes (minimal 5 huruf)." : "Mohon tulis keluhan singkat (minimal 5 huruf).";
     if(err){
       errEl.textContent = err; errEl.classList.add("show");
       errEl.scrollIntoView({block:"nearest", behavior:"smooth"});
@@ -2787,16 +2886,33 @@ html.shell .foot-in{gap:6px 14px}
 
   function showResult(id, html){
     var r = document.getElementById(id);
-    r.innerHTML = html; r.classList.add("show");
+    r.className = "result show";
+    r.innerHTML = html;
   }
+  function showCalcError(id, msg){
+    var r = document.getElementById(id);
+    r.className = "result show warn";
+    r.innerHTML = "<b class='big'>Periksa isian dulu</b><p>"+msg+"</p>";
+  }
+  /* Hasil lama dibersihkan begitu isian berubah, agar tidak menyesatkan */
+  document.querySelectorAll(".calc-panel").forEach(function(form){
+    form.addEventListener("input", function(){
+      var r = form.querySelector(".result");
+      if(r){ r.className = "result"; r.innerHTML = ""; }
+    });
+  });
   function fmt(n){ return n.toLocaleString("id-ID"); }
 
   /* BMI (kategori WHO Asia-Pasifik) */
   document.getElementById("calc-bmi").addEventListener("submit", function(ev){
     ev.preventDefault();
-    var h = parseFloat(document.getElementById("bmiH").value)/100;
+    var hCm = parseFloat(document.getElementById("bmiH").value);
+    var h = hCm/100;
     var w = parseFloat(document.getElementById("bmiW").value);
-    if(!(h>0) || !(w>0)) return;
+    if(!(hCm>=80 && hCm<=250) || !(w>=20 && w<=300)){
+      showCalcError("bmiResult", "Isi tinggi badan 80–250 cm dan berat badan 20–300 kg, misalnya tinggi 170 dan berat 65.");
+      return;
+    }
     var bmi = w/(h*h), cat, advice;
     if(bmi < 18.5){ cat = "Berat badan kurang"; advice = "Tambah asupan bergizi dan latihan kekuatan. Bila berat terus turun tanpa sebab, periksa ke dokter."; }
     else if(bmi < 23){ cat = "Normal"; advice = "Pertahankan dengan makan seimbang dan aktivitas fisik rutin."; }
@@ -2814,7 +2930,10 @@ html.shell .foot-in{gap:6px 14px}
     var h = parseFloat(document.getElementById("calH").value);
     var w = parseFloat(document.getElementById("calW").value);
     var act = parseFloat(document.getElementById("calAct").value);
-    if(!(age>0) || !(h>0) || !(w>0)) return;
+    if(!(age>=10 && age<=110) || !(h>=80 && h<=250) || !(w>=20 && w<=300)){
+      showCalcError("calResult", "Isi usia 10–110 tahun, tinggi badan 80–250 cm, dan berat badan 20–300 kg.");
+      return;
+    }
     var bmr = 10*w + 6.25*h - 5*age + (sex === "pria" ? 5 : -161);
     var tdee = Math.round(bmr*act);
     showResult("calResult",
@@ -2935,7 +3054,12 @@ html.shell .foot-in{gap:6px 14px}
   document.getElementById("calc-imunisasi").addEventListener("submit", function(ev){
     ev.preventDefault();
     var val = immunDob.value;
-    if(!val) return;
+    if(!val){
+      var r0 = document.getElementById("immunResult");
+      r0.className = "result show warn";
+      r0.innerHTML = "<b class='big'>Tanggal lahir belum diisi</b><p>Pilih tanggal lahir anak dulu, lalu tekan tombol hitung.</p>";
+      return;
+    }
     var dob = new Date(val+"T00:00:00");
     var today = new Date(); today.setHours(0,0,0,0);
     var r = document.getElementById("immunResult");
@@ -3361,6 +3485,7 @@ html.shell .foot-in{gap:6px 14px}
       if(after) after();
     }
   }
+  var fromHistory = false, historyDepth = 0, ignoreNextPop = false;
   function openPanel(id, opener, scrollId){
     if(PANELS.indexOf(id) === -1) return;
     if(opener) lastFocus = opener;
@@ -3375,7 +3500,11 @@ html.shell .foot-in{gap:6px 14px}
       openId = id;
       backdrop.classList.add("show");
       closeBtn.classList.add("show");
-      try{ history.replaceState(null, "", "#" + id); }catch(e){}
+      /* pushState agar tombol Back HP menutup panel, bukan keluar situs */
+      try{
+        if(fromHistory) history.replaceState({panel:id, depth:historyDepth}, "", "#" + id);
+        else if(!history.state || history.state.panel !== id){ historyDepth++; history.pushState({panel:id, depth:historyDepth}, "", "#" + id); }
+      }catch(e){}
     }, function(){
       if(scrollId){
         var target = document.getElementById(scrollId), panel = document.getElementById(id);
@@ -3388,17 +3517,35 @@ html.shell .foot-in{gap:6px 14px}
     if(!openId) return;
     var target = lastFocus;
     lastFocus = null;
+    /* Ditutup lewat tombol/Esc/backdrop: tutup penuh dan mundurkan
+       riwayat panel agar Back berikutnya tidak membukanya lagi. */
+    var stepsBack = 0;
+    if(!fromHistory && historyDepth > 0){ stepsBack = historyDepth; historyDepth = 0; ignoreNextPop = true; }
     withTransition(function(){
       var panel = document.getElementById(openId);
       if(panel) panel.classList.remove("panel-open");
       openId = null;
       backdrop.classList.remove("show");
       closeBtn.classList.remove("show");
-      try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
+      try{ if(!fromHistory && !stepsBack) history.replaceState(null, "", location.pathname + location.search); }catch(e){}
     }, function(){
       if(target && document.contains(target)) target.focus({preventScroll:true});
     });
+    if(stepsBack) history.go(-stepsBack);
   }
+  window.addEventListener("popstate", function(ev){
+    if(ignoreNextPop){ ignoreNextPop = false; return; }
+    fromHistory = true;
+    var id = ev.state && ev.state.panel;
+    historyDepth = (ev.state && ev.state.depth) || 0;
+    if(id && PANELS.indexOf(id) !== -1){
+      if(openId !== id) openPanel(id, null);
+    } else {
+      historyDepth = 0;
+      if(openId) closePanel();
+    }
+    fromHistory = false;
+  });
   window.DokterTegePanels = { open: openPanel, close: closePanel };
   document.querySelectorAll("[data-open]").forEach(function(btn){
     btn.addEventListener("click", function(){ openPanel(btn.getAttribute("data-open"), btn, btn.getAttribute("data-scroll")); });
@@ -3453,6 +3600,14 @@ html.shell .foot-in{gap:6px 14px}
   /* Tautan langsung, mis. doktertege.my.id/#artikel */
   var hash = (location.hash || "").slice(1);
   if(PANELS.indexOf(hash) !== -1) openPanel(hash, null);
+  else if(hash === "qrPoster") openPanel("kontak", null, "qrPoster");
+  else if(hash === "perjalanan"){
+    openPanel("tentang", null);
+    setTimeout(function() {
+      var t = document.getElementById("perjalanan"), panel = document.getElementById("tentang");
+      if(t && panel) panel.scrollTop = Math.max(0, t.offsetTop - 70);
+    }, 90);
+  }
   else if(hash.indexOf("artikel-") === 0){
     openPanel("artikel", null);
     setTimeout(function(){
