@@ -449,7 +449,13 @@ h2{font-size:clamp(1.9rem,4.4vw,2.8rem)}
 .review-card{background:var(--burgundy);color:#fbeef0;border:1px solid var(--gold);border-radius:22px;padding:32px clamp(22px,4vw,40px);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
 .review-card h3{font-size:1.7rem;margin-bottom:8px}
 .review-card p{margin:0;color:color-mix(in srgb,#fbeef0 85%,transparent);max-width:36rem}
-.stars{color:var(--gold-2);font-size:1.3rem;letter-spacing:.2em}
+.stars{color:var(--gold-2);font-size:1.3rem;letter-spacing:.2em;line-height:1.2}
+.review-top{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.review-score{font-family:"Marcellus",serif;font-size:3rem;line-height:1;color:#fbeef0}
+.review-count{display:block;font-size:.88rem;color:color-mix(in srgb,#fbeef0 82%,transparent)}
+.review-quote{margin:10px 0 4px;font-size:1.7rem;line-height:1.2}
+.review-card p.review-person{color:#fbeef0}
+.review-card p.review-reply{margin-top:12px;padding-top:12px;border-top:1px solid color-mix(in srgb,#fbeef0 28%,transparent);font-size:.95rem}
 @media(max-width:700px){.review-card{grid-template-columns:1fr}}
 .timeline{position:relative;margin:6px 0 0;padding:0 0 0 30px;list-style:none}
 .timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--gold),var(--burgundy-2))}
@@ -1481,7 +1487,7 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
     <button class="tile" type="button" data-open="karya"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><b>Ebook</b><small>Health Myths &amp; aplikasi diabetes</small></button>
     <button class="tile" type="button" data-open="tautan"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><b>Tautan</b><small>Semua tautan &amp; bagikan halaman</small></button>
     <button class="tile" type="button" data-open="kontak"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></span><b>Kontak</b><small>Simpan kontak, QR &amp; poster cetak</small></button>
-    <button class="tile" type="button" data-open="pasien"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z"/></svg></span><b>Ulasan</b><small>Kata pasien di Google Maps</small></button>
+    <button class="tile" type="button" data-open="pasien"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z"/></svg></span><b>Ulasan</b><small>Ulasan rumah di Google Maps</small></button>
     <button class="tile" type="button" data-open="faq"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><b>FAQ</b><small>Sering ditanyakan &amp; darurat 119</small></button>
   </div>
 </div>
@@ -1667,21 +1673,26 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
 
   <section id="pasien" class="reveal">
     <div class="sec-head"><span class="no">03</span><h2>Kata pasien</h2></div>
-    <p class="sec-sub">Kepercayaan dibangun dari pengalaman nyata. Lihat langsung ulasan pasien di Google Maps.</p>
+    <p class="sec-sub">Ulasan untuk Rumah dr. Tegar Widyantoro di Google Maps — ditampilkan apa adanya.</p>
     <div class="review-card">
       <div>
-        <div class="stars" aria-hidden="true">★★★★★</div>
-        <h3>Ulasan pasien di Google Maps</h3>
-        <p>Baca pengalaman pasien yang berobat di Klinik Andamari — ditulis langsung oleh mereka di Google, apa adanya. Pernah berobat dan terbantu? Ulasan Anda membantu tetangga menemukan layanan yang tepat.</p>
+        <div class="review-top">
+          <span class="review-score">5,0</span>
+          <span><span class="stars" role="img" aria-label="Rating 5 dari 5 bintang">★★★★★</span><span class="review-count">1 ulasan di Google Maps</span></span>
+        </div>
+        <h3>Rumah dr. Tegar Widyantoro</h3>
+        <blockquote class="review-quote"><span role="img" aria-label="Emoji jempol ke atas">👍</span></blockquote>
+        <p class="review-person"><strong>Nunil Irohma</strong> · <span>5 tahun lalu</span></p>
+        <p class="review-reply"><strong>Balasan Dokter Tege (Pemilik):</strong> “terima kasih”</p>
       </div>
-      <a class="btn btn-cream" href="https://www.google.com/maps/search/?api=1&amp;query=Klinik+Andamari+Jl.+Raya+Nongkojajar+Purwodadi+Pasuruan" target="_blank" rel="noopener">Lihat ulasan di Google Maps ↗</a>
+      <a class="btn btn-cream" href="https://www.google.com/maps/search/?api=1&amp;query=Rumah+dr.+Tegar+Widyantoro+Arjowinangun+Kedungkandang+Kota+Malang" target="_blank" rel="noopener">Lihat ulasan di Google Maps ↗</a>
     </div>
     <div class="detail">
-      <h3>Kenapa ulasannya tidak ditampilkan di sini?</h3>
-      <p class="detail-sub">Sengaja. Testimoni yang dipilih sendiri mudah terlihat bagus tapi sulit dipercaya. Ulasan di Google Maps ditulis langsung oleh pasien, lengkap dengan yang kurang menyenangkan sekalipun — dan itu justru yang membuatnya berguna untuk Anda.</p>
+      <h3>Satu ulasan, apa adanya</h3>
+      <p class="detail-sub">Baru ada satu ulasan untuk rumah saya di Google Maps, dan itulah yang ditampilkan di atas — tanpa ditambah, dikurangi, atau diganti ulasan dari tempat lain.</p>
       <div class="detail-grid">
         <div class="detail-card"><h4>Cara membaca ulasan dengan bijak</h4><ul>
-          <li>Lihat pola dari banyak ulasan, bukan satu ulasan paling ekstrem</li>
+          <li>Rating 5,0 ini berasal dari satu ulasan — baca sebagai satu pengalaman, bukan kesimpulan akhir</li>
           <li>Perhatikan tanggalnya — layanan bisa berubah dari waktu ke waktu</li>
           <li>Bedakan keluhan soal antrean/parkir dengan soal mutu pemeriksaan</li>
           <li>Ulasan yang menyebut pengalaman konkret lebih membantu daripada sekadar bintang</li>
@@ -1692,9 +1703,8 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
           <li>Sampaikan juga yang perlu diperbaiki, dengan bahasa yang sopan</li>
           <li>Jangan menulis data medis pribadi yang sensitif di ruang publik</li>
         </ul></div>
-        <div class="detail-card"><h4>Lihat ketiga tempat praktik di peta</h4><p>Selain Andamari, Anda juga bisa membuka lokasi dua tempat praktik lainnya untuk melihat alamat, rute, dan ulasan di sana.</p><p>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=KPRI+Global+Sarana+Medika+Jl.+Gunung+Jati+No.+8+Dampit+Kabupaten+Malang" target="_blank" rel="noopener"><strong>Global Sarana Medika, Dampit ↗</strong></a><br>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Praktek+Bidan+Avivin+Jl.+Letjend+Panjaitan+No.+104+Gondanglegi+Kabupaten+Malang" target="_blank" rel="noopener"><strong>Praktek Bidan Avivin, Gondanglegi ↗</strong></a></p></div>
+        <div class="detail-card"><h4>Lihat &amp; tulis ulasan di Google Maps</h4><p>Ulasan di atas berasal dari profil Rumah dr. Tegar Widyantoro. Buka profilnya di Google Maps untuk membaca ulasannya langsung atau menulis ulasan Anda sendiri.</p><p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Rumah+dr.+Tegar+Widyantoro+Arjowinangun+Kedungkandang+Kota+Malang" target="_blank" rel="noopener"><strong>Rumah dr. Tegar Widyantoro ↗</strong></a></p></div>
       </div>
       <div class="detail-note"><p>Ulasan, baik atau kurang baik, saya baca sebagai bahan perbaikan layanan. Bila ada pengalaman yang ingin disampaikan langsung, WhatsApp <strong>0812-4930-1012</strong> selalu terbuka.</p></div>
     </div>
@@ -2524,7 +2534,7 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
     "Health Myths & aplikasi diabetes":"Health Myths & diabetes app",
     "Semua tautan saya di satu tempat":"All my links in one place",
     "Kode QR, salin nomor & media sosial":"QR code, copy number & social media",
-    "Kata pasien di Google Maps":"Patient reviews on Google Maps",
+    "Ulasan rumah di Google Maps":"Home reviews on Google Maps",
     "Sering ditanyakan & darurat 119":"FAQ & emergency 119",
     "Dokter umum · Arjowinangun, Kedungkandang, Kota Malang":"General practitioner · Arjowinangun, Kedungkandang, Malang City",
     "Halo, saya":"Hello, I am","Dokter Tege — Dokter Umum":"Dokter Tege — General Practitioner",
@@ -2560,9 +2570,9 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
     "Pengelolaan penyakit kronis":"Chronic disease management","Edukasi & skrining kesehatan":"Health education & screening",
     "Rujukan terarah":"Directed referrals","Konten edukasi untuk komunitas":"Educational content for communities",
     "Kata pasien":"Patient reviews",
-    "Kepercayaan dibangun dari pengalaman nyata. Lihat langsung ulasan pasien di Google Maps.":"Trust is built on real experiences. See patient reviews directly on Google Maps.",
-    "Ulasan pasien di Google Maps":"Patient reviews on Google Maps",
-    "Baca pengalaman pasien yang berobat di Klinik Andamari — ditulis langsung oleh mereka di Google, apa adanya. Pernah berobat dan terbantu? Ulasan Anda membantu tetangga menemukan layanan yang tepat.":"Read experiences from patients treated at Klinik Andamari — written by them directly on Google, as they are. Been treated and helped? Your review helps neighbours find the right care.",
+    "Ulasan untuk Rumah dr. Tegar Widyantoro di Google Maps — ditampilkan apa adanya.":"Reviews for Rumah dr. Tegar Widyantoro on Google Maps — shown exactly as they are.",
+    "1 ulasan di Google Maps":"1 review on Google Maps","5 tahun lalu":"5 years ago",
+    "Balasan Dokter Tege (Pemilik):":"Reply from Dokter Tege (Owner):",
     "Lihat ulasan di Google Maps ↗":"See reviews on Google Maps ↗",
     "Perjalanan saya":"My journey","Dari bangku kuliah sampai ruang praktik hari ini.":"From medical school to today's practice room.",
     "Isi singkat, lalu terkirim sebagai pesan WhatsApp siap kirim ke dr. Tege.":"Fill in briefly, then it opens as a ready-to-send WhatsApp message to Dr. Tege.",
@@ -2681,7 +2691,7 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
     "Mitos vs fakta, 8 soal":"Mitos vs fakta, 8 pitakon",
     "Semua tautan & bagikan halaman":"Kabeh pranala & bagi kaca iki",
     "Simpan kontak, QR & poster cetak":"Simpen kontak, QR & poster cetak",
-    "Kata pasien di Google Maps":"Kata pasien nang Google Maps",
+    "Ulasan rumah di Google Maps":"Ulasan omah nang Google Maps",
     "Sering ditanyakan & darurat 119":"Kerep ditakokake & darurat 119",
     "Halo, saya":"Halo, kula",
     "Saya percaya kesehatan tidak harus dijelaskan dengan bahasa yang menakutkan. Di klinik saya merawat pasien, di internet saya":"Kula percaya kesehatan ora kudu diterangake nganggo basa sing medeni. Nang klinik kula ngrawat pasien, nang internet kula",
@@ -2752,7 +2762,9 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
     "Simpan jadwal mingguan ke kalender HP":"Simpen jadwal mingguan nang kalender HP",
     "Semua jadwal (.ics)":"Kabeh jadwal (.ics)",
     "Kata pasien":"Kata pasien",
-    "Kepercayaan dibangun dari pengalaman nyata. Lihat langsung ulasan pasien di Google Maps.":"Kapercayan dibangun saka pengalaman nyata. Delok langsung ulasan pasien nang Google Maps.",
+    "Ulasan untuk Rumah dr. Tegar Widyantoro di Google Maps — ditampilkan apa adanya.":"Ulasan kanggo Rumah dr. Tegar Widyantoro nang Google Maps — ditampilna apa anane.",
+    "1 ulasan di Google Maps":"1 ulasan nang Google Maps","5 tahun lalu":"5 taun kepungkur",
+    "Balasan Dokter Tege (Pemilik):":"Wangsulane Dokter Tege (Pemilik):",
     "Lihat ulasan di Google Maps ↗":"Delok ulasan nang Google Maps ↗",
     "Dari bangku kuliah sampai ruang praktik hari ini.":"Saka bangku kuliah nganti ruang praktik dina iki.",
     "Isi singkat, lalu terkirim sebagai pesan WhatsApp siap kirim ke dr. Tege.":"Isi ringkes, banjur kekirim dadi pesen WhatsApp siap kirim menyang dr. Tege.",
@@ -4465,7 +4477,7 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
     {t:"Kuis mitos vs fakta", d:"8 soal, skor akhir + kartu hasil", i:"?", panel:"kuis", k:"kuis mitos fakta soal skor kerokan antibiotik quiz"},
     {t:"Tentang dr. Tege", d:"Profil, nilai, perjalanan & prinsip", i:"dr", panel:"tentang", k:"tentang profil dokter tegar widyantoro perjalanan prinsip about"},
     {t:"Ebook Health Myths & DiabetKu", d:"Karya & edukasi di luar ruang praktik", i:"▤", panel:"karya", k:"ebook buku health myths diabetku aplikasi diabetes gumroad"},
-    {t:"Ulasan pasien", d:"Kata pasien di Google Maps", i:"★", panel:"pasien", k:"ulasan review kata pasien bintang google maps testimoni"},
+    {t:"Ulasan pasien", d:"Ulasan rumah di Google Maps", i:"★", panel:"pasien", k:"ulasan review kata pasien bintang google maps testimoni"},
     {t:"FAQ — sering ditanyakan", d:"Jadwal, janji, BPJS, USG, darurat 119", i:"?", panel:"faq", k:"faq tanya jawab pertanyaan bpjs biaya usg darurat"},
     {t:"Kontak & QR halaman ini", d:"WhatsApp 0812-4930-1012, simpan kontak, poster QR", i:"✆", panel:"kontak", k:"kontak whatsapp nomor telepon qr simpan vcard hubungi"},
     {t:"Semua tautan", d:"TikTok, Instagram, Threads, Gumroad & bagikan halaman", i:"↗", panel:"tautan", k:"tautan link tiktok instagram threads gumroad sosmed bagikan share"}
