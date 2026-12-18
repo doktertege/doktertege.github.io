@@ -226,7 +226,7 @@
           "name": "Bagaimana cara menyimpan kontak dan membagikan halaman ini?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Di menu Kontak ada tombol simpan kontak (vCard), kode QR, dan poster QR siap cetak. Tombol Bagikan halaman ini di menu Tautan dan Kontak mengirimkan tautan doktertege.my.id ke WhatsApp Status atau keluarga."
+            "text": "Di menu Kontak ada tombol simpan kontak (vCard), kode QR, dan poster QR siap cetak. Tombol Bagikan halaman ini di menu Kontak mengirimkan tautan doktertege.my.id ke WhatsApp Status atau keluarga."
           }
         }
       ]
@@ -723,7 +723,6 @@ html.shell .photo-tag{bottom:-10px;padding:4px 12px;font-size:.7rem}
 .mini-card.is-now span{color:color-mix(in srgb,#fbeef0 85%,transparent)}
 .mini-card.is-now .mini-dot{display:block}
 .menu-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:9px;flex:1;min-height:0;align-content:stretch}
-.menu-grid .tile:last-child{grid-column:2/span 2}
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 4px;color:var(--ink);text-align:center;min-height:0;box-shadow:0 1px 3px rgba(43,18,24,.05);transition:border-color .15s ease,background .15s ease}
 .tile:hover,.tile:focus-visible{border-color:var(--gold);background:var(--burgundy-soft)}
 .tile .tic{width:36px;height:36px;border-radius:50%;background:var(--burgundy-soft);display:grid;place-items:center;color:var(--burgundy-2);flex:none}
@@ -1416,6 +1415,13 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
 .calc-note{font-size:.9rem;color:var(--ink-soft);margin:12px 0 0;line-height:1.6}
 .result .follow{margin:10px 0 0;padding-left:20px;color:var(--ink-soft)}
 .result .follow li{margin-bottom:5px}
+
+/* Navigasi bawah HP selalu terlihat: tetap menempel di bawah layar,
+   tidak tergeser grid menu/penghitung pengunjung (perbaikan 18 Des 2026) */
+@media(max-width:768px){
+  .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:80}
+  html.shell footer{margin-bottom:calc(62px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
 </style>
 </head>
 <body>
@@ -1431,7 +1437,7 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
       <a href="#artikel" class="nav-mid">Artikel</a>
       <a href="#alat" class="nav-mid">Kalkulator</a>
       <a href="#kuis" class="nav-mid">Kuis</a>
-      <a href="#tautan">Tautan</a>
+      <a href="#kontak">Kontak</a>
       <button class="search-icon-btn" id="searchTriggerMobile" type="button" aria-label="Cari menu, artikel, USG, BPJS / Search" aria-haspopup="dialog" aria-controls="searchOverlay">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       </button>
@@ -1502,8 +1508,7 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
     <button class="tile" type="button" data-open="alat"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 19h.01M12 19h.01M15.5 19h.01"/></svg></span><b>Kalkulator</b><small>BMI, tensi, skrining &amp; cek gejala</small></button>
     <button class="tile" type="button" data-open="kuis"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><b>Kuis</b><small>Mitos vs fakta, 8 soal</small></button>
     <button class="tile" type="button" data-open="karya"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><b>Ebook</b><small>Health Myths &amp; aplikasi diabetes</small></button>
-    <button class="tile" type="button" data-open="tautan"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><b>Tautan</b><small>Semua tautan &amp; bagikan halaman</small></button>
-    <button class="tile" type="button" data-open="kontak"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></span><b>Kontak</b><small>Simpan kontak, QR &amp; poster cetak</small></button>
+    <button class="tile" type="button" data-open="kontak"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></span><b>Kontak</b><small>Kontak, QR &amp; semua tautan</small></button>
     <button class="tile" type="button" data-open="pasien"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z"/></svg></span><b>Ulasan</b><small>Ulasan rumah di Google Maps</small></button>
     <button class="tile" type="button" data-open="komentar"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><b>Komentar</b><small>Baca &amp; tulis komentar</small></button>
     <button class="tile" type="button" data-open="faq"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><b>FAQ</b><small>Sering ditanyakan &amp; darurat 119</small></button>
@@ -2010,7 +2015,7 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
       <h3>Cara memakai poster-poster ini</h3>
       <div class="detail-grid">
         <div class="detail-card"><h4>Baca penjelasannya</h4><p>Tiap poster punya tombol “Penjelasan poster” berisi uraian singkatnya — angka dan anjuran di poster tidak berdiri sendiri tanpa konteks.</p></div>
-        <div class="detail-card"><h4>Bagikan ke keluarga</h4><p>Poster memang dibuat untuk dibagikan. Kirim halaman ini lewat menu Tautan atau Kontak, atau ikuti @dokter.tege di TikTok dan Instagram untuk poster berikutnya.</p></div>
+        <div class="detail-card"><h4>Bagikan ke keluarga</h4><p>Poster memang dibuat untuk dibagikan. Kirim halaman ini lewat menu Kontak, atau ikuti @dokter.tege di TikTok dan Instagram untuk poster berikutnya.</p></div>
         <div class="detail-card"><h4>Untuk ruang tunggu klinik</h4><p>Poster QR siap cetak ada di menu Kontak — satu lembar berisi QR menuju halaman ini beserta jadwal praktik, tinggal unduh PNG-nya dan cetak.</p></div>
       </div>
     </div>
@@ -2404,7 +2409,7 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
       </details>
       <details>
         <summary>Bagaimana cara menyimpan kontak dan membagikan halaman ini?<span class="plus" aria-hidden="true">+</span></summary>
-        <div class="ans"><p>Di menu Kontak ada tombol simpan kontak (vCard) agar nomor dan jadwal langsung tersimpan di HP, kode QR untuk dipindai orang lain, dan poster QR siap cetak untuk ruang tunggu. Tombol “Bagikan halaman ini” di menu Tautan dan Kontak mengirimkan tautan doktertege.my.id ke WhatsApp Status atau keluarga.</p></div>
+        <div class="ans"><p>Di menu Kontak ada tombol simpan kontak (vCard) agar nomor dan jadwal langsung tersimpan di HP, kode QR untuk dipindai orang lain, dan poster QR siap cetak untuk ruang tunggu. Tombol “Bagikan halaman ini” di menu Kontak mengirimkan tautan doktertege.my.id ke WhatsApp Status atau keluarga.</p></div>
       </details>
     </div>
     <div class="detail-note"><p>Pertanyaan Anda belum terjawab di sini? Tanyakan lewat WhatsApp <strong>0812-4930-1012</strong> untuk hal seputar jadwal dan layanan, atau diskusikan terbuka di Threads <strong>@doktertege</strong> untuk edukasi kesehatan.</p></div>
@@ -2466,6 +2471,7 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
           <button class="copy-btn status-img-btn" type="button">Gambar status hari ini</button>
           <button class="copy-btn copy-usg-btn" type="button">Salin tautan USG</button>
           <button class="copy-btn install-btn" type="button">Pasang di layar utama</button>
+          <button class="copy-btn" type="button" data-open="tautan">Semua tautan saya</button>
         </div>
         <div class="socials">
           <a href="https://www.tiktok.com/@dokter.tege" target="_blank" rel="noopener">TikTok <b>@dokter.tege</b></a>
@@ -2506,7 +2512,7 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
         </div>
         <div class="detail-acc">
           <details><summary>Kapan sebaiknya tidak menunggu balasan WhatsApp?</summary><div class="acc-body"><p>Bila ada tanda darurat: nyeri dada hebat, sesak berat, penurunan kesadaran, perdarahan hebat, atau demam pada bayi di bawah 3 bulan. Segera ke IGD terdekat atau hubungi <strong>119</strong>. WhatsApp juga bukan pengganti pemeriksaan — diagnosis dan terapi tetap memerlukan pertemuan langsung.</p></div></details>
-          <details><summary>Di mana mengikuti edukasi harian saya?</summary><div class="acc-body"><p>TikTok <strong>@dokter.tege</strong> untuk video pendek, Instagram <strong>@doktertege</strong> untuk poster, dan Threads <strong>@doktertege</strong> untuk diskusi terbuka. Ebook “Health Myths” ada di Gumroad. Semua tautannya terkumpul di menu Tautan.</p></div></details>
+          <details><summary>Di mana mengikuti edukasi harian saya?</summary><div class="acc-body"><p>TikTok <strong>@dokter.tege</strong> untuk video pendek, Instagram <strong>@doktertege</strong> untuk poster, dan Threads <strong>@doktertege</strong> untuk diskusi terbuka. Ebook “Health Myths” ada di Gumroad. Semua tautannya terkumpul di menu Kontak, tombol “Semua tautan saya”.</p></div></details>
         </div>
       </div>
   </section>
@@ -2709,6 +2715,7 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
     "BMI, kalori, imunisasi & cek gejala":"BMI, calories, immunisation & symptom check",
     "Simpan kontak, QR & poster cetak":"Save contact, QR & printable poster",
     "Semua tautan & bagikan halaman":"All links & share this page",
+    "Kontak, QR & semua tautan":"Contact, QR & all links",
     "Salin tautan USG":"Copy ultrasound link",
     "Tambah ke kalender HP (.ics)":"Add to phone calendar (.ics)",
     "Imunisasi anak":"Child immunisation","Cek gejala":"Symptom check",
@@ -2760,6 +2767,7 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
     "Form singkat via WhatsApp":"Form ringkes liwat WhatsApp",
     "Mitos vs fakta, 8 soal":"Mitos vs fakta, 8 pitakon",
     "Semua tautan & bagikan halaman":"Kabeh pranala & bagi kaca iki",
+    "Kontak, QR & semua tautan":"Kontak, QR & kabeh pranala",
     "Simpan kontak, QR & poster cetak":"Simpen kontak, QR & poster cetak",
     "Ulasan rumah di Google Maps":"Ulasan omah nang Google Maps",
     "Sering ditanyakan & darurat 119":"Kerep ditakokake & darurat 119",
