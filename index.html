@@ -942,6 +942,16 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
 .week-row span{color:var(--ink-soft);font-size:.96rem}
 .week-row span strong{color:var(--ink)}
 @media(max-width:520px){.week-row{grid-template-columns:1fr;gap:2px}}
+/* Galeri poster harian (gambar asli, ringan) */
+.poster-galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin:0 0 26px}
+.poster-galeri figure{margin:0;background:var(--card);border:1px solid var(--gold);border-radius:20px;overflow:hidden}
+.poster-galeri a{display:block}
+.poster-galeri img{width:100%;height:auto;display:block;aspect-ratio:3/4;object-fit:cover}
+.poster-galeri figcaption{padding:16px 18px 18px}
+.poster-galeri .kind{font-family:"IBM Plex Mono";font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.poster-galeri h3{font-size:1.15rem;margin:8px 0 8px;line-height:1.3}
+.poster-galeri p{margin:0 0 8px;font-size:.93rem;color:var(--ink-soft)}
+.poster-galeri .sumber{font-size:.88rem;font-weight:700}
 .poster details{margin-top:14px;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
 .poster summary{list-style:none;cursor:pointer;font-weight:800;font-size:.9rem;padding:12px 0 2px;min-height:44px}
 .poster summary::-webkit-details-marker{display:none}
@@ -1488,7 +1498,7 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
     <button class="tile" type="button" data-open="layanan"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><b>Jadwal</b><small>3 tempat praktik + Google Maps</small></button>
     <button class="tile" type="button" data-open="janji"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></span><b>Janji</b><small>Form singkat via WhatsApp</small></button>
     <button class="tile" type="button" data-open="artikel"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><b>Artikel</b><small>Hipertensi, puasa 16:8, demam, diabetes</small></button>
-    <button class="tile" type="button" data-open="poster"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span><b>Poster</b><small>Galeri 6 poster edukasi</small></button>
+    <button class="tile" type="button" data-open="poster"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span><b>Poster</b><small>Galeri poster edukasi harian</small></button>
     <button class="tile" type="button" data-open="alat"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 19h.01M12 19h.01M15.5 19h.01"/></svg></span><b>Kalkulator</b><small>BMI, tensi, skrining &amp; cek gejala</small></button>
     <button class="tile" type="button" data-open="kuis"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><b>Kuis</b><small>Mitos vs fakta, 8 soal</small></button>
     <button class="tile" type="button" data-open="karya"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><b>Ebook</b><small>Health Myths &amp; aplikasi diabetes</small></button>
@@ -1976,7 +1986,18 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
 
   <section id="poster" class="reveal">
     <div class="sec-head"><span class="no">08</span><h2>Galeri poster edukasi</h2></div>
-    <p class="sec-sub">Poster ringkas dari topik yang paling sering ditanyakan pasien dan pengikut. Tiap poster bisa diunduh sebagai gambar PNG untuk dibagikan atau dicetak.</p>
+    <p class="sec-sub">Poster edukasi harian Dokter Tege, terbaru di atas. Ketuk gambar untuk melihat ukuran penuh. Di bawahnya ada poster ringkas pilihan yang bisa diunduh sebagai gambar PNG.</p>
+    <div class="poster-galeri">
+      <figure>
+        <a href="posters/2026-12-18-perijove.webp" target="_blank" rel="noopener"><img src="posters/2026-12-18-perijove-thumb.webp" alt="Poster edukasi: Perijove belum masuk Indonesia, tetap waspada saat libur Nataru — dr. Tegar Widyantoro" width="420" height="560" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="kind">Poster harian · 18 Desember 2026</span>
+          <h3>Perijove belum masuk Indonesia, tetap waspada saat libur Nataru</h3>
+          <p>Kemenkes memastikan subvarian COVID-19 PJ.2.1 atau Perijove belum terdeteksi di Indonesia hingga minggu ke-49 tahun 2026. WHO masih memasukkannya sebagai Variant Under Monitoring; risiko tambahan global dinilai rendah dan belum ada bukti menyebabkan penyakit lebih berat. Saat libur Nataru: pakai masker di kerumunan, cuci tangan, terapkan etika batuk, dan tunda perjalanan bila demam, batuk, atau pilek.</p>
+          <p class="sumber">Sumber: Kemenkes RI, 16 Desember 2026 · @dokter.tege</p>
+        </figcaption>
+      </figure>
+    </div>
     <div class="grid3">
       <article class="poster p-burgundy"><span class="kind">Poster · Puasa</span><h3>Puasa 16:8</h3><p>Makan 12.00–20.00, puasa 20.00–12.00. Mulai bertahap 12:12 → 14:10 → 16:8. Air putih tetap jalan.</p><details><summary>Penjelasan poster ↓</summary><div class="poster-more"><p>Kuncinya jadwal, bukan kelaparan. Di luar jendela makan, air putih serta teh/kopi tanpa gula tetap boleh.</p><p>Jangan mulai tanpa konsultasi bila hamil/menyusui, punya riwayat gangguan makan, atau diabetes dengan insulin/sulfonilurea. Baca artikel lengkapnya di menu Artikel.</p></div></details><div class="foot"><span>@dokter.tege</span><button type="button" class="poster-dl-btn">Unduh poster PNG</button></div></article>
       <article class="poster p-gold"><span class="kind">Poster · Ibadah &amp; sehat</span><h3>Sholat rawatib qabliyah &amp; ba'diyah</h3><p>Subuh 2 sebelum · Dzuhur 4 sebelum + 2 sesudah · Maghrib 2 sesudah · Isya 2 sesudah. Gerakan ringan, hati tenang.</p><details><summary>Penjelasan poster ↓</summary><div class="poster-more"><p>Itu 12 rakaat rawatib muakkad dalam sehari: 2 sebelum Subuh, 4 sebelum dan 2 sesudah Dzuhur, 2 sesudah Maghrib, 2 sesudah Isya.</p><p>Selain nilai ibadahnya, gerakan sholat yang teratur adalah aktivitas fisik ringan yang tersebar sepanjang hari — jeda bergerak yang baik di tengah duduk lama.</p></div></details><div class="foot"><span>@dokter.tege</span><button type="button" class="poster-dl-btn">Unduh poster PNG</button></div></article>
