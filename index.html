@@ -1422,6 +1422,10 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
   .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:80}
   html.shell footer{margin-bottom:calc(62px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
+/* Perbaikan navigasi bawah HP 18 Dec 2026: tinggi tetap, tidak memenuhi layar */
+.bottom-nav{height:64px!important;max-height:64px!important;align-items:center!important;overflow:hidden!important}
+.bottom-nav a,.bottom-nav button{height:56px!important;max-height:56px!important;min-height:0!important;justify-content:center!important;box-sizing:border-box!important}
+.bottom-nav .bn-janji,.bottom-nav .bn-wa{height:48px!important;max-height:48px!important;margin:4px!important}
 </style>
 </head>
 <body>
