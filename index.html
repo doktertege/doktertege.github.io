@@ -723,6 +723,7 @@ html.shell .photo-tag{bottom:-10px;padding:4px 12px;font-size:.7rem}
 .mini-card.is-now span{color:color-mix(in srgb,#fbeef0 85%,transparent)}
 .mini-card.is-now .mini-dot{display:block}
 .menu-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:9px;flex:1;min-height:0;align-content:stretch}
+.menu-grid .tile:last-child{grid-column:2/span 2}
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 4px;color:var(--ink);text-align:center;min-height:0;box-shadow:0 1px 3px rgba(43,18,24,.05);transition:border-color .15s ease,background .15s ease}
 .tile:hover,.tile:focus-visible{border-color:var(--gold);background:var(--burgundy-soft)}
 .tile .tic{width:36px;height:36px;border-radius:50%;background:var(--burgundy-soft);display:grid;place-items:center;color:var(--burgundy-2);flex:none}
@@ -921,6 +922,18 @@ button.link-card{width:100%;text-align:left;font:inherit;color:var(--ink);cursor
 .detail-acc .acc-body p{margin:0 0 10px}
 .detail-acc .acc-body ul{margin:0 0 10px;padding-left:20px}
 .detail-acc .acc-body li{margin-bottom:6px}
+
+/* Panel Komentar publik (termoderasi) */
+.komentar-list{display:grid;gap:12px;margin:18px 0 8px}
+.komentar-item{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:16px;padding:16px 18px}
+.komentar-item p{margin:0 0 8px;color:var(--ink);line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.komentar-meta{color:var(--ink-soft);font-size:.88rem}
+.komentar-meta strong{color:var(--burgundy-2)}
+.komentar-empty{background:var(--gold-soft);border:1px dashed var(--gold);border-radius:16px;padding:18px;color:var(--ink-soft);text-align:center}
+.komentar-form{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.komentar-form h3{margin:0 0 6px;font-size:1.25rem}
+.komentar-form iframe{width:100%;height:760px;border:0;border-radius:12px;background:#fff}
+@media(max-width:600px){.komentar-form{padding:14px}.komentar-form iframe{height:820px}}
 .detail-note{margin-top:16px;background:var(--gold-soft);border:1px solid var(--gold);border-radius:16px;padding:16px 19px;font-size:.96rem}
 .detail-note p{margin:0}
 .week{display:grid;gap:9px}
@@ -1222,10 +1235,10 @@ html.shell .foot-in{gap:6px 14px}
   .mini-card span{font-size:.68rem;line-height:1.32}
   .mini-card .t{font-size:clamp(.58rem,2.9vw,.7rem)}
 
-  /* Grid 12 menu: baris tidak boleh lebih pendek dari isi ubin,
+  /* Grid 13 menu: baris tidak boleh lebih pendek dari isi ubin,
      jadi ikon + label selalu utuh dan tidak tumpang tindih. */
-  .menu-grid{gap:9px;grid-template-rows:repeat(3,minmax(min-content,1fr))}
-  .tile{min-height:64px;padding:8px 2px;gap:5px;border-radius:16px}
+  .menu-grid{gap:8px;grid-template-rows:repeat(4,minmax(min-content,1fr))}
+  .tile{min-height:52px;padding:6px 2px;gap:4px;border-radius:16px}
   .tile .tic{width:36px;height:36px}
   .tile .tic svg{width:19px;height:19px}
   .tile b{font-size:.74rem;line-height:1.25;white-space:nowrap}
@@ -1482,6 +1495,7 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
     <button class="tile" type="button" data-open="tautan"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><b>Tautan</b><small>Semua tautan &amp; bagikan halaman</small></button>
     <button class="tile" type="button" data-open="kontak"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></span><b>Kontak</b><small>Simpan kontak, QR &amp; poster cetak</small></button>
     <button class="tile" type="button" data-open="pasien"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z"/></svg></span><b>Ulasan</b><small>Ulasan rumah di Google Maps</small></button>
+    <button class="tile" type="button" data-open="komentar"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><b>Komentar</b><small>Baca &amp; tulis komentar</small></button>
     <button class="tile" type="button" data-open="faq"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><b>FAQ</b><small>Sering ditanyakan &amp; darurat 119</small></button>
   </div>
 </div>
@@ -1704,6 +1718,22 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Rumah+dr.+Tegar+Widyantoro+Arjowinangun+Kedungkandang+Kota+Malang" target="_blank" rel="noopener"><strong>Rumah dr. Tegar Widyantoro ↗</strong></a></p></div>
       </div>
       <div class="detail-note"><p>Ulasan, baik atau kurang baik, saya baca sebagai bahan perbaikan layanan. Bila ada pengalaman yang ingin disampaikan langsung, WhatsApp <strong>0812-4930-1012</strong> selalu terbuka.</p></div>
+    </div>
+  </section>
+
+
+  <section id="komentar" class="reveal">
+    <div class="sec-head"><span class="no">03b</span><h2>Komentar</h2></div>
+    <p class="sec-sub">Kesan dan masukan dari pengunjung. Komentar dibaca dan dimoderasi dulu sebelum tampil di sini.</p>
+    <div class="detail-note"><p><strong>Mohon jangan menulis data pribadi</strong> (nomor HP, alamat lengkap, NIK, nomor BPJS) atau keluhan medis pribadi di komentar. Untuk konsultasi, hubungi WhatsApp <strong>0812-4930-1012</strong>.</p></div>
+    <div class="komentar-list" id="komentarList" aria-live="polite">
+      <div class="komentar-empty">Memuat komentar…</div>
+    </div>
+    <div class="komentar-form">
+      <h3>Tulis komentar</h3>
+      <p class="sec-sub">Tanpa perlu akun. Komentar Anda akan tampil setelah disetujui.</p>
+      <iframe title="Form komentar Website Dokter Tege" loading="lazy" src="https://docs.google.com/forms/d/e/1FAIpQLSc7D7N30njA9OffVC172QrPO81vOO6ELfqt6OWg1ujGoeRmqA/viewform?embedded=true"></iframe>
+      <p class="sec-sub">Form tidak tampil? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7D7N30njA9OffVC172QrPO81vOO6ELfqt6OWg1ujGoeRmqA/viewform" target="_blank" rel="noopener"><strong>Buka form komentar ↗</strong></a></p>
     </div>
   </section>
 
@@ -4095,7 +4125,7 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
   if(tentang && principle){ principle.classList.add("in"); tentang.appendChild(principle); }
   if(faq && disclaimer) faq.appendChild(disclaimer);
 
-  var PANELS = ["tentang","layanan","pasien","janji","karya","artikel","poster","alat","kuis","faq","tautan","kontak"];
+  var PANELS = ["tentang","layanan","pasien","komentar","janji","karya","artikel","poster","alat","kuis","faq","tautan","kontak"];
   var backdrop = document.getElementById("panelBackdrop");
   var closeBtn = document.getElementById("panelClose");
   var openId = null, lastFocus = null;
@@ -5004,6 +5034,33 @@ html.shell section .work,html.shell section .link-card{content-visibility:visibl
       }
       if(overlay && overlay.classList.contains("show")) renderResults();
     }, 0);
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var list=document.getElementById("komentarList");
+  if(!list) return;
+  var url="https://docs.google.com/spreadsheets/d/1dShK6cVogWG5omZBFe6pPyY4wvdUDCia4z9sG7BL0e0/gviz/tq?tqx=out:json&headers=1&sheet=Publik";
+  function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  fetch(url).then(function(r){return r.text();}).then(function(txt){
+    var json=JSON.parse(txt.substring(txt.indexOf("{"),txt.lastIndexOf("}")+1));
+    var rows=(json.table&&json.table.rows)||[];
+    var items=[];
+    rows.forEach(function(row){
+      var c=row.c||[];
+      var val=function(i){return c[i]?(c[i].f||c[i].v||""):"";};
+      if(val(3)) items.push({tanggal:val(0),nama:val(1),kota:val(2),komentar:val(3)});
+    });
+    if(!items.length){list.innerHTML='<div class="komentar-empty">Belum ada komentar yang ditampilkan. Jadilah yang pertama menulis komentar di bawah ini.</div>';return;}
+    items.reverse();
+    list.innerHTML=items.slice(0,50).map(function(it){
+      var meta="<strong>"+esc(it.nama||"Pengunjung")+"</strong>"+(it.kota?" · "+esc(it.kota):"")+(it.tanggal?" · "+esc(it.tanggal):"");
+      return '<article class="komentar-item"><p>'+esc(it.komentar)+'</p><div class="komentar-meta">'+meta+"</div></article>";
+    }).join("");
+  }).catch(function(){
+    list.innerHTML='<div class="komentar-empty">Komentar belum bisa dimuat saat ini. Silakan coba lagi nanti, atau tulis komentar lewat form di bawah.</div>';
   });
 })();
 </script>
