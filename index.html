@@ -4543,29 +4543,38 @@ button,a,[role=button]{-webkit-tap-highlight-color:transparent}
 </script>
 <script>
 /* Badge pengunjung: teks cadangan sudah tampil sejak awal; angka menggantikannya
-   bila GoatCounter terjangkau. Bila terblokir (mis. Brave Shields), badge tetap
-   rapi berisi ucapan terima kasih — tidak kosong, tidak rusak. */
+   bila GoatCounter terjangkau. Angka diambil segera (tanpa menunggu idle),
+   timeout longgar 10 detik, coba ulang sampai 3 kali untuk jaringan HP lambat.
+   Bila semua gagal/terblokir (mis. Brave Shields), badge tetap rapi berisi
+   ucapan terima kasih — tidak kosong, tidak rusak. */
 (function(){
-  var labels=document.querySelectorAll(".visitor-label");
-  if(!labels.length||!window.fetch)return;
+  if(!window.fetch)return;
+  var attempt=0;
+  function show(d){
+    var v=d&&(d.count_unique!=null?d.count_unique:d.count);
+    if(v==null)throw new Error("counter");
+    var n=parseInt(String(v).replace(/[^0-9]/g,""),10);
+    var num=isNaN(n)?String(v):n.toLocaleString("id-ID");
+    var en=document.documentElement.getAttribute("lang")==="en";
+    /* Query ulang saat berhasil: label yang baru terpasang/terkloning
+       sesudah skrip jalan ikut terisi angka. */
+    document.querySelectorAll(".visitor-label").forEach(function(l){
+      l.textContent=num+(en?" visitors":" pengunjung");
+    });
+  }
   function load(){
+    attempt++;
     var ctrl=("AbortController" in window)?new AbortController():null;
-    var timer=ctrl?setTimeout(function(){ctrl.abort();},4500):null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort();},10000):null;
     fetch("https://doktertege.goatcounter.com/counter/TOTAL.json?cb="+Date.now(),Object.assign({cache:"no-store"},ctrl?{signal:ctrl.signal}:{}))
       .then(function(r){if(!r.ok)throw new Error("counter");return r.json();})
-      .then(function(d){
+      .then(function(d){if(timer)clearTimeout(timer);show(d);})
+      .catch(function(){
         if(timer)clearTimeout(timer);
-        var v=d&&(d.count_unique!=null?d.count_unique:d.count);
-        if(v==null)return;
-        var n=parseInt(String(v).replace(/[^0-9]/g,""),10);
-        var num=isNaN(n)?String(v):n.toLocaleString("id-ID");
-        var en=document.documentElement.getAttribute("lang")==="en";
-        labels.forEach(function(l){l.textContent=num+(en?" visitors":" pengunjung");});
-      })
-      .catch(function(){if(timer)clearTimeout(timer);});
+        if(attempt<3)setTimeout(load,800*attempt);
+      });
   }
-  if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});
-  else setTimeout(load,600);
+  load();
 })();
 </script>
 <script>
