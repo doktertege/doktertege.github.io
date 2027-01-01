@@ -4551,7 +4551,7 @@ button,a,[role=button]{-webkit-tap-highlight-color:transparent}
   function load(){
     var ctrl=("AbortController" in window)?new AbortController():null;
     var timer=ctrl?setTimeout(function(){ctrl.abort();},4500):null;
-    fetch("https://doktertege.goatcounter.com/counter/TOTAL.json",ctrl?{signal:ctrl.signal}:undefined)
+    fetch("https://doktertege.goatcounter.com/counter/TOTAL.json?cb="+Date.now(),Object.assign({cache:"no-store"},ctrl?{signal:ctrl.signal}:{}))
       .then(function(r){if(!r.ok)throw new Error("counter");return r.json();})
       .then(function(d){
         if(timer)clearTimeout(timer);
@@ -4574,7 +4574,7 @@ button,a,[role=button]{-webkit-tap-highlight-color:transparent}
   try{
     if("serviceWorker" in navigator && location.protocol === "https:" && /(^|\.)doktertege\.my\.id$/.test(location.hostname)){
       var reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(reloaded)return;reloaded=true;location.reload();});window.addEventListener("load", function(){
-        navigator.serviceWorker.register("/sw.js?v=5",{updateViaCache:"none"}).then(function(r){r.update();}).catch(function(){});
+        navigator.serviceWorker.register("/sw.js?v=6",{updateViaCache:"none"}).then(function(r){r.update();}).catch(function(){});
       });
     }
   }catch(e){}
